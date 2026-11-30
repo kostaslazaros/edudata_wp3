@@ -1,0 +1,324 @@
+/* EDUDATA — language support (EN · ΕΛ · RO · FI)
+   English is the source text: it stays inline in index.html and data.js and is the fallback
+   for anything not yet translated. Translations live in i18n/<lang>.js (generated from
+   i18n/src/<lang>.json by tools/i18n_build.py) and are loaded only when chosen.
+   Page text is matched by a hash of its English wording, so an edited English sentence
+   falls back to English until it is translated again. */
+(()=>{
+  'use strict';
+  const LANGS={
+    en:{name:'English',short:'EN',locale:'en'},
+    el:{name:'Ελληνικά',short:'ΕΛ',locale:'el'},
+    ro:{name:'Română',short:'RO',locale:'ro'},
+    fi:{name:'Suomi',short:'FI',locale:'fi'}
+  };
+  const STORE_KEY='edudata-lang';
+
+  /* English interface strings used by app.js and diagrams.js */
+  const UI_EN={
+    'records.one':'{n} record shown','records.other':'{n} records shown',
+    'records.none':'No records match these filters.','records.empty':'No record is available for the current filters.',
+    'record.definition':'Definition','record.scope':'Scope','record.domain':'Domain','record.source':'Typical source',
+    'record.availability':'Availability / gap','record.scenarios':'Scenario links','record.ai':'AI boundary',
+    'record.governance':'Governance boundary','record.note':'Interpretation boundary',
+    'scenario.question':'Decision','scenario.evidence':'Minimum evidence','scenario.action':'Action',
+    'scenario.outcomes':'Outcomes','scenario.safeguard':'Safeguard',
+    'impl.evidence':'Evidence:',
+    'domain.Students':'Students','domain.Performance':'Performance','domain.Teachers':'Teachers',
+    'domain.Infrastructure':'Infrastructure','domain.Cross-domain':'Cross-domain',
+    'country.Common':'Common','country.Greece':'Greece','country.Cyprus':'Cyprus','country.Romania':'Romania',
+    'country.Finland':'Finland','country.Belgium':'Belgium',
+    'scope.Common Core':'Common Core','scope.National Extension':'National Extension',
+    'level.consortium':'Consortium','level.national':'National','level.regional':'Regional / municipal',
+    'level.school':'School / provider','level.pending':'Pending national confirmation',
+    'evidence.thematic':'Thematic evidence (P2)','evidence.pending':'Exact source and authority pending',
+    'meta.banner':'Illustrative — not nationally validated','meta.summary':'Full metadata record (all fields)',
+    'meta.identity':'Record identity','meta.identityValue':'version 0.9 · status: illustrative',
+    'meta.coverage':'Country or coverage','meta.coverageCore':'GR/CY/RO/FI — concept-level evidence; national source records pending',
+    'meta.definition':'Canonical definition','meta.framework':'Framework alignment','meta.population':'Population / observation unit',
+    'meta.unit':'Unit of measure','meta.aggregation':'Published aggregation','meta.period':'Reference period / disaggregation',
+    'meta.periodSuffix':'Permitted disaggregation requires purpose, minimum-cell and disclosure review.',
+    'meta.source':'Source system and type','meta.authority':'Source authority',
+    'meta.authorityValue':'To be confirmed by the authorised national partner or source organisation.',
+    'meta.collection':'Collection and update','meta.update':'Update:','meta.format':'Format / machine readability',
+    'meta.availability':'Availability and known gap','meta.availabilitySuffix':'Availability status: unknown_to_be_validated.',
+    'meta.levels':'Governance levels','meta.owner':'Owner / steward / validator',
+    'meta.ownerValue':'Owner and steward: pending national confirmation. Validator: not assigned. Index maintainer: designated WP3 function.',
+    'meta.access':'Access and personal-data status','meta.permitted':'Permitted use','meta.prohibited':'Prohibited use',
+    'meta.quality':'Quality statement','meta.comparability':'Comparability status','meta.interpretation':'Interpretation guidance',
+    'meta.decision':'Decision and scenario link','meta.ai':'AI suitability and boundary',
+    'meta.aiSuffix':'No move to a higher AI class without a separate written approval record.',
+    'meta.provenance':'Evidence and provenance',
+    'meta.provenanceValue':'Project sources P2/P4 and available partner feedback P5/P6 as applicable; exact national evidence reference pending.',
+    'meta.validation':'National validation status',
+    'meta.validationValue':'not_submitted; validating authority/date: pending; conditions: complete the record-level validation form.',
+    'meta.lifecycle':'Lifecycle',
+    'meta.lifecycleValue':'Created for English master v0.9; maintainer assigned at release; next review triggered by national response or material source change.',
+    'meta.next':'Next validation action',
+    'meta.nextValue':'Confirm national term, source, authority, calculation, access, quality, permitted use, evidence reference and named validator.',
+    'partners.all':'All partners','partners.europe':'Europe-wide network','partners.brussels':'Brussels, Belgium',
+    'partners.more':'Read the full profile','link.newTab':'(opens in a new tab)',
+    'dg.hint':'Click a numbered box for details','dg.enlarge':'Enlarge and zoom','dg.showDetails':'show details',
+    'dg.closeDetails':'Close details','dg.zoomIn':'Zoom in','dg.zoomOut':'Zoom out','dg.fit':'Fit to screen',
+    'dg.close':'Close viewer','dg.select':'Select a numbered box to read what it means.','dg.of':'{i} of {n}',
+    'dg.prev':'Previous','dg.next':'Next','dg.all':'Show all items',
+    'site.tagline':'Model and Data Index',
+    'lang.label':'Language','lang.draft':'Draft translation — under review by the project partners.',
+    'lang.toEnglish':'Read the English original','lang.englishOnly':'(English)'
+  };
+
+  /* Fields of window.EDUDATA that carry translatable text (others are codes, URLs or filter keys) */
+  const DATA_FIELDS={
+    principles:'all', core:['concept','status','representation'], extensions:['title','text','status'],
+    scenarios:['title','intro','question','evidence','action','outcomes','safeguard'],
+    partners:['role','summary','body'],
+    records:['concept','definition','source','availability','ai','governance','note'],
+    roles:'all', fieldGroups:'all', indexAiClasses:'all', aiClasses:'all', implementation:'all', diagrams:'all',
+    recordMeta:['definition','framework','population','unit','aggregation','period','collection','update','format','access','personal','quality','comparability','permitted','prohibited','interpretation','governance']
+  };
+
+  const clone=v=>JSON.parse(JSON.stringify(v));
+  const BASE=clone(window.EDUDATA||{});
+  window.EDUDATA_I18N=window.EDUDATA_I18N||{};
+
+  function merge(base,over){
+    if(over===undefined||over===null) return base;
+    if(Array.isArray(base)) return base.map((b,i)=>merge(b,Array.isArray(over)?over[i]:undefined));
+    if(base&&typeof base==='object'){const out={};for(const k of Object.keys(base))out[k]=merge(base[k],over[k]);return out;}
+    return (typeof over==='string'&&over.trim()!=='')?over:base;
+  }
+  function subset(){
+    const out={};
+    for(const [key,spec] of Object.entries(DATA_FIELDS)){
+      if(!(key in BASE)) continue;
+      const v=BASE[key];
+      if(spec==='all'){out[key]=clone(v);continue;}
+      const pick=item=>{const o={};spec.forEach(f=>{if(item[f]!==undefined&&item[f]!=='')o[f]=clone(item[f]);});return o;};
+      out[key]=Array.isArray(v)?v.map(pick):Object.fromEntries(Object.entries(v).map(([k,item])=>[k,pick(item)]));
+    }
+    return out;
+  }
+
+  let lang='en',dict=null,data=clone(BASE);
+  const listeners=[];
+
+  /* ---------------------------------------------------------------- strings */
+  const fill=(s,vars)=>vars?String(s).replace(/\{(\w+)\}/g,(m,k)=>k in vars?vars[k]:m):s;
+  function t(key,vars){
+    const v=(dict&&dict.ui&&dict.ui[key])||UI_EN[key]||key;
+    return fill(v,vars);
+  }
+  function plural(base,n){
+    let cat='other';
+    try{cat=new Intl.PluralRules(LANGS[lang].locale).select(n);}catch(e){}
+    const ui=(dict&&dict.ui)||UI_EN;
+    const k=[`${base}.${cat}`,`${base}.other`].find(x=>ui[x])||`${base}.other`;
+    return t(k,{n});
+  }
+  const label=(group,value)=>{const k=`${group}.${value}`;return (dict&&dict.ui&&dict.ui[k])||UI_EN[k]||value;};
+
+  /* ---------------------------------------------------------------- page text */
+  const SKIP=['script','style','svg','noscript','[data-i18n-skip]','.lang-switch','.draft-notice','.lang-note',
+    '#principleList','#coreRows','#coreEvidenceRows','#extensionList','#fieldGroupList','#roleList','#aiClassList','#indexAiList',
+    '#partnerGroups','#partnerFilter','#implementationList','#scenarioNav','#scenarioDetail','#recordList',
+    '#recordDetail','#resultCount','.dg-hint','.dg-pop','.dg-viewer','.dg-spot'].join(',');
+  const TEXT_BLOCK=new Set(['H1','H2','H3','H4','H5','H6','P','LI','TD','TH','DT','DD','FIGCAPTION','CAPTION','LEGEND','OPTION','SUMMARY']);
+  const INLINE=new Set(['SPAN','A','STRONG','EM','B','I','SMALL','CODE','LABEL','BUTTON','ABBR','SUP','SUB','MARK']);
+  const STRUCT='h1,h2,h3,h4,h5,h6,p,div,ul,ol,li,table,dl,dt,dd,figure,section,article,aside,nav,header,footer,form,select,input,img,details,td,th';
+  const ATTRS=['alt','aria-label','placeholder','title'];
+  const norm=s=>String(s).replace(/\s+/g,' ').trim();
+  const hash=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193);}return 'h'+(h>>>0).toString(36);};
+  const isIcon=n=>n.nodeType===1&&(n.classList.contains('ico')||n.tagName==='svg'||n.tagName==='SVG');
+  const isBlank=n=>n.nodeType===3&&!n.nodeValue.trim();
+
+  let units=null,attrUnits=null;
+  function collect(){
+    units=[];attrUnits=[];
+    const picked=new Set();
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    let n;
+    while((n=walker.nextNode())){
+      if(!/\p{L}/u.test(n.nodeValue)) continue;
+      const start=n.parentElement;
+      if(!start||start.closest(SKIP)) continue;
+      let pick=null;
+      for(let a=start;a&&a!==document.body;a=a.parentElement){
+        if(!(TEXT_BLOCK.has(a.tagName)||INLINE.has(a.tagName))) break;
+        if(a.querySelector(STRUCT)) break;
+        pick=a;
+      }
+      if(pick&&!picked.has(pick)) picked.add(pick);
+    }
+    picked.forEach(el=>{
+      const nodes=[...el.childNodes];
+      let s=0,e=nodes.length;
+      while(s<e&&(isIcon(nodes[s])||isBlank(nodes[s])))s++;
+      while(e>s&&(isIcon(nodes[e-1])||isBlank(nodes[e-1])))e--;
+      const box=document.createElement('div');
+      nodes.slice(s,e).forEach(x=>box.appendChild(x.cloneNode(true)));
+      const en=box.innerHTML.trim();
+      if(!/\p{L}/u.test(box.textContent)) return;
+      units.push({el,lead:nodes.slice(0,s),trail:nodes.slice(e),en,key:hash(norm(en)),cur:en});
+    });
+    document.querySelectorAll('['+ATTRS.join('],[')+']').forEach(el=>{
+      if(el.closest(SKIP)) return;
+      ATTRS.forEach(at=>{const v=el.getAttribute(at);if(v&&/\p{L}/u.test(v))attrUnits.push({el,at,en:v,key:hash(norm(v))});});
+    });
+  }
+  const missing=new Set();
+  function applyDom(){
+    if(!units) collect();
+    missing.clear();
+    const html=(dict&&dict.html)||{},attr=(dict&&dict.attr)||{};
+    units.forEach(u=>{
+      let text=u.en;
+      if(dict){if(html[u.key])text=html[u.key];else missing.add(u.key);}
+      if(text===u.cur) return;
+      const tpl=document.createElement('template');tpl.innerHTML=text;
+      u.el.replaceChildren(...u.lead,tpl.content,...u.trail);
+      u.cur=text;
+    });
+    attrUnits.forEach(u=>{
+      let v=u.en;
+      if(dict){if(attr[u.key])v=attr[u.key];else missing.add(u.key);}
+      u.el.setAttribute(u.at,v);
+    });
+    if(dict&&missing.size) console.warn(`[i18n] ${lang}: ${missing.size} text(s) not translated yet; showing English.`,[...missing]);
+  }
+
+  /* ---------------------------------------------------------------- switching */
+  const enMeta={title:document.title,description:document.querySelector('meta[name="description"]')?.content||''};
+  function load(l){
+    if(window.EDUDATA_I18N[l]) return Promise.resolve(true);
+    return new Promise(res=>{
+      const s=document.createElement('script');
+      s.src=`i18n/${l}.js`;s.onload=()=>res(!!window.EDUDATA_I18N[l]);s.onerror=()=>{console.warn('[i18n] could not load',s.src);res(false);};
+      document.head.appendChild(s);
+    });
+  }
+  function save(l){try{localStorage.setItem(STORE_KEY,l);}catch(e){}}
+  function stored(){try{return localStorage.getItem(STORE_KEY);}catch(e){return null;}}
+  function pickInitial(){
+    const q=new URLSearchParams(location.search).get('lang');
+    if(q&&LANGS[q]) return q;
+    const s=stored(); if(s&&LANGS[s]) return s;
+    for(const n of navigator.languages||[navigator.language||'en']){const p=String(n).slice(0,2).toLowerCase();if(LANGS[p])return p;}
+    return 'en';
+  }
+  function updateUrl(){
+    const u=new URL(location.href);
+    if(lang==='en')u.searchParams.delete('lang');else u.searchParams.set('lang',lang);
+    if(u.href!==location.href) history.replaceState(history.state,'',u.href);
+  }
+  function updateChrome(){
+    document.documentElement.lang=LANGS[lang].locale;
+    const meta=(dict&&dict.meta)||{};
+    const d=document.querySelector('meta[name="description"]');
+    if(d) d.content=meta.description||enMeta.description;
+    document.querySelectorAll('.lang-list button[data-lang]').forEach(b=>{
+      if(b.dataset.lang===lang)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+    });
+    const toggle=document.querySelector('.lang-toggle');
+    if(toggle){
+      toggle.querySelector('.lang-flag').innerHTML=flag(lang);
+      toggle.querySelector('.lang-code').textContent=LANGS[lang].short;
+      toggle.setAttribute('aria-label',`${t('lang.label')}: ${LANGS[lang].name}`);
+    }
+    const notice=document.querySelector('.draft-notice');
+    if(notice){
+      const show=lang!=='en'&&!(dict&&dict.meta&&dict.meta.reviewed);
+      notice.hidden=!show;
+      if(show){notice.querySelector('.draft-text').textContent=t('lang.draft');notice.querySelector('.draft-en').textContent=t('lang.toEnglish');}
+    }
+    document.querySelectorAll('.download-links a').forEach(a=>{
+      let note=a.querySelector('.lang-note');
+      if(lang==='en'){note&&note.remove();return;}
+      if(!note){note=document.createElement('span');note.className='lang-note';a.appendChild(note);}
+      note.textContent=' '+t('lang.englishOnly');
+    });
+  }
+  async function setLang(l,{persist=true}={}){
+    if(!LANGS[l]) l='en';
+    if(l!=='en'&&!(await load(l))) l='en';
+    lang=l;dict=l==='en'?null:window.EDUDATA_I18N[l];
+    data=merge(clone(BASE),dict&&dict.data);
+    applyDom();
+    updateChrome();
+    if(persist) save(l);
+    updateUrl();
+    listeners.forEach(fn=>{try{fn(lang);}catch(e){console.error(e);}});
+    document.documentElement.classList.remove('i18n-loading');
+  }
+
+  const initial=pickInitial();
+  if(initial!=='en'){
+    document.documentElement.classList.add('i18n-loading');
+    load(initial);
+    setTimeout(()=>document.documentElement.classList.remove('i18n-loading'),2500);
+  }
+
+  /* ---------------------------------------------------------------- language menu */
+  const FLAGS={
+    en:'<svg viewBox="0 0 60 30" preserveAspectRatio="none"><clipPath id="{id}"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#{id})" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>',
+    el:'<svg viewBox="0 0 27 18" preserveAspectRatio="none"><path fill="#0D5EAF" d="M0 0h27v18H0z"/><path fill="#fff" d="M10 2h17v2H10zm0 4h17v2H10zM0 10h27v2H0zm0 4h27v2H0z"/><path fill="#fff" d="M4 0h2v10H4zM0 4h10v2H0z"/></svg>',
+    ro:'<svg viewBox="0 0 3 2" preserveAspectRatio="none"><path fill="#002B7F" d="M0 0h1v2H0z"/><path fill="#FCD116" d="M1 0h1v2H1z"/><path fill="#CE1126" d="M2 0h1v2H2z"/></svg>',
+    fi:'<svg viewBox="0 0 18 11" preserveAspectRatio="none"><path fill="#fff" d="M0 0h18v11H0z"/><path fill="#002F6C" d="M5 0h3v11H5zM0 4h18v3H0z"/></svg>'
+  };
+  let flagUid=0;
+  const flag=l=>(FLAGS[l]||'').replace(/\{id\}/g,'flag'+(++flagUid));
+  function menuEls(){return {box:document.querySelector('.lang-switch'),toggle:document.querySelector('.lang-toggle'),list:document.querySelector('.lang-list')};}
+  function openMenu(focusFirst){
+    const {toggle,list}=menuEls();if(!list)return;
+    list.hidden=false;toggle.setAttribute('aria-expanded','true');
+    if(focusFirst)(list.querySelector('[aria-current="true"]')||list.querySelector('button')).focus();
+  }
+  function closeLangMenu(refocus){
+    const {toggle,list}=menuEls();if(!list||list.hidden)return;
+    list.hidden=true;toggle.setAttribute('aria-expanded','false');
+    if(refocus)toggle.focus();
+  }
+  document.addEventListener('keydown',e=>{
+    const {box,toggle,list}=menuEls();if(!box)return;
+    if(e.target===toggle&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();openMenu(true);return;}
+    if(list.hidden||!box.contains(e.target))return;
+    const items=[...list.querySelectorAll('button')];const i=items.indexOf(document.activeElement);
+    if(e.key==='Escape'){e.preventDefault();closeLangMenu(true);}
+    else if(e.key==='ArrowDown'){e.preventDefault();items[(i+1)%items.length].focus();}
+    else if(e.key==='ArrowUp'){e.preventDefault();items[(i-1+items.length)%items.length].focus();}
+    else if(e.key==='Home'){e.preventDefault();items[0].focus();}
+    else if(e.key==='End'){e.preventDefault();items[items.length-1].focus();}
+    else if(e.key==='Tab'){closeLangMenu(false);}
+  });
+  document.addEventListener('click',e=>{
+    const tg=e.target.closest('.lang-toggle');
+    if(tg){const {list}=menuEls();if(list.hidden)openMenu(false);else closeLangMenu(false);return;}
+    const b=e.target.closest('.lang-list button[data-lang]');
+    if(b){closeLangMenu(true);setLang(b.dataset.lang);return;}
+    if(!e.target.closest('.lang-switch'))closeLangMenu(false);
+    const en=e.target.closest('.draft-en');
+    if(en){e.preventDefault();setLang('en');}
+  });
+  document.addEventListener('DOMContentLoaded',()=>{
+    document.querySelectorAll('.lang-flag[data-flag]').forEach(el=>{el.innerHTML=flag(el.dataset.flag);});
+    collect();
+    const fromLink=new URLSearchParams(location.search).has('lang');
+    if(initial!=='en') setLang(initial,{persist:fromLink}); else {updateChrome();if(fromLink)save('en');}
+  });
+
+  window.I18N={
+    t,plural,label,
+    data:()=>data,
+    lang:()=>lang,
+    langs:LANGS,
+    onChange:fn=>listeners.push(fn),
+    setLang,
+    /* used by tools/i18n_dump.mjs to produce i18n/src/en.json */
+    dump(){
+      if(!units) collect();
+      const html={},attr={};
+      units.forEach(u=>{html[u.key]=u.en;});
+      attrUnits.forEach(u=>{attr[u.key]=u.en;});
+      return {meta:{reviewed:true,title:enMeta.title,description:enMeta.description},ui:UI_EN,html,attr,data:subset()};
+    }
+  };
+})();

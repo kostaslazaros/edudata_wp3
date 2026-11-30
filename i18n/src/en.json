@@ -1,0 +1,1795 @@
+{
+  "meta": {
+    "reviewed": true,
+    "title": "EDUDATA — Model and Data Index",
+    "description": "EDUDATA is a European Erasmus+ project that gives schools and education authorities practical guidelines for using digital education data responsibly to make better decisions."
+  },
+  "ui": {
+    "records.one": "{n} record shown",
+    "records.other": "{n} records shown",
+    "records.none": "No records match these filters.",
+    "records.empty": "No record is available for the current filters.",
+    "record.definition": "Definition",
+    "record.scope": "Scope",
+    "record.domain": "Domain",
+    "record.source": "Typical source",
+    "record.availability": "Availability / gap",
+    "record.scenarios": "Scenario links",
+    "record.ai": "AI boundary",
+    "record.governance": "Governance boundary",
+    "record.note": "Interpretation boundary",
+    "scenario.question": "Decision",
+    "scenario.evidence": "Minimum evidence",
+    "scenario.action": "Action",
+    "scenario.outcomes": "Outcomes",
+    "scenario.safeguard": "Safeguard",
+    "impl.evidence": "Evidence:",
+    "domain.Students": "Students",
+    "domain.Performance": "Performance",
+    "domain.Teachers": "Teachers",
+    "domain.Infrastructure": "Infrastructure",
+    "domain.Cross-domain": "Cross-domain",
+    "country.Common": "Common",
+    "country.Greece": "Greece",
+    "country.Cyprus": "Cyprus",
+    "country.Romania": "Romania",
+    "country.Finland": "Finland",
+    "country.Belgium": "Belgium",
+    "scope.Common Core": "Common Core",
+    "scope.National Extension": "National Extension",
+    "level.consortium": "Consortium",
+    "level.national": "National",
+    "level.regional": "Regional / municipal",
+    "level.school": "School / provider",
+    "level.pending": "Pending national confirmation",
+    "evidence.thematic": "Thematic evidence (P2)",
+    "evidence.pending": "Exact source and authority pending",
+    "meta.banner": "Illustrative — not nationally validated",
+    "meta.summary": "Full metadata record (all fields)",
+    "meta.identity": "Record identity",
+    "meta.identityValue": "version 0.9 · status: illustrative",
+    "meta.coverage": "Country or coverage",
+    "meta.coverageCore": "GR/CY/RO/FI — concept-level evidence; national source records pending",
+    "meta.definition": "Canonical definition",
+    "meta.framework": "Framework alignment",
+    "meta.population": "Population / observation unit",
+    "meta.unit": "Unit of measure",
+    "meta.aggregation": "Published aggregation",
+    "meta.period": "Reference period / disaggregation",
+    "meta.periodSuffix": "Permitted disaggregation requires purpose, minimum-cell and disclosure review.",
+    "meta.source": "Source system and type",
+    "meta.authority": "Source authority",
+    "meta.authorityValue": "To be confirmed by the authorised national partner or source organisation.",
+    "meta.collection": "Collection and update",
+    "meta.update": "Update:",
+    "meta.format": "Format / machine readability",
+    "meta.availability": "Availability and known gap",
+    "meta.availabilitySuffix": "Availability status: unknown_to_be_validated.",
+    "meta.levels": "Governance levels",
+    "meta.owner": "Owner / steward / validator",
+    "meta.ownerValue": "Owner and steward: pending national confirmation. Validator: not assigned. Index maintainer: designated WP3 function.",
+    "meta.access": "Access and personal-data status",
+    "meta.permitted": "Permitted use",
+    "meta.prohibited": "Prohibited use",
+    "meta.quality": "Quality statement",
+    "meta.comparability": "Comparability status",
+    "meta.interpretation": "Interpretation guidance",
+    "meta.decision": "Decision and scenario link",
+    "meta.ai": "AI suitability and boundary",
+    "meta.aiSuffix": "No move to a higher AI class without a separate written approval record.",
+    "meta.provenance": "Evidence and provenance",
+    "meta.provenanceValue": "Project sources P2/P4 and available partner feedback P5/P6 as applicable; exact national evidence reference pending.",
+    "meta.validation": "National validation status",
+    "meta.validationValue": "not_submitted; validating authority/date: pending; conditions: complete the record-level validation form.",
+    "meta.lifecycle": "Lifecycle",
+    "meta.lifecycleValue": "Created for English master v0.9; maintainer assigned at release; next review triggered by national response or material source change.",
+    "meta.next": "Next validation action",
+    "meta.nextValue": "Confirm national term, source, authority, calculation, access, quality, permitted use, evidence reference and named validator.",
+    "partners.all": "All partners",
+    "partners.europe": "Europe-wide network",
+    "partners.brussels": "Brussels, Belgium",
+    "partners.more": "Read the full profile",
+    "link.newTab": "(opens in a new tab)",
+    "dg.hint": "Click a numbered box for details",
+    "dg.enlarge": "Enlarge and zoom",
+    "dg.showDetails": "show details",
+    "dg.closeDetails": "Close details",
+    "dg.zoomIn": "Zoom in",
+    "dg.zoomOut": "Zoom out",
+    "dg.fit": "Fit to screen",
+    "dg.close": "Close viewer",
+    "dg.select": "Select a numbered box to read what it means.",
+    "dg.of": "{i} of {n}",
+    "dg.prev": "Previous",
+    "dg.next": "Next",
+    "dg.all": "Show all items",
+    "site.tagline": "Model and Data Index",
+    "lang.label": "Language",
+    "lang.draft": "Draft translation — under review by the project partners.",
+    "lang.toEnglish": "Read the English original",
+    "lang.englishOnly": "(English)"
+  },
+  "html": {
+    "h1jele5i": "Skip to content",
+    "hvjbu45": "Digital Education Data Governance",
+    "h7q5wa": "Menu",
+    "hn0mxf2": "Home",
+    "h2x15xq": "EDUDATA Model",
+    "hyw3yqt": "Data Index",
+    "hooxax4": "Decision Scenarios",
+    "h1hw8bsj": "Governance &amp; Safeguards",
+    "h15g8w42": "Resources",
+    "h1rju5ni": "Partners",
+    "hha8chp": "A European project under Erasmus+",
+    "h8iu9ei": "Practical guidelines for using education data well",
+    "h1qphvy4": "EDUDATA (Digital Education Data Governance) helps schools and education authorities use the data they already hold to make better decisions about teaching, digital infrastructure and learner support, while protecting the rights of learners and staff. Its central rule is simple: start with the decision, not the dataset.",
+    "h183jjui": "Explore the Model",
+    "h10okgwi": "Open the Data Index",
+    "h1jitbcc": "<span><strong>EDUDATA does not collect data.</strong> It is not a central repository: it does not transfer national records, publish personal data or make automated decisions.</span>",
+    "hof3ovi": "EDUDATA in brief",
+    "h1ri6cg": "What it is",
+    "h1dkgyax": "A set of guidelines (the EDUDATA Model) and a catalogue of education data (the Data Index).",
+    "h4cofj5": "Purpose",
+    "h8xt8fu": "Turn education data into clear, fair decisions that someone owns and reviews.",
+    "h1i47bgv": "Who it is for",
+    "hvuw958": "School leaders, school data teams, technical staff and education authorities.",
+    "h14gwhko": "Where",
+    "h121a5t6": "A European Erasmus+ project with partners in Greece, Cyprus, Romania and Finland.",
+    "hfc53ig": "About the project",
+    "h1wbra42": "What is EDUDATA?",
+    "h97xbjv": "EDUDATA is a European project under the <em>Erasmus+</em> programme (Forward-Looking Projects). Partners from Greece, Cyprus, Romania and Finland, with Ionian University and the technical partner INNOVADE leading this work, address one question: how can schools use digital education data responsibly to improve teaching, access and learner support?",
+    "h15jabwe": "The project produces two connected outputs. The <em>EDUDATA Model</em> is a set of guidelines: ten principles, clear roles, a five-step route from a question to a reviewed action, safeguards for privacy and AI, and five worked school scenarios. The <em>Data Index</em> is a public catalogue that explains what selected education data mean, where they come from and how they may be used.",
+    "h14rs28b": "Why is this needed? Schools and authorities often hold more information than they can use with confidence. The same label, such as attendance, can be calculated in different ways in different systems, and responsibility for the data is often split between a technical provider, a ministry and the school. EDUDATA makes meaning, responsibility and limits clear before anyone acts on the evidence.",
+    "h16hm8hn": "How to begin",
+    "h1cp41j5": "Where to start",
+    "hfos3rk": "Start with the decision, then check the evidence and safeguards, and finish by reviewing what the action achieved.",
+    "hruku4d": "Understand the Model",
+    "h1q4dgpe": "Learn the principles, roles and five-stage decision cycle.",
+    "h88hpdy": "Go to the Model",
+    "h10qlhpr": "Choose a decision scenario",
+    "h1h5nwd1": "See the minimum evidence, action, outcomes and safeguard for a practical question.",
+    "h152gip4": "View the scenarios",
+    "h2k84qo": "Inspect the Data Index",
+    "h1t7me4b": "Read what a concept means, where it may exist and which limitations apply.",
+    "h15oxgc0": "Browse the Index",
+    "hlwf70f": "Apply governance and safeguards",
+    "hg3j4e5": "Confirm responsibility, legal conditions, quality, proportionality and AI boundaries.",
+    "h1dpxhql": "Review the safeguards",
+    "hophdcy": "Architecture",
+    "hgf6wb5": "How the Model fits together",
+    "hvl8fym": "Three things must be present at the same time: responsible people, interpretable evidence and explicit governance. The five scenarios apply them to real decisions, and the Data Index keeps definitions, sources and limitations visible.",
+    "h1glo95u": "The arrows in the diagram represent conceptual and governance relationships. They do not represent transfers of raw personal records.",
+    "hdpjy1n": "EDUDATA Model architecture. People, governed evidence and accountable decision processes connect the five scenarios with the metadata-only Data Index.",
+    "h1eloye9": "D3.1",
+    "h139w45k": "The guidelines: principles, roles, a five-step decision process, safeguards and practical scenarios.",
+    "h1drq5bc": "D3.2",
+    "h1ibb7o4": "The catalogue: what selected education data mean, where they come from and how they may be used.",
+    "hdc7alm": "Website",
+    "h3nah0g": "This website",
+    "hof4gi0": "Brings the Model and the Index together in English, Greek, Romanian and Finnish.",
+    "h12wewpf": "Who uses the Model",
+    "hjvu0v4": "Each group enters at a different point and needs different information. Not every user needs to complete every technical field.",
+    "h1mijx9r": "School leaders",
+    "hkukp6q": "Usually enter through a scenario: identify the decision owner, beneficiaries, minimum evidence and the review date.",
+    "h1ow0v9t": "School data teams",
+    "h1mdje8s": "Interpret patterns alongside teaching, timetable and support context, and record alternative explanations and missing groups.",
+    "h1rguo6": "Data stewards and technical staff",
+    "h1f5n8n0": "Confirm a stable definition, traceable source, suitable update cycle and controlled access route.",
+    "hm9kmne": "National partners and validators",
+    "h17cdhyk": "Confirm that the description reflects the national setting: source authority, calculation rules, access and quality limits.",
+    "h1padbm0": "Next",
+    "huzksmn": "Start with the Model",
+    "h1y7dxn7": "Learn the method before browsing individual data concepts.",
+    "h1mdz7f7": "Next: EDUDATA Model",
+    "h14pkf1x": "D3.1 — EDUDATA Model 1.0",
+    "hgsizkh": "How the EDUDATA Model works",
+    "hkgq15s": "The Model is used as a sequence of human judgements, not an automated workflow. People decide which question matters, whether the evidence is adequate, what action is proportionate and how the outcome will be reviewed.",
+    "h1avjvmk": "Principles",
+    "h1k5751x": "Foundations",
+    "h12o80nx": "Decision cycle",
+    "h19k82qh": "Evidence model",
+    "h1kgp0hy": "Quality",
+    "h921ddt": "Vision and principles",
+    "hrktilw": "Ten guiding principles",
+    "hou4kby": "Use digital evidence to improve teaching, access and organisational capacity while protecting the rights and agency of learners and staff. The principles fall into four groups: decision value and proportionality, meaning and quality, accountability, and equity, privacy and review.",
+    "h1g8g9a9": "Model architecture",
+    "hai6zjq": "People, evidence and governance",
+    "h1kvrass": "Reliable data without a decision owner produces analysis but no accountable action. An authorised process can still lead to a poor decision if the indicator means different things across schools. A well-defined indicator is not enough if access, retention or responsibility have not been agreed.",
+    "hakbkws": "The same dataset may be right for annual national planning and wrong for an immediate decision about an individual learner.",
+    "h16jkvzi": "EDUDATA Model architecture. Arrows show conceptual and governance relationships, not transfers of raw personal data.",
+    "hoghist": "Design foundations",
+    "hupy6zf": "What the Model builds on",
+    "hib2ps0": "Nine foundations are applied in sequence: the OECD framework locates the question, DigComp, DigCompEdu and SELFIE give a shared language, project evidence tests national fit, GDPR and FAIR address lawful processing and metadata quality, and AI guidance comes last. Framework alignment does not by itself establish quality, lawful access or comparability.",
+    "h1mr0jd0": "Foundation",
+    "h1jao424": "Role in EDUDATA",
+    "h16ru99q": "Limit of use",
+    "h9okxn4": "OECD Analytical Framework",
+    "hs6sg3t": "Policy domains, system-level structure and quality, equity and efficiency outcomes.",
+    "h1dq7rh8": "Provides the architecture; does not define individual indicators or authorise processing.",
+    "hdjf8yv": "DigComp 3.0",
+    "h1oywngw": "Learner and citizen digital-competence taxonomy.",
+    "hzqmp8f": "The instrument and evidence level must be recorded; self-report is not demonstrated competence.",
+    "h16v3hp0": "DigCompEdu",
+    "h3trtc6": "Educator competence and pedagogical use of digital technologies.",
+    "h1cnkpqm": "Supports professional development and reflection, not staff performance ranking.",
+    "h5urrwt": "SELFIE",
+    "h5e855k": "School-level baseline and follow-up reflection.",
+    "hw9k7ph": "School-owned self-reflection should not be used for external ranking.",
+    "hp7dlia": "Comparative Mapping Report",
+    "h112disf": "Evidence from the four national data landscapes.",
+    "h12i4d55": "Supports Core and Extension selection; thematic evidence is not record-level validation.",
+    "h19tfksu": "Governance Matrix",
+    "h1dypqbs": "Roles, responsibilities, access conditions and data flows.",
+    "hwu04gz": "Technical custody must not be confused with authority to interpret or act.",
+    "hgjgksw": "GDPR",
+    "h8dm0kd": "Lawful, fair, secure and proportionate processing.",
+    "h1mjcv2n": "A framework mapping does not replace lawful basis, minimisation or DPIA review.",
+    "hrqfhug": "FAIR principles",
+    "hm4xmn1": "Findable, accessible, interoperable and reusable metadata.",
+    "h1nysahv": "Accessible means under stated conditions, not necessarily open access.",
+    "h1i8on5a": "Project AI guidance",
+    "h1hn3u5n": "Responsible, trustworthy and purpose-linked future AI use.",
+    "h17be3ci": "Machine readability does not create permission for training, profiling or high-stakes automation.",
+    "hrzuhr9": "The five-stage decision cycle",
+    "h1f15k70": "Every use of EDUDATA follows the same five stages. They give a common record of how a question became an approved action, and show where the process should pause or go back a step.",
+    "hds54dy": "<span><strong>Stop condition:</strong> if no realistic action or accountable decision owner can be identified, the data request should normally stop.</span>",
+    "hy4bmcz": "EDUDATA school decision cycle. A repeatable progression from framing a decision to reviewing outcomes and revising or retiring the evidence used.",
+    "hq7q9fq": "Frame",
+    "hx90ow1": "Write the decision as a question. Name the owner, intended users, affected groups and feasible actions.",
+    "hoqqg2v": "Check",
+    "h1vxipzo": "Confirm definition, source, quality, update period, access, authority, aggregation and burden.",
+    "h6khkpm": "Interpret",
+    "h15lnjxs": "Examine patterns with professional knowledge, missing groups, alternatives and comparison limits.",
+    "h13woxt7": "Act",
+    "hjdcgic": "Choose a proportionate response, document why, assign responsibility and set a review date.",
+    "htnr3lt": "Review",
+    "h11nrvy7": "Measure outcomes and unintended effects; revise the action or retire the indicator.",
+    "h1i3jtyh": "Worked example: from attendance evidence to support",
+    "h14smyx0": "A school notices lower participation during particular periods and asks whether a change in timetable, access support or pastoral provision is needed.",
+    "hcscafh": "Stage",
+    "hup6tlc": "What happens in the example",
+    "h1j0deig": "The question is set at cohort or timetable level, because the first purpose is to find a possible organisational barrier. The school leader is the decision owner, and feasible actions are recorded before more information is requested.",
+    "hu91zc6": "The data steward confirms the attendance definition, reference period, population and treatment of authorised absence. If a cohort-level rate can answer the question, the process does not start with identifiable learner histories.",
+    "h3zjz6o": "The data team reads the pattern alongside timetable changes, transport, connectivity, accessibility and support. A difference between groups is a prompt to investigate, not evidence that a learner lacks motivation or presents a risk.",
+    "h1a930nz": "The school chooses a bounded measure, such as a timetable adjustment or extra support for a set period, and records why, who implements it and how it will be followed up.",
+    "h1wa2i36": "At the agreed date the school checks whether participation improved and whether the measure caused exclusion or extra burden. No improvement does not justify more intrusive monitoring; it may mean the first explanation was incomplete.",
+    "hfssdde": "Common Data Core and National Extensions",
+    "h18c3fo7": "D3.1 explains how evidence is used in a governed decision; D3.2 provides the record explaining what each concept means. A concept enters the Common Data Core only if it supports a defined decision, has a workable common meaning across the four countries, has an identifiable source and authority with a feasible use, and is of sufficient quality and traceable to a recognised framework.",
+    "h153pr63": "Common Data Core",
+    "h1ce7pi3": "National Extensions",
+    "h1gqyxox": "Domain",
+    "h1frr4j7": "Concept",
+    "h3pd73": "Status",
+    "h1wy9me8": "Minimum representation",
+    "hwdrj7v": "<span><strong>Evidence status:</strong> \"confirmed feedback\" means a theme appears in partner material. It does not confirm exact fields, source ownership, legal authority, access conditions or technical readiness.</span>",
+    "h1gvf8pr": "Core-Ready is not \"comparable\"",
+    "h18ljqcu": "Attendance is Core-Ready because all four countries collect it. National rates still cannot be compared until calculation rules, authorised absence, denominators and disclosure controls are confirmed.",
+    "h1805i7i": "Why some concepts are conditional",
+    "hq77hvc": "Digital competence depends on the framework, instrument and method. A self-assessment score, a classroom task and a formal assessment are not equivalent evidence.",
+    "h6s21n9": "Not in the Core",
+    "hi5u10v": "Raw platform logs, automated risk labels, special-category learner records, rankings and non-equivalent competence scores. Exclusion does not ban lawful national use.",
+    "h1e6hpsv": "Evidence for the Core across the four countries",
+    "h1xy1zs7": "Each proposed Core concept appears in the comparative mapping (D2.1, source P2) for Greece, Cyprus, Romania and Finland. \"Thematic evidence\" means the concept is part of the national landscape. It does not confirm the exact national source, authority, calculation or access route: those stay pending until an authorised national response is attached.",
+    "htgr0hn": "Proposed status",
+    "h1kl1wqi": "Greece",
+    "h13w72cz": "Cyprus",
+    "h17dojuo": "Romania",
+    "hm59cub": "Finland",
+    "h1vgi6jd": "Evidence needed before a concept is confirmed as Core-Ready",
+    "h67c2ek": "Each country must supply the following before a proposed status becomes a confirmed one.",
+    "h1wt8chw": "Evidence",
+    "h8kttxj": "What each country confirms",
+    "h15q42pa": "Official national term and definition",
+    "h18ehk0z": "Authoritative wording, inclusions and exclusions.",
+    "h1tevaq0": "Source and authority",
+    "htr1i6z": "Named system or source, and the organisation responsible for it.",
+    "hzsqfha": "Population and calculation",
+    "h18s1ol9": "Coverage, unit, numerator, denominator, period and exclusions.",
+    "hb8qoo7": "Availability and access",
+    "h1i669l1": "Actual availability, access class and approval route.",
+    "h1au427t": "Quality and comparability",
+    "h16sj6y": "Known checks, gaps and comparison status.",
+    "h1xqgh5n": "Governance and permitted use",
+    "h1scyw4p": "Owner, steward, validator, permitted and prohibited uses.",
+    "ha1dn9d": "Evidence reference",
+    "h966p2g": "Traceable document, specification or authorised confirmation.",
+    "h60jy1n": "Validation record",
+    "h1eqmwvs": "Validator, organisation, date, decision and conditions.",
+    "h1hfpl8x": "Comparability and quality",
+    "hjqx8w9": "Comparability and data quality",
+    "h1wxvcpu": "Two systems can exchange the same technical field and still describe different situations. Before comparison or reuse, the Model checks four layers of alignment, and judges quality against the decision rather than as a single score.",
+    "h1pq2h0q": "Legal",
+    "h1ym96pa": "May the information be used?",
+    "hlqvc0p": "Authority, purpose compatibility, access and retention.",
+    "hrigfve": "Organisational",
+    "h1yuhipy": "Who owns each step?",
+    "hxwychx": "Roles, approvals, processes, service levels and change control.",
+    "h848w1t": "Semantic",
+    "h1bt581e": "Does it mean the same thing?",
+    "h1pog2fc": "Definition, population, denominator, period, coding and crosswalk.",
+    "hx2f5ns": "Technical",
+    "h1018xtn": "Can systems preserve it?",
+    "hh1ivy1": "Format, interface, identifiers, version, security and validation.",
+    "h1azo53v": "Decision-specific quality:",
+    "hwgku7d": "Completeness",
+    "hly79s4": "Timeliness",
+    "h1a9zop3": "Consistency",
+    "hu7ru84": "Accuracy",
+    "h1k9tlrh": "Comparability",
+    "hj9f9c5": "Bias &amp; coverage",
+    "hkb0yfp": "Burden",
+    "h14velud": "Minimum specification for an indicator",
+    "hjzc0pw": "If the population, denominator or reference period is missing, a reader cannot tell whether two values describe the same thing.",
+    "h8pkkxy": "Item",
+    "hh3yxug": "Question to answer",
+    "h3ormio": "Definition",
+    "h1s5669l": "What is included and excluded?",
+    "h1s4ispe": "Population",
+    "h1fliphb": "Which people, institutions, assets or events are represented?",
+    "h1beegm2": "Unit and denominator",
+    "hw0k8hw": "How is the measure expressed and calculated against what?",
+    "hbje5hj": "Reference period",
+    "hg8vsbq": "Which academic year, term, event period or survey wave applies?",
+    "hb8pujm": "Source and method",
+    "h1m36h6w": "Administrative entry, survey, assessment, log, inventory or calculation?",
+    "h1scc4jp": "Aggregation",
+    "hc6o8xe": "What is the lowest permitted level for use or publication?",
+    "h17o7w3n": "How complete, timely, consistent and accurate is it?",
+    "hk7rk2e": "Comparison status",
+    "h11fl50b": "Validated, adjusted, national only or not assessed?",
+    "hwfi0z2": "Checking quality against the decision",
+    "hfngne4": "An annual inventory may be fine for national budget planning but too old for an urgent repair decision.",
+    "hiekeir": "Dimension",
+    "h6ikx1": "Question",
+    "hyi4uer": "Rule",
+    "h123h7r7": "Are expected schools, people or assets represented?",
+    "hhk2jj1": "Show coverage and missing groups.",
+    "h17zerhn": "Is the update cycle suitable?",
+    "h11cimfe": "Do not use stale evidence for immediate action.",
+    "h12jiydr": "Are definitions stable over time and providers?",
+    "h1omuuce": "Document changes and breaks.",
+    "h1mlbnlb": "What checks support correctness?",
+    "h17r3tql": "Name checks or state that they are not documented.",
+    "hx8g6b5": "Are population, unit, period and coding aligned?",
+    "h1oulcx1": "Do not rank or pool without evidence.",
+    "hhz4hhd": "Bias and coverage",
+    "h1b1hnm3": "Who or what may be under-represented?",
+    "hzu4u": "Interpret gaps before action.",
+    "hsria3q": "What work does collection create?",
+    "h1p4n1lv": "Prefer existing low-burden sources.",
+    "h1eorfwi": "Comparing attendance",
+    "hb1htvk": "Each partner states the education level, population, scheduled-time definition, authorised absence, period and denominator. A rate based on attended periods is not the same as one based on registered school days. The comparison status is published with the value.",
+    "h15b6ygq": "Comparing device availability",
+    "h199bzp9": "One inventory counts all purchased devices, another only assigned ones, a third only those that passed a recent check. Without an agreed unit, functional-status rule and reference date, the data can support local repair decisions but not cross-country ranking.",
+    "heg47g1": "Look up the concepts in the Data Index",
+    "hl18qm2": "Next: Data Index",
+    "h1m276am": "D3.2 — Digital Education Data Index",
+    "htkl4gm": "The Digital Education Data Index",
+    "h1qzqeac": "The Index records the meaning, source, availability, quality, governance, permitted use and validation state of selected concepts. It contains metadata, not raw data: no personal identifiers, learner or teacher histories, credentials, unrestricted logs or access to national systems.",
+    "h1kphdjf": "Model and Index together",
+    "hqx38j2": "How the Index works with the Model",
+    "h192p83k": "A user starts in D3.1 with an educational question and a decision owner, checks D3.2 to see what the concept means, whether a source is confirmed, what limits apply and which uses are permitted, and then returns to the Model to interpret, act and review.",
+    "h1vlsio6": "Model element",
+    "h12gfv7u": "What the Index records",
+    "h1n0sau0": "Purpose, limits and prohibited uses.",
+    "hyfvqd5": "Governance",
+    "h17xs35s": "Owner, steward, validator, decision users and oversight.",
+    "h1laac34": "Data domains",
+    "hxivz0z": "Common Core and National Extension classification.",
+    "h1yoc10g": "Links from evidence to context, baseline, action and follow-up.",
+    "h240ejn": "Definition, population, unit, period, coding and status.",
+    "h167duka": "Safeguards",
+    "h195k5rs": "Access, personal-data status, controls, AI class and exclusions.",
+    "hn0vgrd": "<span><strong>Publishing metadata is not granting access.</strong> A public record can say that a national source exists while stating that access is controlled, restricted or not available for the proposed purpose.</span>",
+    "hooy235": "Read the plain-language definition, intended use, quality statement and interpretation guidance.",
+    "h1ya4by2": "Data stewards",
+    "h1keyq3p": "Maintain meaning and traceability: changes to definition, coding, reference period, method and authority.",
+    "h6s7cpi": "National validators",
+    "h10px8sk": "Use the record as a checklist of statements that need national confirmation.",
+    "h1bcawqz": "Technical implementers",
+    "hgxy7fn": "Use persistent IDs, controlled vocabularies and export rules so document, website and files describe the same concept.",
+    "h1ci7qyx": "Record structure",
+    "hud4dr6": "What a record contains",
+    "hfosrj8": "Every record combines eight connected metadata groups. A weakness in one affects the others: an unclear denominator limits comparability, an unconfirmed authority limits publication, and an outdated source may not suit an immediate decision.",
+    "hqlwphm": "Read a record in order: what does it mean, where may it exist, who is responsible, is it reliable enough, what use is allowed, and has it been validated? The diagram is a structural map, not a data flow.",
+    "h17yw0p7": "Structure of an EDUDATA Data Index record. Eight metadata groups make meaning, source, limitations, responsibilities, permitted use and validation status visible.",
+    "h53dg0q": "Metadata coverage",
+    "hx028q8": "The eight metadata groups",
+    "h1f1o9lc": "Each field is marked <strong>R</strong> (required for every published record), <strong>C</strong> (required when it applies, e.g. personal data, restricted access, comparability or AI) or <strong>O</strong> (optional enrichment). The full field dictionary is in Annex A of D3.2.",
+    "h2maw9w": "Which concepts get into the Index",
+    "hdbbxmt": "Test",
+    "h1c2wkdw": "Decision relevance",
+    "h1gisxas": "Which named decision or scenario uses it?",
+    "h1yz1bd3": "Four-country evidence",
+    "hjbj755": "Documented across all four countries, or clearly an Extension?",
+    "h3n9zq1": "Semantic clarity",
+    "h142zj2o": "Can definition, population, unit and period be stated?",
+    "h1bwv29u": "Operational availability",
+    "h1ihomsn": "Is there a named source and authority?",
+    "h1awufu2": "Proportionality",
+    "h1p5p5hs": "Can existing information be reused without extra burden?",
+    "h9iwppz": "Legal feasibility",
+    "hgccmwl": "Can lawful access and safe aggregation be described?",
+    "het7qg7": "Is it fit for the intended decision?",
+    "h1pmvw88": "Framework traceability",
+    "h8nph5w": "Does it map to a recognised reference or national code?",
+    "h1pfx3gd": "What a record needs before publication",
+    "h1ks2b1a": "Condition",
+    "h1j0ihjs": "Selected scope",
+    "h6saxfr": "Approved as Common Core, National Extension or case study.",
+    "h1dqjwr9": "Named decision/scenario and intended users.",
+    "h1x7ffux": "Canonical definition, population, unit, period and aggregation.",
+    "h1u4gt1h": "Source traceability",
+    "h1czkjn4": "Named source and authority, or an explicit \"to be confirmed\".",
+    "hdkiq3a": "Owner, validator, access, data status, permitted and prohibited use.",
+    "h1s19kn0": "Quality, comparability, gaps and assessment date.",
+    "h1hwihd0": "Validation label",
+    "hl34x4u": "Illustrative, partner-reviewed, nationally validated or retired.",
+    "h2pi3qe": "Public safety",
+    "h5c8dwc": "No raw values, identifiers, credentials, small-cell outputs or restricted security details.",
+    "hy27xdp": "Governance levels recorded in every record",
+    "h16myxin": "Each record states where the source is controlled, who validates it, where the evidence may support a decision, who publishes the metadata and who approves access. A record can therefore appear under more than one governance level without implying that authority moves between levels. The governance-level filter in the catalogue below uses these fields.",
+    "h4d0paf": "Field",
+    "hzmrp9r": "Allowed values",
+    "h1ff8fwe": "Source level",
+    "h13813u8": "EU; consortium; national; regional; municipal; provider; school; classroom",
+    "halbvbh": "Where the source is generated or operationally controlled.",
+    "h10r7yuk": "Validation level",
+    "h7n8jw1": "consortium; national; regional; provider",
+    "h2473xy": "Level authorised to confirm the record description.",
+    "h1xdaog7": "Decision-use level",
+    "h1mio256": "EU; national; regional; municipal; provider; school; classroom",
+    "h13d4xs9": "Level at which the evidence may support a named decision.",
+    "h1u73bpj": "Publication level",
+    "hnb15nx": "Level responsible for publishing the metadata.",
+    "hmmk9f": "Access-approval level",
+    "hdfr7xb": "national; regional; municipal; provider; school; data owner",
+    "h3lvv7r": "Level or role that authorises access to the underlying information.",
+    "h144nvkm": "Catalogue",
+    "ha6iiqr": "Browse example records",
+    "hpts43n": "Fourteen records: the ten proposed Common Core concepts and four National Extensions. Every record fills the complete metadata structure, but none is nationally validated yet: unknown national facts are marked as pending rather than invented. Attendance is the worked example: easy to recognise, but hard to compare safely.",
+    "hvy0dbv": "Search records",
+    "h1goax8x": "All domains",
+    "h1diicx": "Country",
+    "h15yu7om": "All countries",
+    "hrpvfkb": "Scope",
+    "hi91pri": "All records",
+    "h3nf6rf": "Governance level",
+    "h19fwikz": "All levels",
+    "h1jywnta": "AI suitability",
+    "hyx9nq6": "AI classes for Index records",
+    "h13le2r6": "AI suitability is classified separately from technical format and FAIR quality. Records are AI0 or AI1 by default; each record gets the lowest class its evidence supports, and any higher class needs a separate written approval that does not follow from publication.",
+    "h11916hp": "Not allowed in Model 1.0",
+    "h1xzdjse": "Individual dropout, discipline, admission, grading, SEN or teacher-performance risk scores.",
+    "h167bqbc": "Emotion recognition, biometric categorisation, inferred sensitive traits or re-identification.",
+    "hjmwhpm": "Training on personal education data just because a source is machine-readable.",
+    "h8nv9as": "Human review that cannot competently reject or override an output.",
+    "hsj7mbh": "Validation steps",
+    "h551f": "How a record is validated",
+    "h5vop6t": "The outcome can be positive, conditional or negative. A rejected description keeps its audit trail so the same assumption is not repeated later.",
+    "h1vx1qy1": "<strong>Meaning:</strong> confirm definition, population, unit, denominator, period and aggregation.",
+    "h14b2132": "<strong>Source:</strong> confirm exact source, authority, update cycle, format and realistic access route.",
+    "h1kzh324": "<strong>Governance:</strong> confirm owner, steward, validator, lawful authority, compatibility, retention, security and disclosure control.",
+    "hr49q02": "<strong>Quality:</strong> confirm completeness, timeliness, consistency, accuracy, missingness and exclusions.",
+    "h13vnxyj": "<strong>Comparability:</strong> confirm whether comparison is valid, adjusted or inappropriate.",
+    "h1u58kqp": "<strong>Decision use:</strong> confirm the decision link and interpretation boundary.",
+    "hocl291": "<strong>AI class:</strong> assign conservatively and record prohibited uses.",
+    "h1bo0sh4": "<strong>Record:</strong> validator, organisation, date, evidence and next review date.",
+    "h8zyhbi": "Who checks what",
+    "h1anbxhp": "Questions on educational meaning or framework alignment go to IURC; questions on source authority, access and national operation stay with the national organisation. IURC checks consistency before the maintainer publishes.",
+    "hc5rg32": "When a record is reviewed",
+    "h15ouqhz": "On the source's update cycle, and whenever a source is replaced, a definition or code changes, the authority or access conditions change, or a new use is proposed.",
+    "h1n4ah6v": "Retiring a record",
+    "hc524z4": "Retired records are not deleted. They point to any replacement and explain why they are no longer suitable, so earlier exports and citations still make sense.",
+    "h1n6vkud": "Record-level national validation form (20 items)",
+    "h1y4mmo4": "Completed separately for each record and country. It records factual confirmation, not a general opinion on the report. Empty items stay pending and do not count as approval.",
+    "hnbgr71": "Validation item",
+    "hl9evqd": "Partner entry",
+    "hoe24py": "Record ID and country",
+    "hclgbza": "Validator, role and organisation",
+    "h1yqk92w": "Official national term",
+    "h2a5u9w": "Authoritative definition and evidence reference",
+    "h1i79uyx": "Source system and responsible authority",
+    "htm4z1a": "Population, unit, numerator and denominator",
+    "h147iia5": "Reference period, exclusions and aggregation",
+    "hjzwebj": "Availability, format and update cycle",
+    "h1xd5r9a": "Owner, steward and access-approval authority",
+    "h1nt29v1": "Access class and personal-data status",
+    "h1f028hs": "Permitted and prohibited uses",
+    "h1yeela": "Quality, missingness and known limitations",
+    "h24aygt": "Comparability decision",
+    "hnec9z9": "Validated / adjusted / concept only / national only / not assessed",
+    "htmeu15": "Governance levels confirmed",
+    "h1wr54il": "Source / validation / decision use / publication / access approval",
+    "h18nds55": "AI suitability and prohibited AI uses",
+    "h8lnwve": "Validation outcome",
+    "hhfnd6w": "Validated / validated with conditions / rejected / unable to confirm",
+    "hn3ji4y": "Conditions and required corrections",
+    "hei6mny": "Validation date and evidence attachments",
+    "h1qwtrkp": "Next review date or trigger",
+    "h1c7xi0s": "Index maintainer completion record",
+    "h1g25y4l": "See the evidence used in practice",
+    "h1dnp33n": "Next: Decision Scenarios",
+    "h1mq0jyr": "Applying the Model",
+    "h1cnokoa": "Five decision scenarios",
+    "hz4d03q": "The scenarios use the same structure across Greece, Cyprus, Romania and Finland, although national systems and access routes differ. They are not instructions to collect every listed measure, and no indicator is a complete explanation of learner or staff behaviour.",
+    "h1gvmqkj": "Decision",
+    "hn6zduc": "Name the question and accountable owner.",
+    "h58lugg": "Select the minimum necessary concepts.",
+    "h2wk0tb": "Action",
+    "hei96ko": "Choose a feasible and proportionate response.",
+    "haktdk0": "Outcomes",
+    "hceyy30": "Set measures and a review date.",
+    "h11emcz1": "Safeguard",
+    "h1hzylpf": "State what must not be inferred or automated.",
+    "hsej5rb": "Roles, privacy checks and AI rules",
+    "h1yf79be": "Next: Governance &amp; Safeguards",
+    "h1y4tg5e": "Responsibility, privacy and AI",
+    "hnidwb": "Governance and safeguards",
+    "h1wa0fuy": "EDUDATA separates authority over a decision from authority over the underlying data. Several roles may sit in the same organisation, but each must be explicit so that running a system is not confused with the authority to interpret, publish or act.",
+    "h106q4tg": "Governance roles",
+    "hc8s67s": "Who is responsible for what",
+    "h1x46wh": "Example: a school wants to cut disruption from unreliable learner devices. The school leader owns the repair or investment decision; the data steward checks how \"functional device\" is defined; the technical custodian confirms repair status but does not decide who gets priority.",
+    "h1kmc1hu": "How data moves through a governed process",
+    "hiuj7d4": "The flow is not always linear: a quality problem can send the process back to the source, and a governance concern can stop it. Listing a concept in the Index does not transfer records to EDUDATA or approve a new use.",
+    "hr5qyuw": "Source",
+    "h2aznl2": "Data stay in an authorised system, inventory, assessment or proportionate survey.",
+    "hfnqpxw": "No transfer is implied by Index publication.",
+    "hgy1qqi": "Validation",
+    "hx3ha01": "Authority and steward check definition, coverage, quality and update cycle.",
+    "h1hxa1eu": "Weaknesses remain visible.",
+    "hpbsm6o": "Transformation",
+    "hi6r7fd": "Only approved aggregates or protected extracts are created for the purpose.",
+    "h1r8mpog": "Suppression and access rules apply.",
+    "hnda7yj": "Interpretation",
+    "h1hz3fl5": "Responsible users combine evidence with educational context.",
+    "h66qvtx": "No automatic decision.",
+    "h15n9m42": "Action and review",
+    "hhfafek": "Decision owner records action, outcomes and revisions.",
+    "h8beei0": "Metadata and change history are updated.",
+    "h19j5wez": "Handovers",
+    "h15t4t41": "Ministries, municipalities, providers and schools often each hold part of the route. At every handover, the receiver should know the purpose, permitted detail, source limits and who owns the next decision. A central indicator is not an instruction.",
+    "h1x4dval": "Pause and escalation",
+    "h15dg196": "A steward can pause when a definition changes without a crosswalk; the DPO can escalate new linkage or monitoring. Record the reason and who will resolve it.",
+    "hxnk6sf": "Refusal",
+    "hc5hsgx": "A school leader may refuse a ranking that is not educationally justified, even if it is available. Pauses and refusals show the model is working, not failing.",
+    "h1snftdg": "Governance levels and their authority",
+    "hxb27hj": "The organisation that defines a common concept is not necessarily the one that confirms a national source, approves access or makes a school decision. EDUDATA therefore keeps each governance level's authority separate.",
+    "hi4lhtp": "Level",
+    "h1shvp76": "Typical authority",
+    "holdhot": "Explicit boundary",
+    "h1i1jn6l": "Consortium / WP3",
+    "h18ysatq": "Common Model, schema, scientific consistency and public metadata release process.",
+    "hpsnvzw": "Does not validate national legal authority or open national systems.",
+    "hwaxbzr": "National",
+    "h1o9soko": "National definition, source authority, access conditions, validation and national comparability.",
+    "h4fnnmg": "Does not replace the educational decision owner.",
+    "h1mhher5": "Regional / municipal",
+    "h12ovbu3": "Regional services, infrastructure, resources and locally mandated administration.",
+    "hkimwdm": "Applies only where the national system assigns this responsibility.",
+    "h1fwgdgx": "School / provider",
+    "h1tq25df": "Educational question, contextual interpretation, proportionate action and follow-up.",
+    "hefuxpw": "Does not redefine national concepts or authorise unrelated processing.",
+    "hwj8425": "Data owner / controller",
+    "hmti8de": "Purpose, means, lawful authority and access to the underlying processing.",
+    "h1meroho": "Metadata publication does not transfer this authority.",
+    "hdj961": "Technical processor / custodian",
+    "h1pqyafn": "Approved system operation, security, transformation and technical implementation.",
+    "h3zntuk": "Technical capability is not decision or validation authority.",
+    "hhhvrzr": "Multilevel responsibility matrix",
+    "h4ixd67": "A = accountable, R = responsible, C = consulted, I = informed. This is a proposed allocation for partner validation, not a claim that national mandates are identical. Each partner confirms the responsible organisation, any level that does not apply and the escalation route; until then the assignment stays pending. National law, institutional mandates and documented consortium decisions take precedence.",
+    "h17yt05o": "Activity",
+    "h17hfrrp": "Technical / Index",
+    "h1yueftk": "Maintain common Model and schema",
+    "hum430x": "A/R",
+    "h1iy8fea": "C",
+    "h1km61k4": "I",
+    "h1no1o6t": "R",
+    "h27ytse": "Select proposed Common Core concepts",
+    "h1427z6e": "Confirm national definition and source",
+    "h2e3n6n": "Confirm national legal / access conditions",
+    "h1gfgbcq": "Maintain source data quality",
+    "hyry4fi": "A/C",
+    "h1fln9hz": "R/C",
+    "h1ie980c": "A",
+    "htjm3y4": "Validate national Index record",
+    "h1hj2wpx": "Define school decision and action",
+    "ht9o3b1": "Interpret evidence in context",
+    "h1j9cqie": "Publish public metadata",
+    "h106atgo": "Approve access to underlying data",
+    "hoqg4es": "Approve higher-risk AI use",
+    "h1u80qsw": "Manage incident or complaint",
+    "hq9cr7k": "Approve material record change",
+    "h1jtx7rh": "Retire or supersede a record",
+    "h1jgze3m": "Escalation routes",
+    "huxysel": "When responsibilities overlap or a problem appears, the issue moves from its first owner to a named escalation point, and the evidence is kept.",
+    "h1a19rqb": "Trigger",
+    "h2vf1wm": "First owner",
+    "h15y7l92": "Escalate to",
+    "h6jwgcs": "Evidence kept",
+    "h4cr15c": "Definition or crosswalk disagreement",
+    "h1bsbmi5": "Data steward",
+    "hsumqgw": "National validator and IURC scientific lead",
+    "h1lrez80": "Issue, alternatives, decision and effective date.",
+    "h1ux5izc": "Unclear source authority or access",
+    "hj2sez9": "Proposed national validator",
+    "hka7nco": "Data owner / controller and relevant national authority",
+    "hlk4ikk": "Authority reference and access decision.",
+    "h1uh07dj": "High-risk personal-data processing",
+    "h1dg0b8s": "Decision owner / data owner",
+    "h18yim3q": "DPO or legal function before use",
+    "hp3eqew": "Screening, advice, DPIA decision and conditions.",
+    "hqkhsfp": "Quality failure or material missingness",
+    "h114mgv3": "Decision owner and validator",
+    "h4gkbt6": "Assessment, affected decisions and remediation.",
+    "h1a1edsn": "New AI2–AI4 use",
+    "h117dvkg": "Decision owner",
+    "hndkuz1": "Data owner, DPO / legal and designated approval body",
+    "hw0hb73": "Purpose, model, data, safeguards and approval.",
+    "hywmwwx": "Incident, complaint or rights request",
+    "hqk63eg": "Operational owner",
+    "hjqy0k8": "Controller, security / DPO and competent authority where required",
+    "hj3fpu": "Incident record, response and corrective action.",
+    "h1aubbrz": "Material change to public metadata",
+    "h1dd37yv": "Index maintainer",
+    "hxyvdk5": "National validator and IURC",
+    "hmf5v3g": "Change request, evidence and release record.",
+    "h1cbpgrz": "Privacy and proportionality",
+    "h535d7a": "Minimisation starts before a source is chosen. For ordinary planning, authorised aggregates are often enough. New linkage, systematic monitoring, special-category information or person-level profiling needs a separate necessity review and may need DPO or legal escalation.",
+    "h1y3fyw8": "Aggregate data are not automatically anonymous: small groups or rare combinations can still identify people, so disclosure risk is checked before publication.",
+    "hh4n3vb": "Privacy and proportionality decision path. The checks required before moving from aggregate evidence to more detailed or higher-risk processing.",
+    "h11xq79z": "What to record before going beyond aggregates",
+    "h1sfrcvy": "Evidence to keep",
+    "h1i03nfl": "What is the purpose?",
+    "h109ucyx": "Decision, users, expected action and necessity.",
+    "h15fyqfx": "What information is needed?",
+    "h506fqk": "Concepts, population, granularity and justification.",
+    "h19yxnt6": "Who is responsible?",
+    "h10wgtwy": "Owner/controller, processor, steward, validator, decision owner and DPO contact.",
+    "hxq1a92": "What authorises processing?",
+    "h1wb2vz9": "Article 6 basis or mandate, and Article 9 condition where relevant.",
+    "hbp9ao8": "How long and where?",
+    "hu0rpdl": "Retention, storage, transfers and deletion/review route.",
+    "h2apffb": "Who can access it?",
+    "h1cv8lpy": "Role-based permissions, authentication, logging and output controls.",
+    "h59rv36": "What risks remain?",
+    "h1lkpnul": "DPIA screen, safeguards, incident route, rights information and challenge process.",
+    "h1kwa9mb": "Responsible AI",
+    "hom0nnx": "How AI-supported uses are treated",
+    "h1mr2r6a": "AI literacy, buying a tool and using a dataset are separate decisions. A school can teach AI literacy without deploying any AI system. Machine-readable metadata does not make the underlying data suitable for training, profiling or automated decisions. Treatment must stay consistent with the EU AI Act.",
+    "h181q16g": "Needs specialist DPO / legal review first",
+    "hx7ca8y": "Individual profiling.",
+    "h19gi9w5": "Linking sensitive sources.",
+    "h1xdjkrt": "Systematic monitoring.",
+    "h18j6h9d": "Large-scale special-category data.",
+    "h2bjk76": "Cross-border transfers.",
+    "h1l2qoli": "AI that affects individual people.",
+    "h1hyt9f4": "Routine use",
+    "h1vn96qi": "An established purpose, an authorised source and an aggregate output already part of planning. Routine does not mean uncontrolled: definition, quality, access and disclosure rules still apply.",
+    "hz3vvu": "When to escalate",
+    "h15fpvjg": "When the purpose changes, sources are linked, monitoring is introduced, special-category data or new person-level classifications are used, or AI may affect access, assessment or opportunity. Not proceeding stays an option.",
+    "h18e7j9z": "Procurement and oversight",
+    "h16fdjyg": "Document purpose, data, hosting, retention, subcontractors, security, accessibility and exit terms. Name the human reviewer and confirm their authority to override or stop the tool, and keep monitoring after deployment.",
+    "hshoiw": "Before proceeding",
+    "h17ylze6": "Checklist before higher-risk or AI-supported use",
+    "her8hkb": "<strong>Purpose:</strong> specific decision, owner, users, feasible action and review date are recorded.",
+    "hscellk": "<strong>Minimisation:</strong> only necessary concepts and the lowest useful granularity are used.",
+    "h10wsrt8": "<strong>Authority:</strong> lawful basis, special-category condition and compatibility are documented.",
+    "hztnkv3": "<strong>Roles:</strong> controller, processor, steward, validator, decision owner and oversight are named.",
+    "h2b4frp": "<strong>Security:</strong> access, encryption, logs, incidents and output controls are proportionate.",
+    "h1vf6fzo": "<strong>Rights and transparency:</strong> information, correction and contestability routes are available.",
+    "ht5wbea": "<strong>DPIA:</strong> high-risk screening is complete and residual high risk is escalated.",
+    "h1pjzhst": "<strong>AI classification:</strong> prohibited/high-risk screens and meaningful human oversight are documented.",
+    "h1gdb1o9": "<strong>Bias and accessibility:</strong> coverage, discrimination, usability and accessibility are tested.",
+    "h109exeg": "<strong>Exit and review:</strong> retention, deletion, supplier exit, outcome review and change control are defined.",
+    "h8ltpdp": "Reports and next steps",
+    "hlv9dp7": "Next: Resources",
+    "h1s1ug1f": "Reports and delivery status",
+    "hx9b5or": "The website is a structured presentation layer. The reports remain the complete reference for the Model, catalogue schema, contractual coverage, annexes and citations.",
+    "h1l9yy3f": "Version 0.9 · Pre-final English validation copy · 29 November 2026",
+    "h12b9f7b": "EDUDATA Model 1.0",
+    "h1ho36yy": "Purpose, principles, design foundations, multilevel governance and data flow, decision cycle, evidence model, comparability, privacy and AI, scenarios, implementation, and Annexes A–H, including the multilevel governance matrix, consultation evidence, approval readiness and the Common Core country evidence matrix.",
+    "hrt7m6j": "Download PDF",
+    "hmd82it": "Download DOCX",
+    "hsqkbcv": "Digital Education Data Index",
+    "h19cx09j": "Metadata schema with governance-level fields, admission and publication rules, Model 1.0 data scope, fourteen complete pre-validation records, governance, quality and AI classes, interactive Index specification, validation and maintenance, and Annexes A–E, including the record-level national validation form.",
+    "hs8q5o9": "<span><strong>Status of these reports:</strong> complete English masters prepared for structured partner and national validation. No consortium sign-off or national record validation is claimed yet. Proposed governance assignments, country evidence and record-level confirmations stay visibly pending until authorised evidence is supplied.</span>",
+    "howl2dk": "Delivery path",
+    "hr0dfm2": "Roadmap to publication",
+    "hwix1hl": "The pre-final English reports (Version 0.9) are the source for the rest of the contractual package. After partner validation and formal approval they become the approved English master. Definitions stay controlled during translation so all language versions match, and partner silence is not treated as approval.",
+    "h1lfpl2z": "Approval and readiness",
+    "h13wktw7": "Where each part stands",
+    "hfcth6g": "\"Prepared\" means that IURC has produced the English validation material. It does not mean that the responsible partner or governance body has approved it.",
+    "hfs4v5l": "Who confirms it",
+    "hvmvigj": "Current state",
+    "hxpjtli": "Evidence needed to close",
+    "hu5in2q": "English conceptual structure",
+    "hnj0kae": "IURC / WP3 review process",
+    "hpsic3p": "<span class=\"status-badge is-conditional\">Prepared for consultation</span>",
+    "h2sfivn": "Resolved partner review log.",
+    "ho45wdr": "Proposed Common Core",
+    "h1h6efqs": "Consortium plus authorised national input",
+    "hy3l9": "<span class=\"status-badge is-conditional\">Pending</span>",
+    "hky1e6f": "Country evidence matrix and recorded consortium decision.",
+    "h1hvh4lw": "Relevant national partner",
+    "h1i6l272": "National validation form and evidence references.",
+    "hj26dn1": "Multilevel governance matrix",
+    "hq2axf1": "Consortium and relevant national roles",
+    "h1x6w6m1": "<span class=\"status-badge is-conditional\">Proposed; pending confirmation</span>",
+    "h1ajfnyo": "Named assignments, exceptions and escalation routes.",
+    "h1x8p7w8": "D3.2 metadata schema",
+    "hqrqdho": "IURC and technical implementer review",
+    "h1s30kok": "Schema review and issue log.",
+    "h106yubw": "Individual Index records",
+    "hitbwq5": "Authorised national validator",
+    "hdcr4ly": "<span class=\"status-badge is-conditional\">Not submitted / pending</span>",
+    "h8a2yma": "Completed record-level validation forms.",
+    "hvlshzy": "English master release",
+    "h3kedy6": "Authorised project governance body",
+    "h8xua9k": "<span class=\"status-badge is-conditional\">Not initiated</span>",
+    "h1smvv0t": "Formal decision after consultation issues are resolved.",
+    "h98gewi": "Consultation and contribution evidence",
+    "h1qqotd1": "Partner documents, consultation events and formal approval are kept apart. Only evidence present in the project package is recorded as received; missing meeting records or participant confirmations are not assumed.",
+    "ho4495s": "ID",
+    "hat272q": "Country / level",
+    "h1rh1942": "Evidence or consultation",
+    "h1gcet68": "Current status",
+    "hnqhwzj": "How it is used",
+    "h13b7kh5": "CON-001",
+    "h15bqj07": "Four countries",
+    "hlgbqv9": "D2.1 Comparative Mapping Report and national mappings",
+    "hptxrah": "Available as project documentary evidence.",
+    "h5j2s6k": "Supports concept-level scope and country questions; does not validate exact records.",
+    "h12h8re8": "CON-002",
+    "hpo58a7": "IEP consolidated WP3 feedback",
+    "h1uv4gpu": "Available.",
+    "hmyf7b5": "Integrated into Core / Extension rationale and validation questions.",
+    "h12r8d37": "CON-003",
+    "hcbgzzy": "WP3 partner feedback template",
+    "h17wcd02": "Integrated as thematic input; exact source fields remain pending.",
+    "h1456dk2": "CON-004",
+    "hub3prl": "Integrated as thematic input; local source and access fields remain pending.",
+    "h14f5z91": "CON-005",
+    "h6ct84i": "Record-level WP3 feedback",
+    "h13hqa9n": "Not yet received.",
+    "h19ebbe7": "All Romanian record fields remain pending national confirmation.",
+    "h13l7664": "CON-006",
+    "hi48mec": "Consortium",
+    "hfgiypk": "WP3 brainstorming and ideation session records",
+    "hc183pn": "Minutes, attendance and decision records not yet supplied.",
+    "h1qwq7q8": "To be attached when available.",
+    "h13v6rv3": "CON-007",
+    "h485c4q": "Country consultations with 3–4 participants per country",
+    "h1khedn5": "Consultation records not yet supplied.",
+    "hpymgkg": "Participant, date, method, comments and disposition remain pending.",
+    "h1594sby": "CON-008",
+    "hvb5u11": "EU level",
+    "halu1cr": "Advisory-committee consultation",
+    "hsnww22": "Consultation record not yet supplied.",
+    "hfyv33d": "Participant, date, comments and disposition remain pending.",
+    "ha9maod": "What every consultation log entry records",
+    "h1ff0ret": "Required content",
+    "h18pzv29": "Consultation ID",
+    "h1ps8ebr": "Persistent identifier.",
+    "hyt1sx1": "Partner / organisation and role",
+    "hjhlhpg": "Organisation plus participant name or authorised role.",
+    "h1wy7h8t": "Date and method",
+    "htkfpw1": "Meeting, workshop, written feedback or validation form.",
+    "h19pid": "Material reviewed",
+    "h14pwd9u": "Exact section, matrix, concept or Index record.",
+    "h17f6b6u": "Input received",
+    "h1nzjb0z": "Concise factual summary with evidence reference.",
+    "h12yvh04": "Disposition",
+    "h62uogn": "Accepted, partially accepted, rejected or pending, with reason.",
+    "hqa8cex": "Change implemented",
+    "hcczix7": "Exact report section, record field or no-change decision.",
+    "h1hfyyk0": "Open, resolved or superseded.",
+    "ha0ck32": "Still to be supplied by the partners",
+    "h148jfw1": "Named national validators and organisations.",
+    "h1ye399r": "Exact national source systems and authorities, where not yet supplied.",
+    "h1cdzlu": "Country-specific calculation and access conditions.",
+    "h1td5kin": "Completed country consultation records.",
+    "h1867cvb": "Approved multilevel role assignments.",
+    "h1qkt0c8": "Consortium approval and formal sign-off.",
+    "hz7d47h": "The EDUDATA consortium",
+    "hgy5vf9": "Project partners",
+    "h1ocmy2u": "EDUDATA brings together eleven organisations from Greece, Cyprus, Romania and Finland, together with a European network based in Belgium: universities, national education bodies, a regional school authority, research and innovation centres, and a school."
+  },
+  "attr": {
+    "h12abj4a": "EDUDATA home",
+    "higxv7n": "EDUDATA",
+    "hv00hcd": "Primary navigation",
+    "hof3ovi": "EDUDATA in brief",
+    "h1wo39l9": "EDUDATA architecture linking people, evidence and governance to decision scenarios and the Data Index.",
+    "hdfc3fw": "Breadcrumb",
+    "hj0uvb": "On this page",
+    "hggqgwh": "Architecture of the EDUDATA Model.",
+    "h1rb9959": "Five-stage EDUDATA cycle: Frame, Check, Interpret, Act and Review.",
+    "h1pcda6f": "Evidence model views",
+    "hrhq0bc": "Eight metadata groups connected to one EDUDATA Index record.",
+    "h1jikvuf": "Search concept, country or source",
+    "hhje4ps": "EDUDATA privacy and proportionality decision path.",
+    "h1v569x2": "Project partners (links open in a new tab)",
+    "hkce39b": "Ionian University Research Center",
+    "h1ymvr9w": "Institute of Educational Policy",
+    "h31n0mh": "CARDET360",
+    "h1jvlxxq": "Cyprus Pedagogical Institute",
+    "hww3szv": "INNOVADE",
+    "h1btiv0v": "National University of Science and Technology POLITEHNICA Bucharest — Pitești University Centre",
+    "hkc0lsm": "Argeș County School Inspectorate",
+    "h1yuyj56": "University of Jyväskylä",
+    "hityebx": "Lapunmäen yhtenäiskoulu",
+    "h218510": "ALL DIGITAL",
+    "h5dgcps": "Co-funded by the European Union"
+  },
+  "data": {
+    "principles": [
+      [
+        "Purpose before collection",
+        "Name the decision, users and feasible action before selecting evidence."
+      ],
+      [
+        "Educational value",
+        "Reuse or collect information only when it can improve a defined process."
+      ],
+      [
+        "Minimum necessary detail",
+        "Prefer existing aggregates; justify personal or sensitive processing."
+      ],
+      [
+        "Human responsibility",
+        "A named person or body owns interpretation, action and follow-up."
+      ],
+      [
+        "Common meaning, visible difference",
+        "Use shared definitions and disclose national differences."
+      ],
+      [
+        "Quality for the decision",
+        "Assess fitness against the intended use, not an abstract score."
+      ],
+      [
+        "Privacy and security by design",
+        "Plan authority, access, retention, security and disclosure control early."
+      ],
+      [
+        "Equity and accessibility",
+        "Test exclusion, bias, usability and burden."
+      ],
+      [
+        "Collect once, reuse carefully",
+        "Reduce duplication without assuming automatic purpose compatibility."
+      ],
+      [
+        "Review and retire",
+        "Revise or stop indicators that create burden without useful action."
+      ]
+    ],
+    "core": [
+      {
+        "concept": "Enrolment / study status",
+        "status": "Core–Ready",
+        "representation": "Aggregated counts and rates by ISCED level and school year."
+      },
+      {
+        "concept": "Attendance / absence",
+        "status": "Core–Ready",
+        "representation": "Aggregated rate with a common reference period and defined authorised absence."
+      },
+      {
+        "concept": "Progression, completion and repetition",
+        "status": "Core–Conditional",
+        "representation": "Cohort-based aggregates; requires harmonised rules."
+      },
+      {
+        "concept": "Assessment / examination outcomes",
+        "status": "Core–Conditional",
+        "representation": "Contextual aggregate distributions; no pooled ranking without equivalence."
+      },
+      {
+        "concept": "Workforce profile and assignment",
+        "status": "Core–Ready",
+        "representation": "Aggregated counts by role, status, qualification and workload band."
+      },
+      {
+        "concept": "Professional-development participation",
+        "status": "Core–Ready",
+        "representation": "Participation rate, topic, duration band and reference period."
+      },
+      {
+        "concept": "Digital competence / readiness",
+        "status": "Core–Conditional",
+        "representation": "Framework, instrument, method and evidence level must be recorded."
+      },
+      {
+        "concept": "Functional device availability",
+        "status": "Core–Ready",
+        "representation": "Functional devices against an agreed learner or teaching-space denominator."
+      },
+      {
+        "concept": "Connectivity",
+        "status": "Core–Ready",
+        "representation": "Availability plus clearly identified service-quality measure."
+      },
+      {
+        "concept": "Technical support / maintenance capacity",
+        "status": "Core–Conditional",
+        "representation": "Support model, response time and backlog band."
+      }
+    ],
+    "extensions": [
+      {
+        "title": "Infrastructure and administrative flows",
+        "text": "Granular ICT asset lifecycle; cross-system administrative data-flow mapping; learner digital-competence availability study.",
+        "status": "IEP-confirmed direction; exact system access and public aggregation remain to be validated."
+      },
+      {
+        "title": "eDEA and school improvement evidence",
+        "text": "eDEA enrolment, school self-evaluation and teacher professional-development records, with equipment-management and platform-use case studies.",
+        "status": "eDEA themes confirmed; fields, maturity and governance require validation."
+      },
+      {
+        "title": "Equity, early support and cybersecurity",
+        "text": "Socioeconomic context, SEN, MATE early-warning indicators, examinations/progression, rural–urban infrastructure and cybersecurity incidents.",
+        "status": "IURC design proposal based on WP2; Romanian WP3 validation is outstanding."
+      },
+      {
+        "title": "Readiness, wellbeing and municipal data",
+        "text": "OPEKA, ROPEKA, technostress/digital wellbeing, KOSKI/Vipunen and municipal resource or support data.",
+        "status": "Confirmed in available Finnish feedback; local access and comparability require validation."
+      }
+    ],
+    "scenarios": [
+      {
+        "title": "Target teacher digital professional development",
+        "intro": "A school or provider may know that staff need support without knowing which capability should be prioritised. The scenario uses development-oriented evidence rather than individual performance ranking.",
+        "question": "Which capabilities should the next professional-development cycle address?",
+        "evidence": "Training participation; teacher competence/confidence; pedagogical use; support; relevant infrastructure.",
+        "action": "Select one or two priorities, combine training with peer support and remove infrastructure barriers.",
+        "outcomes": "Participation, applied practice, aggregate confidence/support needs, relevance and remaining barriers.",
+        "safeguard": "No individual ranking or performance management; self-assessment is development-oriented."
+      },
+      {
+        "title": "Allocate devices, connectivity and technical support equitably",
+        "intro": "Investment should respond to an identified teaching or access barrier, not simply to equipment counts. The scenario combines functional availability, support capacity and educational purpose.",
+        "question": "Which investment or maintenance action should be funded first?",
+        "evidence": "Functional devices; connectivity; maintenance backlog; accessibility; actual educational use; budget commitments.",
+        "action": "Repair or redeploy first, then invest against a documented teaching or access barrier.",
+        "outcomes": "Reliability, unresolved requests, meaningful access, use for intended purpose and cost per resolved barrier.",
+        "safeguard": "Use aggregated need categories; protect accessibility/support information; do not infer disadvantage from logs."
+      },
+      {
+        "title": "Plan learner digital-competence support",
+        "intro": "Competence support begins with curriculum needs and cohort-level evidence. It does not create permanent individual labels or automated intervention assignments.",
+        "question": "Which competence area needs more curriculum time or teaching support?",
+        "evidence": "Curriculum-linked evidence; DigComp area; participation; access; teacher readiness; learning support.",
+        "action": "Integrate targeted activities into ordinary teaching and support the teachers delivering them.",
+        "outcomes": "Cohort-level evidence, activity quality, participation, teacher feasibility and remaining gaps.",
+        "safeguard": "No automated competence labels or individual intervention assignment; existing evidence first."
+      },
+      {
+        "title": "Reduce digital exclusion and disengagement through group-level support",
+        "intro": "Patterns of absence or disengagement may indicate a school-wide access barrier, but they do not by themselves establish individual risk. The scenario focuses on aggregate support measures and human pastoral processes.",
+        "question": "Which school-wide or cohort-level measure addresses an access barrier?",
+        "evidence": "Aggregated attendance/participation; support indicators; device/connectivity access; accessibility; progression; current support coverage.",
+        "action": "Adjust lending, accessible resources, supported study, technical help, family communication or timetable arrangements.",
+        "outcomes": "Aggregate participation, unresolved access requests, continuity, support use and system barriers resolved.",
+        "safeguard": "No individual dropout score or automated referral; small-group suppression and human pastoral procedures apply."
+      },
+      {
+        "title": "Review a digital or AI-supported tool",
+        "intro": "Tool adoption is an institutional decision balancing educational value, accessibility, workload, cost, data processing and exit options. This scenario applies the privacy and responsible-AI safeguards.",
+        "question": "Should the school retain, expand, replace or decline a tool?",
+        "evidence": "Educational purpose; tool inventory; aggregate adoption; user experience; accessibility; cost; data processed; incidents; workload/technostress.",
+        "action": "Evaluate against common criteria and retain only where value is shown and risks are manageable.",
+        "outcomes": "Educational purpose, usefulness, accessibility, reliability, workload, cost, incidents and governance review completion.",
+        "safeguard": "No high-stakes automation, emotion recognition or unreviewed recommendations; require human oversight and an exit plan."
+      }
+    ],
+    "partners": [
+      {
+        "role": "Leads WP3 and the EDUDATA Model",
+        "summary": "The Ionian University, based in Corfu, Greece, is a public research university with a strong interdisciplinary profile across computer science, humanities, and life sciences.",
+        "body": [
+          [
+            "p",
+            "The Ionian University, based in Corfu, Greece, is a public research university with a strong interdisciplinary profile across computer science, humanities, and life sciences. The University participates through the Bioinformatics and Human Electrophysiology Laboratory (BiHELab) of the Department of Informatics, directed by Prof. Panagiotis Vlamos. BiHELab is an established research unit with over 200 peer-reviewed publications and participation in more than 10 EU-funded projects, dedicated to building quantitative, data-driven models for complex human systems."
+          ],
+          [
+            "p",
+            "The team has substantial expertise in data science and EEG analysis, developed through years of work on large-scale biomedical and clinical datasets. This includes machine learning and deep learning for heterogeneous, high-volume data, predictive modelling and decision support systems, and the design of AI-driven personalised learning environments. The laboratory also maintains a strong track record in the acquisition, preprocessing, and analysis of EEG signals, including brain network and connectivity analysis, with methods readily transferable from clinical research to the study of attention, cognition, and learning."
+          ]
+        ]
+      },
+      {
+        "summary": "The Institute of Educational Policy (IEP) is the national scientific body supporting the Greek Ministry of Education in key domains, including curriculum development, teacher professional development, and the evaluation of the education system.",
+        "body": [
+          [
+            "p",
+            "The Institute of Educational Policy (IEP) is the national scientific body supporting the Greek Ministry of Education in key domains, including curriculum development, teacher professional development, and the evaluation of the education system. Operating at the intersection of education policy, research, and school practice, IEP plays a central role in shaping national education strategies and facilitating their implementation."
+          ],
+          [
+            "p",
+            "The Institute is also responsible for coordinating Greece’s participation in major international educational studies, such as PISA, ICILS, and TALIS, thereby contributing to evidence-based policy development and system improvement. Through these activities, IEP collaborates closely with schools, educators, higher education institutions, international organisations, and policy makers."
+          ],
+          [
+            "p",
+            "A key strength of IEP lies in teacher professional development. The Institute has established a national ecosystem supporting the continuous training of over 150,000 teachers across Greece. In parallel, IEP leads large-scale digital education initiatives, including the development of digital curricula, open educational resources, and innovative learning environments. More recently, it has expanded its focus to the integration of artificial intelligence in education, providing tools and training programmes that support both teachers and students."
+          ]
+        ]
+      },
+      {
+        "summary": "CARDET360 is an independent social innovation organization based in Greece, drawing on the expertise and experience of the internationally recognized CARDET organization (www.cardet.org).",
+        "body": [
+          [
+            "p",
+            "CARDET360 is an independent social innovation organization based in Greece, drawing on the expertise and experience of the internationally recognized CARDET organization (www.cardet.org). With strong partnerships with leading institutions such as the European Commission, the United Nations, Microsoft, and Google, CARDET360 is dedicated to empowering individuals and communities both locally and globally."
+          ],
+          [
+            "p",
+            "The CARDET360 team excels in designing and implementing innovative initiatives that tackle contemporary challenges. Its focus spans several key areas, including:"
+          ],
+          [
+            "ul",
+            [
+              "Education & Digital Skills",
+              "Digital Transformation & Innovation",
+              "Human Rights, Social Inclusion & Youth Empowerment",
+              "Green Transition & Sustainable Development",
+              "Mental Health & Well-being",
+              "Entrepreneurship & Social Change"
+            ]
+          ],
+          [
+            "p",
+            "CARDET360’s mission is to foster sustainable development and inclusive social change through targeted interventions and educational programs that cater to local needs while maintaining a global perspective."
+          ]
+        ]
+      },
+      {
+        "summary": "The Cyprus Pedagogical Institute is a directorate of the Ministry of Education, Sport and Youth of Cyprus and it comprises of the Departments of Training, Educational Documentation, Educational Technology, the Centre of Educational Research and Evaluation and the Curriculum Development Unit.",
+        "body": [
+          [
+            "p",
+            "The Cyprus Pedagogical Institute is a directorate of the Ministry of Education, Sport and Youth of Cyprus and it comprises of the Departments of Training, Educational Documentation, Educational Technology, the Centre of Educational Research and Evaluation and the Curriculum Development Unit."
+          ],
+          [
+            "p",
+            "The vision of the Cyprus Pedagogical Institute is to offer continuous professional development to educators, at all levels of education. Moreover, to substantially contribute towards the planning and implementation of the educational policy, taking into consideration literature, research and the priorities set by the Ministry of Education, Sport and Youth, in order to improve the quality of the educational system. The mission of the Cyprus Pedagogical Institute is the design and implementation of continuous professional development of the educators at all levels of education, the setting of a framework for the educators’ competences and the promotion of horizontal issues of educational priority. Thus, it improves the content and effectiveness of the education provided in accordance with the wider international, European and local context. The CPI contributes to policy recommendations for the Ministry. Through research and field work as well as representation in working and expert groups in the European Commission, the CPI is kept informed on the current trends in education. At the same time the CPI has close collaboration with the public and private universities in Cyprus as well as universities and other professional bodies abroad."
+          ]
+        ]
+      },
+      {
+        "summary": "CARDET (Center for the Advancement of Research and Development in Educational Technology) is the leading independent research and education Centre in Cyprus, and one of the prominent ones in the Euro-Mediterranean region, dedicated to harnessing the potential of education as a major driver in shaping a better world.",
+        "body": [
+          [
+            "p",
+            "CARDET (Center for the Advancement of Research and Development in Educational Technology) is the leading independent research and education Centre in Cyprus, and one of the prominent ones in the Euro-Mediterranean region, dedicated to harnessing the potential of education as a major driver in shaping a better world."
+          ]
+        ]
+      },
+      {
+        "role": "Leads the technical development of the Data Index",
+        "summary": "INNOVADE is a social innovation organisation with extensive expertise in designing and implementing projects and solutions in diverse settings around the globe.",
+        "body": [
+          [
+            "p",
+            "INNOVADE is a social innovation organisation with extensive expertise in designing and implementing projects and solutions in diverse settings around the globe. The team has decades of expertise in implementing over 100 projects in more than 30 countries. Areas of engagement have a primary focus on bringing about positive change in organisations and social systems. Expertise includes Adult Education, Vocational Training, Social Innovation, Social Entrepreneurship, Capacity building and Information and Communications Technology. Its goal is to assist stakeholders in defining and attaining their Strategic Goals and achieving their operational objectives by providing an exceptional level of expert support. INNOVADE works with organisations to help them streamline technological advancements and productivity tools into their processes to ensure that they improve performance, increase productivity and profitability."
+          ]
+        ]
+      },
+      {
+        "summary": "Pitesti University Center of the National University of Science and Technology POLITEHNICA Bucharest comes from the first higher education school in Pitesti that was founded in 1962 and was called the \"3-year Pedagogical Institute\", with pedagogical specializations in Mathematics, Physics, Biology, Chemistry, Philology and Physical Education and Sport.",
+        "body": [
+          [
+            "p",
+            "Pitesti University Center of the National University of Science and Technology POLITEHNICA Bucharest comes from the first higher education school in Pitesti that was founded in 1962 and was called the \"3-year Pedagogical Institute\", with pedagogical specializations in Mathematics, Physics, Biology, Chemistry, Philology and Physical Education and Sport. This was followed by the opening to technical specializations, leading to the establishment of the Institute of Subengineers (1969), united in 1974 under the title of \"Institute of Higher Education\". Subsequently, there were various other forms of organization, at one time being subordinated to the Polytechnic Institute of Bucharest, reaching 1991, when, by Ministerial Order 4894/ 22.03.1991, it received the name of \"University of Pitești\"."
+          ],
+          [
+            "p",
+            "By Law 186/2023, based on the merger by merger of the University of Pitesti with the POLITEHNICA University of Bucharest, the National University of Science and Technology POLITEHNICA Bucharest was born, part of the national higher education system."
+          ]
+        ]
+      },
+      {
+        "summary": "The County School Inspectorate is a regional public authority responsible for coordinating and monitoring the education system across a large and diverse school network.",
+        "body": [
+          [
+            "p",
+            "The County School Inspectorate is a regional public authority responsible for coordinating and monitoring the education system across a large and diverse school network. It oversees 175 legal entities and 263 affiliated structures, including 36 private schools, 5 special education institutions, 6 extracurricular centres (Palaces and Clubs), as well as the Teacher Training Centre (CCD) and the County Centre for Educational Resources and Assistance (CJRAE). The system serves 88,646 students, including 25,697 in primary education, supported by 6,174 teachers, of whom 1,326 are primary school teachers, and 705 auxiliary staff, including 89 school librarians. The Inspectorate's core team includes 24 inspectors (13 in the Curriculum and school inspection department and 11 in the Management department), 1 legal adviser, 2 internal auditors, 1 school network reviewers, 10 employees in the economic-administrative department, led by a General Inspector and two Deputy Inspectors."
+          ],
+          [
+            "p",
+            "The institution plays a key role in implementing national education policies, supporting teacher professional development, and monitoring student achievement. It has strong experience in coordinating literacy-related activities, including national assessments at primary level and initiatives aimed at improving reading comprehension and basic skills. Through Romania's National Recovery and Resilience Plan (PNRR), schools across Argeș County have been equipped with modern ICT infrastructure, providing a solid digital foundation that supports the adoption of innovative, data-driven approaches to teaching, learning and school management."
+          ]
+        ]
+      },
+      {
+        "summary": "The University of Jyväskylä (JYU) has been founded in 1863 and then it was the first Finnish-speaking Teacher Training College (the so-called Teacher Seminary).",
+        "body": [
+          [
+            "p",
+            "The University of Jyväskylä (JYU) has been founded in 1863 and then it was the first Finnish-speaking Teacher Training College (the so-called Teacher Seminary). Around 15,000 students are currently enrolled in the degree programs of the university. It is ranked as the fourth largest university in Finland based on Master’s degrees. The University of Jyväskylä has and is participating in a variety of international and national projects mainly in the field of Technology Enhanced Learning. Within these projects, JYU focused on the provision of open learning solutions, collaborative learning, personalized learning and the internationalization and localization of learning activities. Based on a strong pedagogical background, JYU has shaped and conceptualized various learning solutions and activities with different target groups such as professionals, schools and higher educational institutions. Based on these previous experiences, JYU combines high expertise on technology enhanced learning, the assessment and development of soft competences and in particular intercultural competences based on pedagogical models as well as the conceptualization and contextualization of learning scenarios, learning activities and learning solutions."
+          ]
+        ]
+      },
+      {
+        "summary": "Lapunmäen Yhtenäiskoulu is a Finnish comprehensive school that provides both primary and lower secondary education.",
+        "body": [
+          [
+            "p",
+            "Lapunmäen Yhtenäiskoulu is a Finnish comprehensive school that provides both primary and lower secondary education. The school is committed to supporting students’ holistic growth and learning in a safe, inclusive, and encouraging environment, emphasizing cooperation, modern learning methods, and students’ well-being."
+          ]
+        ]
+      },
+      {
+        "summary": "All Digital is a pan-European association based in Brussels, representing more than 100 member organisations that work with 25,000 digital competence centers, providing training and advice to 2.3 million people in Europe every year.",
+        "body": [
+          [
+            "p",
+            "All Digital is a pan-European association based in Brussels, representing more than 100 member organisations that work with 25,000 digital competence centers, providing training and advice to 2.3 million people in Europe every year. Its aim is to enable the Europeans without basic digital skills to exploit the opportunities created by digital transformation. All Digital promotes methodologies & certifications, facilitates partnerships among members & stakeholders, organises events and awareness raising campaigns, implements projects and surveys. The association also contributes to EU policy in the fields of skills, employment, social and economic inclusion, social innovation, Digital Single Market by policy papers and targeted communication."
+          ]
+        ]
+      }
+    ],
+    "records": [
+      {
+        "concept": "Student attendance and absence",
+        "definition": "Aggregated count or rate of learner attendance and absence for a defined education level and reference period; identifiable histories are excluded from the public Index.",
+        "source": "Administrative / student information systems (SIS)",
+        "availability": "Evidence across four countries; calculation alignment pending.",
+        "ai": "AI1 — descriptive only",
+        "governance": "Underlying access remains with the authorised source authority; public use is limited to safe metadata and aggregates.",
+        "note": "No individual early-warning score, automated sanction or unapproved training."
+      },
+      {
+        "concept": "Participation in digital professional development",
+        "source": "Professional-development register, personnel system or survey",
+        "availability": "Topic and denominator alignment pending.",
+        "ai": "AI1; no teacher scoring",
+        "governance": "Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.",
+        "note": "No automated teacher-performance evaluation."
+      },
+      {
+        "concept": "Learner-accessible functional device availability",
+        "source": "Asset inventory",
+        "availability": "Functional status and denominator alignment pending.",
+        "ai": "AI1; AI2 allocation only with human review",
+        "governance": "Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.",
+        "note": "Allocation support requires an equity review and human approval."
+      },
+      {
+        "concept": "School connectivity availability and adequacy",
+        "source": "Network and infrastructure records",
+        "availability": "Adequacy threshold not harmonised.",
+        "ai": "AI1 — descriptive",
+        "governance": "Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.",
+        "note": "Availability is not equivalent to reliability or meaningful educational use."
+      },
+      {
+        "concept": "Digital asset condition and maintenance status",
+        "source": "Greek inventory systems",
+        "availability": "Pending national source and governance validation.",
+        "ai": "AI1; no school ranking",
+        "governance": "Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.",
+        "note": "Do not expose asset-level security details or rank schools."
+      },
+      {
+        "concept": "eDEA school self-evaluation and development evidence",
+        "source": "eDEA (emerging environment)",
+        "availability": "Fields, maturity, authority and access pending.",
+        "ai": "AI0 / AI1 pending validation",
+        "governance": "Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.",
+        "note": "The public Index contains metadata, not personal or school-level records."
+      },
+      {
+        "concept": "Early-warning indicator set for support planning",
+        "source": "MATE and related systems",
+        "availability": "Project-design proposal; no Romanian WP3 validation.",
+        "ai": "AI0; no individual automated profiling",
+        "governance": "Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.",
+        "note": "Model 1.0 prohibits automated individual risk profiling."
+      },
+      {
+        "concept": "Teacher digital wellbeing and technostress",
+        "source": "OPEKA or related instruments",
+        "availability": "Instrument, access and small-group controls pending.",
+        "ai": "AI1 — descriptive only",
+        "governance": "Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.",
+        "note": "No individual stress inference, employment scoring or automated HR decision."
+      },
+      {
+        "concept": "Enrolment and study status",
+        "definition": "Aggregated enrolment or active study status for a defined education level, institution type and reference date or period.",
+        "source": "Administrative / student information systems (SIS)",
+        "availability": "National status and reference-date rules pending.",
+        "ai": "AI1 — descriptive only",
+        "governance": "Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.",
+        "note": "No identification of individual learners, unsupported exclusion analysis or public ranking."
+      },
+      {
+        "concept": "Progression, completion and repetition",
+        "definition": "Aggregated learner progression, completion or repetition status for a defined cohort and education programme.",
+        "source": "Administrative or statistical system",
+        "availability": "Cohort and status-rule alignment pending.",
+        "ai": "AI1; no individual prediction",
+        "governance": "Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.",
+        "note": "No individual prediction, public provider ranking or causal claims without context."
+      },
+      {
+        "concept": "Assessment and examination outcomes",
+        "definition": "Aggregated assessment or examination outcomes described with the instrument, population, scale and administration conditions.",
+        "source": "Assessment or examination system",
+        "availability": "Instrument equivalence and contextualisation pending.",
+        "ai": "AI1; no pooled ranking",
+        "governance": "Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.",
+        "note": "No cross-country ranking without demonstrated equivalence, individual profiling or automated high-stakes decisions."
+      },
+      {
+        "concept": "Teacher workforce profile and assignment",
+        "definition": "Aggregated teacher workforce profile and assignment information for defined roles, qualifications, status and workload bands.",
+        "source": "Personnel or workforce system",
+        "availability": "Role, FTE and qualification-code alignment pending.",
+        "ai": "AI1; no staff scoring",
+        "governance": "Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.",
+        "note": "No individual performance assessment, employment action or public staff or school ranking."
+      },
+      {
+        "concept": "Teacher digital competence and readiness",
+        "definition": "Teacher digital competence or readiness evidence described with the framework, instrument, method and evidence level used.",
+        "source": "DigCompEdu / SELFIE or a national instrument",
+        "availability": "Instrument and evidence-method alignment pending.",
+        "ai": "AI1; no individual ranking",
+        "governance": "Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.",
+        "note": "Self-report, observation and demonstrated performance are not equivalent evidence; no individual ranking or employment action."
+      },
+      {
+        "concept": "Technical support and maintenance capacity",
+        "definition": "Capacity and responsiveness of technical support and maintenance services for educational digital infrastructure.",
+        "source": "Helpdesk or maintenance system",
+        "availability": "Service-model and response-time alignment pending.",
+        "ai": "AI1 — descriptive only",
+        "governance": "Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.",
+        "note": "Ticket volume can reflect demand, reporting practice or service failure; no exposure of security incidents or staff ranking."
+      }
+    ],
+    "roles": [
+      [
+        "Decision owner",
+        "Defines the question, authorises action and owns follow-up.",
+        "School, provider, municipality or ministry"
+      ],
+      [
+        "Data owner / controller",
+        "Determines authorised purposes and means for the underlying processing.",
+        "Relevant public authority or institution"
+      ],
+      [
+        "Data steward",
+        "Maintains definitions, lineage, quality checks and metadata.",
+        "Administrative, statistical or ICT function"
+      ],
+      [
+        "Validator",
+        "Confirms that a concept and source are described correctly.",
+        "Authorised national partner or authority"
+      ],
+      [
+        "School data team",
+        "Interprets evidence with educational context and documents recommendations.",
+        "Leadership, teaching, support and technical representation"
+      ],
+      [
+        "Technical custodian / processor",
+        "Operates systems and approved access/security controls.",
+        "Internal ICT or contracted provider"
+      ],
+      [
+        "DPO / legal adviser",
+        "Reviews lawfulness, proportionality, rights and high-risk processing.",
+        "Independent advisory or oversight role"
+      ],
+      [
+        "Index maintainer",
+        "Publishes metadata, status, limitations and change history.",
+        "INNOVADE technical lead with IURC scientific approval"
+      ]
+    ],
+    "fieldGroups": [
+      [
+        "Identity and classification",
+        "Record ID, concept name, display label, definition, version, record status, scope, country, domain and framework alignment."
+      ],
+      [
+        "Statistical and semantic specification",
+        "Population, education level, unit, observation unit, published aggregation, reference period, disaggregation, coding and crosswalk."
+      ],
+      [
+        "Source and technical characteristics",
+        "Source system, type and authority; collection method, update, availability, format, machine readability, interoperability and workload."
+      ],
+      [
+        "Governance, law, ethics and security",
+        "Owner, steward, validator, governance level, access, personal-data status, authority, purpose, uses, retention and controls."
+      ],
+      [
+        "Quality, comparability and provenance",
+        "Quality, completeness, timeliness, consistency, accuracy, comparability, missingness, gaps, provenance and assessment date."
+      ],
+      [
+        "Decision and scenario links",
+        "Decision purpose, intended users, scenario, role in the cycle, interpretation, related concepts and actionability."
+      ],
+      [
+        "AI suitability and boundaries",
+        "AI class, allowed and prohibited uses, training eligibility, representativeness, bias, oversight, explanation and approval."
+      ],
+      [
+        "Validation and lifecycle",
+        "National validation status, authority and date, changes, maintainer, review date and retirement reason."
+      ]
+    ],
+    "indexAiClasses": [
+      [
+        "AI0 — Not suitable",
+        "No AI/ML use; metadata may remain searchable. Used where legality, quality, source or purpose is unconfirmed."
+      ],
+      [
+        "AI1 — Descriptive",
+        "Dashboards and non-predictive summaries. Requires definition, provenance, limitations and approved access."
+      ],
+      [
+        "AI2 — Human decision support",
+        "Aggregated detection or recommendations reviewed by an accountable human. Requires purpose, bias review, logs, override and interpretation guidance."
+      ],
+      [
+        "AI3 — Model evaluation",
+        "Controlled robustness or fairness testing of a specified model. Secure environment, approved protocol and no automatic deployment."
+      ],
+      [
+        "AI4 — Training / fine-tuning",
+        "Specific lawful purpose under separate written approval. Requires authority, minimisation, security, provenance, representativeness, retention and governance."
+      ]
+    ],
+    "aiClasses": [
+      [
+        "AI literacy",
+        "Staff operating AI need context-appropriate literacy; learner competence does not authorise system deployment."
+      ],
+      [
+        "Descriptive use",
+        "Dashboards and summaries remain subject to quality, privacy, access and interpretation rules."
+      ],
+      [
+        "Human decision support",
+        "Aggregated planning or pattern detection only with purpose, quality, bias review, logs, competent oversight and authority to reject the output."
+      ],
+      [
+        "High-risk check",
+        "Admission, access or assignment, evaluation or steering of learning, education-level assessment and test-monitoring uses require formal classification and controls."
+      ],
+      [
+        "Excluded / prohibited",
+        "Emotion recognition (except narrow legal exceptions), sensitive-trait inference, re-identification, automated discipline, individual dropout or vulnerability scoring, unapproved training."
+      ]
+    ],
+    "implementation": [
+      [
+        "1",
+        "Substantive approval",
+        "Review principles, Core, Extensions, roles, scenarios and exclusions.",
+        "Partner review log and approved English master."
+      ],
+      [
+        "2",
+        "National validation",
+        "Confirm sources, owners, definitions, lawful routes, access, update cycles and quality.",
+        "Record-level national validation register."
+      ],
+      [
+        "3",
+        "Translation",
+        "Create GR, RO and FI versions from the approved master.",
+        "Controlled files and terminology register."
+      ],
+      [
+        "4",
+        "Interactive publication",
+        "Implement Model and Index navigation, diagrams, filters, accessibility and persistent IDs.",
+        "Public multilingual website, test results and archived release."
+      ],
+      [
+        "5",
+        "Maintenance",
+        "Pilot scenarios, review usefulness and burden, update records and prepare Model 2.0.",
+        "Change history, review dates and documented decisions."
+      ]
+    ],
+    "diagrams": {
+      "d31_cycle.png": [
+        [
+          "1. Frame",
+          "Write the decision as a question. Name the decision owner, intended users, affected groups and the actions that are realistically possible. If no action or owner can be named, the process should normally stop here."
+        ],
+        [
+          "2. Check",
+          "Confirm the definition, source, quality, update period, access, legal authority, level of aggregation and the burden of collecting the data."
+        ],
+        [
+          "3. Interpret",
+          "Read the pattern together with professional knowledge: missing groups, alternative explanations and the limits of any comparison."
+        ],
+        [
+          "4. Act",
+          "Choose a proportionate response, record why, assign who implements it and set a review date."
+        ],
+        [
+          "5. Review",
+          "Measure outcomes and unintended effects. Then revise the action, or retire the indicator if it no longer helps a decision."
+        ],
+        [
+          "Revise or retire",
+          "The cycle loops back: what is learned in the review reshapes the next question, and evidence that adds burden without supporting a decision is dropped."
+        ]
+      ],
+      "d31_architecture.png": [
+        [
+          "Decision context",
+          "Every use starts from a real educational or governance decision, judged on quality, equity and efficiency — not from the dataset that happens to be available."
+        ],
+        [
+          "Evidence",
+          "A small Common Data Core shared by all four countries, plus National Extensions for evidence that is useful nationally but not comparable everywhere. Definitions, quality and limitations travel with the data."
+        ],
+        [
+          "People",
+          "School leaders, data teams, teachers, learners, technical staff and authorities. People stay responsible for interpretation, approval and follow-up."
+        ],
+        [
+          "Governance",
+          "Purpose, roles, validation, access, safeguards and accountability are stated before evidence is interpreted or an action is approved."
+        ],
+        [
+          "Five decision scenarios",
+          "Practical, human-led examples: teacher development, infrastructure support, learner digital competence, digital inclusion and the review of digital or AI-supported tools."
+        ],
+        [
+          "Digital Education Data Index",
+          "The public catalogue (D3.2). It describes source, format, availability, quality, governance and permitted use. It holds metadata only — never raw personal data."
+        ]
+      ],
+      "d31_privacy.png": [
+        [
+          "Start with the decision",
+          "Name the educational or governance decision first. Data are only considered once there is a clear purpose and someone accountable for the outcome."
+        ],
+        [
+          "Is aggregate information enough?",
+          "Use the lowest level of detail that still answers the question. Most school decisions can be supported by counts, rates or anonymous summaries."
+        ],
+        [
+          "Yes: use the safest output",
+          "Publish or use only the least detailed safe output, and record its definition, quality and permitted use."
+        ],
+        [
+          "No: justify more detail",
+          "Write down why more detailed processing is necessary and proportionate for this specific decision."
+        ],
+        [
+          "Checks before access",
+          "Confirm lawful authority, special categories of data, roles, retention, security, a data protection impact assessment (DPIA) where required, and meaningful human review."
+        ],
+        [
+          "Stop if conditions fail",
+          "Do not proceed until any unresolved legal, ethical or security condition has been addressed."
+        ]
+      ],
+      "d32_record_structure.png": [
+        [
+          "EDUDATA Index record",
+          "One record describes one education data concept. Its eight metadata groups are connected: a weakness in one affects the others."
+        ],
+        [
+          "Identity and scope",
+          "Record ID, concept name, definition, version, status, scope (Common Core or National Extension), country, domain and framework alignment."
+        ],
+        [
+          "Statistical meaning",
+          "Population, education level, unit, reference period, aggregation, disaggregation and coding — what the number actually measures."
+        ],
+        [
+          "Source and format",
+          "Source system and authority, collection method, update cycle, availability, format, machine readability and interoperability."
+        ],
+        [
+          "Governance and law",
+          "Owner, steward, validator, access conditions, personal-data status, legal authority, purpose, permitted uses, retention and controls."
+        ],
+        [
+          "Quality and comparability",
+          "Completeness, timeliness, consistency, accuracy, missing data, known gaps, provenance and whether cross-country comparison is valid."
+        ],
+        [
+          "Decision and scenario",
+          "Which decision the concept supports, who uses it, which scenario it appears in and how it should be interpreted."
+        ],
+        [
+          "AI boundaries",
+          "The AI class (AI0–AI4), allowed and prohibited uses, training eligibility, bias checks, human oversight and approval."
+        ],
+        [
+          "Validation and lifecycle",
+          "Review status, validating authority and date, change history, maintainer, next review date and retirement reason."
+        ]
+      ]
+    },
+    "recordMeta": {
+      "EDU-CORE-STU-001": {
+        "definition": "Aggregated count or rate of learner attendance and absence for a defined enrolled population, education level and reference period. National rules for scheduled time and authorised absence remain to be mapped.",
+        "framework": "OECD participation/equity; Comparative Mapping; Governance Matrix; GDPR; FAIR; Project AI guidance.",
+        "population": "Enrolled learners; observation unit may be day, session or scheduled teaching period and requires national confirmation.",
+        "unit": "Count and percentage/rate.",
+        "aggregation": "School/provider, regional or national aggregate subject to disclosure control.",
+        "period": "Term or academic year; shorter operational periods require a stated purpose.",
+        "collection": "Administrative entry in a student information or attendance system.",
+        "update": "Daily to annual, depending on source; pending national confirmation.",
+        "format": "Database/report/dashboard; machine-readable format and export route pending.",
+        "access": "Controlled or restricted underlying data; public metadata and safe aggregates only.",
+        "personal": "Personal at source; public Index contains no learner-level values.",
+        "quality": "Provisional. Completeness, enrolment changes, missing registration and denominator rules require assessment.",
+        "comparability": "Concept-level only until national numerator, denominator, reference period and absence rules are mapped.",
+        "permitted": "Aggregate participation monitoring, timetable/access review and authorised support planning.",
+        "prohibited": "Individual prediction, automated sanction, public ranking, re-identification or unapproved model training.",
+        "interpretation": "Absence indicates a participation pattern; it does not establish motivation, cause or future risk.",
+        "governance": "source: school/provider; validation: national; decision use: school/provider; metadata publication: consortium."
+      },
+      "EDU-CORE-TEA-001": {
+        "definition": "Participation by teachers or education staff in digital professional-development activity during a defined period, classified by topic and duration band.",
+        "framework": "OECD enabling factors; DigCompEdu; SELFIE; Comparative Mapping; Governance Matrix; GDPR; FAIR.",
+        "population": "Teachers or education staff within the stated provider or system.",
+        "unit": "Count, participation percentage and duration band.",
+        "aggregation": "Provider, regional or national aggregate.",
+        "period": "Academic or calendar year.",
+        "collection": "Professional-development register, personnel system or validated survey.",
+        "update": "Event-based, termly or annual; pending national confirmation.",
+        "format": "Register, spreadsheet, database or report; exact national formats pending.",
+        "access": "Controlled source; public metadata and non-disclosive aggregates only.",
+        "personal": "Personal at source; participation records must not be exposed publicly.",
+        "quality": "Provisional. Topic coding, denominator, completion status and external training coverage require confirmation.",
+        "comparability": "Comparable only after participant population, topic coding and duration rules are aligned.",
+        "permitted": "Planning and reviewing professional-development provision.",
+        "prohibited": "Teacher ranking, employment action, inferred competence or automated performance scoring.",
+        "interpretation": "Participation is evidence of access to development, not demonstrated competence or classroom impact.",
+        "governance": "source: provider/national; validation: national; decision use: school/provider or national; publication: consortium."
+      },
+      "EDU-CORE-INF-001": {
+        "definition": "Availability of functional digital devices that learners can use for the stated educational purpose against a defined learner or teaching-space denominator.",
+        "framework": "OECD infrastructure; SELFIE; Comparative Mapping; Governance Matrix; FAIR; Project AI guidance.",
+        "population": "Managed devices and the authorised learner or teaching-space denominator.",
+        "unit": "Count, ratio or percentage.",
+        "aggregation": "School/provider, municipal/regional or national aggregate.",
+        "period": "Point in time with inventory date.",
+        "collection": "Asset inventory and maintenance records.",
+        "update": "Real-time to annual; inventory date required.",
+        "format": "Asset database, spreadsheet or report; machine-readable status pending.",
+        "access": "Controlled operational source; public metadata and safe aggregates only.",
+        "personal": "Normally non-personal inventory data, but assignment and support links may create personal-data relevance.",
+        "quality": "Provisional. Functional status, availability during lessons, shared use and inventory age require checks.",
+        "comparability": "Requires common functional definition and denominator; raw device counts are not comparable.",
+        "permitted": "Repair, redeployment, procurement and access planning.",
+        "prohibited": "School ranking without context or inference of individual disadvantage from device assignment.",
+        "interpretation": "A device listed in inventory is not necessarily functional, accessible or available when required.",
+        "governance": "source: school/municipal/national; validation: national; decision use: school/municipal; publication: consortium."
+      },
+      "EDU-CORE-INF-002": {
+        "definition": "Availability and adequacy of internet or network connectivity for the stated educational activities, location and reference period.",
+        "framework": "OECD infrastructure; SELFIE; Comparative Mapping; Governance Matrix; FAIR.",
+        "population": "Schools, sites, teaching spaces or network services.",
+        "unit": "Availability category, bandwidth, reliability or service-quality measure.",
+        "aggregation": "School/site, regional or national aggregate.",
+        "period": "Point in time or defined monitoring period.",
+        "collection": "Network, infrastructure, contract or service-monitoring records.",
+        "update": "Real-time to annual depending on measure.",
+        "format": "Monitoring system, contract register, dashboard or report.",
+        "access": "Operational details may be restricted; public metadata must exclude security-sensitive network information.",
+        "personal": "Normally non-personal; user-level logs are outside the public record.",
+        "quality": "Provisional. Adequacy threshold, measured versus contracted service and outage coverage require confirmation.",
+        "comparability": "No direct comparison until adequacy thresholds, locations and measurement methods are aligned.",
+        "permitted": "Infrastructure planning and service review.",
+        "prohibited": "Exposure of network-security details, user surveillance or ranking without contextual need.",
+        "interpretation": "Contracted speed or nominal availability does not by itself demonstrate reliable classroom access.",
+        "governance": "source: provider/municipal/national; validation: national; decision use: school/municipal/national; publication: consortium."
+      },
+      "EDU-GR-INF-001": {
+        "definition": "Condition, maintenance state and lifecycle information for digital assets in the proposed Greek national extension.",
+        "framework": "OECD infrastructure; Comparative Mapping; Greek partner feedback; Governance Matrix; FAIR.",
+        "population": "Digital assets managed by the relevant Greek education organisation.",
+        "unit": "Count and lifecycle/condition category.",
+        "aggregation": "School or authorised administrative aggregate.",
+        "period": "Point in time plus maintenance history where authorised.",
+        "collection": "Greek asset inventory and maintenance systems; exact source pending.",
+        "update": "Pending national confirmation.",
+        "format": "Pending national confirmation.",
+        "access": "Pending; expected controlled operational source.",
+        "personal": "Primarily asset data; assignment or support links may create personal-data relevance.",
+        "quality": "Not assessed; source, coverage, coding and update cycle require Greek validation.",
+        "comparability": "National Extension; no cross-country comparability claimed.",
+        "permitted": "Greek infrastructure maintenance and planning after national confirmation.",
+        "prohibited": "Public school ranking, exposure of security details or unapproved individual linkage.",
+        "interpretation": "The record preserves a proposed national use without presenting it as a four-country Core concept.",
+        "governance": "source/validation/decision levels: pending Greek confirmation; publication: consortium after validation."
+      },
+      "EDU-CY-EDEA-001": {
+        "definition": "School self-evaluation and development evidence associated with the emerging eDEA environment in Cyprus.",
+        "framework": "SELFIE; OECD enabling factors; Comparative Mapping; Cyprus partner feedback; Governance Matrix; GDPR; FAIR.",
+        "population": "Schools, staff or development activities represented by the confirmed eDEA design.",
+        "unit": "Category, indicator or aggregate score; exact specification pending.",
+        "aggregation": "Expected school/provider aggregate; pending national confirmation.",
+        "period": "Survey or evaluation cycle; pending.",
+        "collection": "eDEA environment or related school-evaluation process; maturity and exact source pending.",
+        "update": "Pending national confirmation.",
+        "format": "Pending national confirmation.",
+        "access": "Pending; public Index metadata only until governance is confirmed.",
+        "personal": "Unknown/mixed pending field-level review.",
+        "quality": "Not assessed; instrument, coverage, maturity and authority require validation.",
+        "comparability": "National Extension; cross-country equivalence not claimed.",
+        "permitted": "School development and self-evaluation after national confirmation.",
+        "prohibited": "High-stakes school or staff ranking and automated recommendations without approval.",
+        "interpretation": "Self-evaluation evidence supports reflection and planning; it is not an independent performance judgement.",
+        "governance": "source/validation/decision levels: pending Cypriot confirmation; publication: consortium after validation."
+      },
+      "EDU-RO-EWS-001": {
+        "definition": "Proposed Romanian early-warning indicator set for authorised support planning; exact fields and operational meaning require Romanian validation.",
+        "framework": "OECD equity/participation; Comparative Mapping; proposed MATE linkage; Governance Matrix; GDPR; Project AI guidance.",
+        "population": "Learners or groups covered by the authorised national support process; pending confirmation.",
+        "unit": "Indicator/category or aggregate count; exact specification pending.",
+        "aggregation": "Public metadata only; any operational learner-level use remains outside the public Index.",
+        "period": "Pending national confirmation.",
+        "collection": "MATE and related systems proposed from WP2 evidence; not confirmed through Romanian WP3 validation.",
+        "update": "Pending.",
+        "format": "Pending.",
+        "access": "Restricted/secure operational environment expected; no public underlying data.",
+        "personal": "Likely personal and potentially high sensitivity; field-level legal review required.",
+        "quality": "Not assessed; no Romanian record-level validation present.",
+        "comparability": "National Extension; no cross-country comparison claimed.",
+        "permitted": "Only authorised support planning after national, legal and governance confirmation.",
+        "prohibited": "Public profiling, automated referral or sanction, individual risk score publication and unapproved AI training.",
+        "interpretation": "A flag can indicate a need for human review; it must not be treated as proof of a learner outcome or cause.",
+        "governance": "all national source, validation and decision levels pending Romanian confirmation; publication: consortium metadata only."
+      },
+      "EDU-FI-WELL-001": {
+        "definition": "Aggregate teacher digital-wellbeing and technostress evidence derived from an authorised Finnish instrument or related process.",
+        "framework": "OECD enabling factors; DigCompEdu; SELFIE; Comparative Mapping; Finnish partner feedback; GDPR; FAIR.",
+        "population": "Teachers or education staff covered by the stated instrument.",
+        "unit": "Aggregate score, category or percentage with instrument/version recorded.",
+        "aggregation": "School/provider, municipal or national aggregate with small-group controls.",
+        "period": "Survey wave or defined reference period.",
+        "collection": "OPEKA or related validated instrument; exact access and instrument version pending.",
+        "update": "Survey cycle; pending confirmation.",
+        "format": "Survey export/report; exact format pending.",
+        "access": "Controlled source; public metadata and protected aggregates only.",
+        "personal": "Personal at source; wellbeing information requires careful confidentiality and aggregation.",
+        "quality": "Provisional. Response rate, instrument version, representativeness and small-group suppression require validation.",
+        "comparability": "National Extension unless instrument, population and administration are demonstrably aligned.",
+        "permitted": "Aggregate professional-development, workload and organisational-support planning.",
+        "prohibited": "Individual staff assessment, employment action, diagnosis or public school ranking.",
+        "interpretation": "Self-reported technostress identifies perceived conditions; it is not a clinical measure or individual performance score.",
+        "governance": "source: provider/municipal/national; validation: Finnish authorised partner; decision use: provider/municipal; publication: consortium."
+      },
+      "EDU-CORE-STU-002": {
+        "definition": "Aggregated enrolment or active study status for a defined education level, institution type and reference date or period.",
+        "framework": "OECD participation; Comparative Mapping; Governance Matrix; GDPR; FAIR.",
+        "population": "Learners registered within the stated education scope.",
+        "unit": "Count, percentage or status category.",
+        "aggregation": "School/provider, regional or national aggregate.",
+        "period": "Reference date, academic year or defined reporting period.",
+        "collection": "Administrative enrolment or student information system.",
+        "update": "Event-based to annual; pending national confirmation.",
+        "format": "Database, statistical extract or report; exact national formats pending.",
+        "access": "Controlled at source; public metadata and disclosure-controlled aggregates only.",
+        "personal": "Personal at source; no learner-level values in the Index.",
+        "quality": "Provisional. Duplicate registration, transfers, late entry and status rules require confirmation.",
+        "comparability": "Requires aligned education scope, reference date and active-status rules.",
+        "permitted": "Capacity, participation and authorised planning.",
+        "prohibited": "Identification of individual learners, unsupported exclusion analysis or public ranking.",
+        "interpretation": "Enrolment indicates formal registration, not attendance, engagement or learning progress.",
+        "governance": "source: provider/national; validation: national; decision use: provider/national; publication: consortium."
+      },
+      "EDU-CORE-PER-001": {
+        "definition": "Aggregated learner progression, completion or repetition status for a defined cohort and education programme.",
+        "framework": "OECD quality/equity; Comparative Mapping; Governance Matrix; GDPR; FAIR.",
+        "population": "Defined learner cohort within an education level or programme.",
+        "unit": "Count, rate or percentage.",
+        "aggregation": "Provider, regional or national cohort aggregate.",
+        "period": "Academic year or cohort cycle.",
+        "collection": "Administrative student/progression system or official statistics.",
+        "update": "Annual or cohort-based; pending national confirmation.",
+        "format": "Database, statistical table or report.",
+        "access": "Controlled source; public metadata and approved aggregates only.",
+        "personal": "Personal at source; cohort outputs require disclosure control.",
+        "quality": "Provisional. Cohort construction, transfers, interruptions and completion rules require mapping.",
+        "comparability": "Core–Conditional; no comparison until cohort and status rules are aligned.",
+        "permitted": "System and provider planning, equity review and programme evaluation.",
+        "prohibited": "Individual prediction, public provider ranking or causal claims without context.",
+        "interpretation": "Progression status describes an administrative outcome and does not establish the reason for it.",
+        "governance": "source: provider/national; validation: national; decision use: provider/national; publication: consortium."
+      },
+      "EDU-CORE-PER-002": {
+        "definition": "Aggregated assessment or examination outcomes described with the instrument, population, scale and administration conditions.",
+        "framework": "OECD outcomes; DigComp where applicable; Comparative Mapping; Governance Matrix; GDPR; FAIR.",
+        "population": "Learners who participated in the named assessment or examination.",
+        "unit": "Score distribution, level/category, pass rate or percentage.",
+        "aggregation": "Provider, regional or national aggregate subject to equivalence and disclosure controls.",
+        "period": "Assessment administration or academic year.",
+        "collection": "Official assessment/examination system or validated instrument.",
+        "update": "Per administration cycle.",
+        "format": "Assessment database, statistical extract or report.",
+        "access": "Controlled/restricted underlying results; public metadata and approved aggregates only.",
+        "personal": "Personal at source; potentially high impact if linked to individual decisions.",
+        "quality": "Provisional. Instrument validity, participation, scaling, exclusions and administration conditions require evidence.",
+        "comparability": "Core–Conditional; pooled ranking is prohibited without demonstrated equivalence.",
+        "permitted": "Curriculum and programme review using contextual aggregate evidence.",
+        "prohibited": "Unsupported cross-country ranking, individual profiling or automated high-stakes decisions.",
+        "interpretation": "An outcome reflects performance on a specified instrument under stated conditions, not a universal measure of ability.",
+        "governance": "source/validation: national or authorised assessment body; decision use: provider/national; publication: consortium."
+      },
+      "EDU-CORE-TEA-002": {
+        "definition": "Aggregated teacher workforce profile and assignment information for defined roles, qualifications, status and workload bands.",
+        "framework": "OECD workforce/enabling factors; Comparative Mapping; Governance Matrix; GDPR; FAIR.",
+        "population": "Teachers or education staff within the stated education scope.",
+        "unit": "Count, percentage, ratio or workload band.",
+        "aggregation": "Provider, regional or national aggregate.",
+        "period": "Reference date or academic/calendar year.",
+        "collection": "Personnel, payroll or workforce administration system.",
+        "update": "Event-based to annual; pending national confirmation.",
+        "format": "Administrative database, statistical extract or report.",
+        "access": "Controlled underlying personnel data; public metadata and protected aggregates only.",
+        "personal": "Personal at source; employment information requires strict role-based access.",
+        "quality": "Provisional. Role codes, full-time equivalence, multiple assignments and qualification coding require confirmation.",
+        "comparability": "Requires aligned role, status, qualification and workload classifications.",
+        "permitted": "Workforce planning and aggregate capacity analysis.",
+        "prohibited": "Individual performance assessment, employment action or public staff/school ranking.",
+        "interpretation": "Workforce profile describes capacity and assignment; it does not measure teaching quality.",
+        "governance": "source: provider/national; validation: national; decision use: provider/national; publication: consortium."
+      },
+      "EDU-CORE-TEA-003": {
+        "definition": "Teacher digital competence or readiness evidence described with the framework, instrument, method and evidence level used.",
+        "framework": "DigCompEdu; SELFIE; OECD enabling factors; Comparative Mapping; Governance Matrix; GDPR; FAIR.",
+        "population": "Teachers or education staff participating in the named instrument or process.",
+        "unit": "Framework level, category, score or percentage.",
+        "aggregation": "Provider, regional or national aggregate with instrument/version retained.",
+        "period": "Survey, assessment or observation cycle.",
+        "collection": "Self-assessment, validated assessment, observation or mixed evidence; method must be explicit.",
+        "update": "Instrument cycle; pending national confirmation.",
+        "format": "Survey/assessment export, dashboard or report.",
+        "access": "Controlled source; public metadata and aggregate results only.",
+        "personal": "Personal at source and potentially sensitive in employment contexts.",
+        "quality": "Provisional. Instrument validity, response rate, evidence method and representativeness require assessment.",
+        "comparability": "Core–Conditional; self-report, observation and demonstrated performance are not equivalent.",
+        "permitted": "Aggregate professional-development planning and support evaluation.",
+        "prohibited": "Individual ranking, employment action or inference of classroom effectiveness.",
+        "interpretation": "The result represents evidence from a named method, not a complete judgement of professional competence.",
+        "governance": "source: provider/national; validation: national; decision use: provider/national; publication: consortium."
+      },
+      "EDU-CORE-INF-003": {
+        "definition": "Capacity and responsiveness of technical support and maintenance services for educational digital infrastructure.",
+        "framework": "OECD infrastructure/enabling factors; SELFIE; Comparative Mapping; Governance Matrix; FAIR.",
+        "population": "Support requests, managed assets, schools or service units within the stated scope.",
+        "unit": "Count, response-time band, resolution rate, backlog or service category.",
+        "aggregation": "Provider, municipal/regional or national aggregate.",
+        "period": "Month, term or academic/calendar year.",
+        "collection": "Helpdesk, maintenance or service-management system.",
+        "update": "Real-time to annual depending on measure.",
+        "format": "Ticketing system, database, dashboard or report.",
+        "access": "Operational details controlled; public metadata excludes credentials and security-sensitive incident content.",
+        "personal": "Mixed; ticket contents may contain staff, learner or security information.",
+        "quality": "Provisional. Ticket scope, duplicate requests, closure rules and outsourced support coverage require confirmation.",
+        "comparability": "Core–Conditional; service model and response definitions must be aligned.",
+        "permitted": "Service planning, maintenance prioritisation and capacity review.",
+        "prohibited": "Exposure of security incidents, individual staff ranking or comparison without service-model context.",
+        "interpretation": "Ticket volume can reflect demand, reporting practice or service failure and must be read with capacity and coverage.",
+        "governance": "source: provider/municipal/national; validation: national; decision use: provider/municipal; publication: consortium."
+      }
+    }
+  }
+}

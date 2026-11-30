@@ -1,0 +1,1796 @@
+{
+  "meta": {
+    "reviewed": false,
+    "title": "EDUDATA — Modelul și Indexul de date",
+    "description": "EDUDATA este un proiect european Erasmus+ care oferă școlilor și autorităților din educație orientări practice pentru utilizarea responsabilă a datelor privind educația digitală, în vederea luării unor decizii mai bune."
+  },
+  "ui": {
+    "records.one": "{n} înregistrare afișată",
+    "records.few": "{n} înregistrări afișate",
+    "records.other": "{n} de înregistrări afișate",
+    "records.none": "Nicio înregistrare nu corespunde acestor filtre.",
+    "records.empty": "Nu este disponibilă nicio înregistrare pentru filtrele curente.",
+    "record.definition": "Definiție",
+    "record.scope": "Domeniu de aplicare",
+    "record.domain": "Domeniu",
+    "record.source": "Sursă tipică",
+    "record.availability": "Disponibilitate / lacună",
+    "record.scenarios": "Legături cu scenariile",
+    "record.ai": "Limită privind IA",
+    "record.governance": "Limită de guvernanță",
+    "record.note": "Limită de interpretare",
+    "scenario.question": "Decizie",
+    "scenario.evidence": "Dovezi minime",
+    "scenario.action": "Acțiune",
+    "scenario.outcomes": "Rezultate",
+    "scenario.safeguard": "Garanție",
+    "impl.evidence": "Dovezi:",
+    "domain.Students": "Elevi",
+    "domain.Performance": "Performanță",
+    "domain.Teachers": "Cadre didactice",
+    "domain.Infrastructure": "Infrastructură",
+    "domain.Cross-domain": "Transversal",
+    "country.Common": "Comun",
+    "country.Greece": "Grecia",
+    "country.Cyprus": "Cipru",
+    "country.Romania": "România",
+    "country.Finland": "Finlanda",
+    "country.Belgium": "Belgia",
+    "scope.Common Core": "Nucleul comun",
+    "scope.National Extension": "Extensie națională",
+    "partners.all": "Toți partenerii",
+    "partners.europe": "Rețea la nivel european",
+    "partners.brussels": "Bruxelles, Belgia",
+    "partners.more": "Citiți profilul complet",
+    "link.newTab": "(se deschide într-o filă nouă)",
+    "dg.hint": "Faceți clic pe o casetă numerotată pentru detalii",
+    "dg.enlarge": "Mărire și zoom",
+    "dg.showDetails": "afișează detaliile",
+    "dg.closeDetails": "Închide detaliile",
+    "dg.zoomIn": "Mărește",
+    "dg.zoomOut": "Micșorează",
+    "dg.fit": "Potrivire pe ecran",
+    "dg.close": "Închide vizualizatorul",
+    "dg.select": "Selectați o casetă numerotată pentru a citi ce înseamnă.",
+    "dg.of": "{i} din {n}",
+    "dg.prev": "Anterior",
+    "dg.next": "Următor",
+    "dg.all": "Afișează toate elementele",
+    "site.tagline": "Modelul și Indexul de date",
+    "lang.label": "Limbă",
+    "lang.draft": "Traducere preliminară — în curs de revizuire de către partenerii proiectului.",
+    "lang.toEnglish": "Citiți originalul în limba engleză",
+    "lang.englishOnly": "(în engleză)",
+    "level.consortium": "Consorțiu",
+    "level.national": "Național",
+    "level.regional": "Regional / municipal",
+    "level.school": "Școală / furnizor",
+    "level.pending": "În așteptarea confirmării naționale",
+    "evidence.thematic": "Dovezi tematice (P2)",
+    "evidence.pending": "Sursa exactă și autoritatea în așteptare",
+    "meta.banner": "Ilustrativ — nevalidat la nivel național",
+    "meta.summary": "Înregistrare completă de metadate (toate câmpurile)",
+    "meta.identity": "Identitatea înregistrării",
+    "meta.identityValue": "versiunea 0.9 · statut: ilustrativ",
+    "meta.coverage": "Țară sau acoperire",
+    "meta.coverageCore": "GR/CY/RO/FI — dovezi la nivel de concept; înregistrările surselor naționale în așteptare",
+    "meta.definition": "Definiție canonică",
+    "meta.framework": "Alinierea la cadre de referință",
+    "meta.population": "Populație / unitate de observare",
+    "meta.unit": "Unitate de măsură",
+    "meta.aggregation": "Agregare publicată",
+    "meta.period": "Perioadă de referință / dezagregare",
+    "meta.periodSuffix": "Dezagregarea permisă necesită verificarea scopului, a dimensiunii minime a celulelor și a riscului de divulgare.",
+    "meta.source": "Sistemul-sursă și tipul",
+    "meta.authority": "Autoritatea sursei",
+    "meta.authorityValue": "Urmează să fie confirmată de partenerul național autorizat sau de organizația-sursă.",
+    "meta.collection": "Colectare și actualizare",
+    "meta.update": "Actualizare:",
+    "meta.format": "Format / lizibilitate automată",
+    "meta.availability": "Disponibilitate și lacună cunoscută",
+    "meta.availabilitySuffix": "Statutul disponibilității: unknown_to_be_validated.",
+    "meta.levels": "Niveluri de guvernanță",
+    "meta.owner": "Proprietar / administrator de date / validator",
+    "meta.ownerValue": "Proprietar și administrator de date: în așteptarea confirmării naționale. Validator: neatribuit. Administratorul Indexului: funcție WP3 desemnată.",
+    "meta.access": "Acces și statutul privind datele cu caracter personal",
+    "meta.permitted": "Utilizare permisă",
+    "meta.prohibited": "Utilizare interzisă",
+    "meta.quality": "Declarație privind calitatea",
+    "meta.comparability": "Statutul comparabilității",
+    "meta.interpretation": "Îndrumări de interpretare",
+    "meta.decision": "Legătura cu decizia și scenariul",
+    "meta.ai": "Adecvarea pentru IA și limite",
+    "meta.aiSuffix": "Nicio trecere la o clasă IA superioară fără o consemnare separată a aprobării scrise.",
+    "meta.provenance": "Dovezi și proveniență",
+    "meta.provenanceValue": "Sursele proiectului P2/P4 și feedbackul disponibil al partenerilor P5/P6, după caz; referința exactă a dovezii naționale este în așteptare.",
+    "meta.validation": "Statutul validării naționale",
+    "meta.validationValue": "not_submitted; autoritatea/data validării: în așteptare; condiții: completarea formularului de validare la nivel de înregistrare.",
+    "meta.lifecycle": "Ciclu de viață",
+    "meta.lifecycleValue": "Creată pentru versiunea master în limba engleză v0.9; administratorul este desemnat la publicare; următoarea revizuire este declanșată de răspunsul național sau de o modificare semnificativă a sursei.",
+    "meta.next": "Următoarea acțiune de validare",
+    "meta.nextValue": "Confirmarea termenului național, a sursei, a autorității, a metodei de calcul, a accesului, a calității, a utilizării permise, a referinței dovezii și a validatorului nominalizat."
+  },
+  "html": {
+    "h1jele5i": "Salt la conținut",
+    "hvjbu45": "Guvernanța datelor privind educația digitală",
+    "h7q5wa": "Meniu",
+    "hn0mxf2": "Acasă",
+    "h2x15xq": "Modelul EDUDATA",
+    "hyw3yqt": "Indexul de date",
+    "hooxax4": "Scenarii decizionale",
+    "h1hw8bsj": "Guvernanță și garanții",
+    "h15g8w42": "Resurse",
+    "h1rju5ni": "Parteneri",
+    "hha8chp": "Un proiect european în cadrul Erasmus+",
+    "h8iu9ei": "Orientări practice pentru utilizarea corectă a datelor din educație",
+    "h1qphvy4": "EDUDATA (Guvernanța datelor privind educația digitală) ajută școlile și autoritățile din educație să folosească datele pe care le dețin deja pentru a lua decizii mai bune privind predarea, infrastructura digitală și sprijinul pentru elevi, protejând totodată drepturile elevilor și ale personalului. Regula sa centrală este simplă: porniți de la decizie, nu de la setul de date.",
+    "h183jjui": "Explorați Modelul",
+    "h10okgwi": "Deschideți Indexul de date",
+    "h1jitbcc": "<span><strong>EDUDATA nu colectează date.</strong> Nu este un depozit central: nu transferă înregistrări naționale, nu publică date cu caracter personal și nu ia decizii automatizate.</span>",
+    "hof3ovi": "EDUDATA pe scurt",
+    "h1ri6cg": "Ce este",
+    "h1dkgyax": "Un set de orientări (Modelul EDUDATA) și un catalog al datelor din educație (Indexul de date).",
+    "h4cofj5": "Scop",
+    "h8xt8fu": "Transformarea datelor din educație în decizii clare și echitabile, pe care cineva și le asumă și le revizuiește.",
+    "h1i47bgv": "Cui se adresează",
+    "hvuw958": "Conducătorilor de școli, echipelor de date ale școlilor, personalului tehnic și autorităților din educație.",
+    "h14gwhko": "Unde",
+    "h121a5t6": "Un proiect european Erasmus+ cu parteneri din Grecia, Cipru, România și Finlanda.",
+    "hfc53ig": "Despre proiect",
+    "h1wbra42": "Ce este EDUDATA?",
+    "h97xbjv": "EDUDATA este un proiect european în cadrul programului <em>Erasmus+</em> (Proiecte orientate spre viitor – Forward-Looking Projects). Parteneri din Grecia, Cipru, România și Finlanda, cu Universitatea Ionică și partenerul tehnic INNOVADE coordonând această activitate, abordează o singură întrebare: cum pot școlile să utilizeze în mod responsabil datele privind educația digitală pentru a îmbunătăți predarea, accesul și sprijinul pentru elevi?",
+    "h15jabwe": "Proiectul produce două rezultate interconectate. <em>Modelul EDUDATA</em> este un set de orientări: zece principii, roluri clare, un parcurs în cinci pași de la o întrebare la o acțiune revizuită, garanții pentru confidențialitate și IA și cinci scenarii școlare elaborate. <em>Indexul de date</em> este un catalog public care explică ce înseamnă anumite date din educație, de unde provin și cum pot fi utilizate.",
+    "h14rs28b": "De ce este nevoie de acest lucru? Școlile și autoritățile dețin adesea mai multe informații decât pot folosi cu încredere. Aceeași denumire, de exemplu prezența, poate fi calculată în moduri diferite în sisteme diferite, iar responsabilitatea pentru date este adesea împărțită între un furnizor tehnic, un minister și școală. EDUDATA clarifică semnificația, responsabilitatea și limitele înainte ca cineva să acționeze pe baza dovezilor.",
+    "h16hm8hn": "Cum să începeți",
+    "h1cp41j5": "De unde să începeți",
+    "hfos3rk": "Porniți de la decizie, apoi verificați dovezile și garanțiile, iar la final revizuiți ce a realizat acțiunea.",
+    "hruku4d": "Înțelegeți Modelul",
+    "h1q4dgpe": "Aflați principiile, rolurile și ciclul decizional în cinci etape.",
+    "h88hpdy": "Mergeți la Model",
+    "h10qlhpr": "Alegeți un scenariu decizional",
+    "h1h5nwd1": "Vedeți dovezile minime, acțiunea, rezultatele și garanția pentru o întrebare practică.",
+    "h152gip4": "Vedeți scenariile",
+    "h2k84qo": "Consultați Indexul de date",
+    "h1t7me4b": "Citiți ce înseamnă un concept, unde poate exista și ce limitări se aplică.",
+    "h15oxgc0": "Răsfoiți Indexul",
+    "hlwf70f": "Aplicați guvernanța și garanțiile",
+    "hg3j4e5": "Confirmați responsabilitatea, condițiile legale, calitatea, proporționalitatea și limitele privind IA.",
+    "h1dpxhql": "Revizuiți garanțiile",
+    "hophdcy": "Arhitectură",
+    "hgf6wb5": "Cum se îmbină componentele Modelului",
+    "hvl8fym": "Trei elemente trebuie să fie prezente în același timp: persoane responsabile, dovezi interpretabile și o guvernanță explicită. Cele cinci scenarii le aplică unor decizii reale, iar Indexul de date menține vizibile definițiile, sursele și limitările.",
+    "h1glo95u": "Săgețile din diagramă reprezintă relații conceptuale și de guvernanță. Ele nu reprezintă transferuri de înregistrări brute cu caracter personal.",
+    "hdpjy1n": "Arhitectura Modelului EDUDATA. Persoanele, dovezile guvernate și procesele decizionale responsabile leagă cele cinci scenarii de Indexul de date, care conține doar metadate.",
+    "h1eloye9": "D3.1",
+    "h139w45k": "Orientările: principii, roluri, un proces decizional în cinci pași, garanții și scenarii practice.",
+    "h1drq5bc": "D3.2",
+    "h1ibb7o4": "Catalogul: ce înseamnă anumite date din educație, de unde provin și cum pot fi utilizate.",
+    "hdc7alm": "Site web",
+    "h3nah0g": "Acest site web",
+    "hof4gi0": "Reunește Modelul și Indexul în limbile engleză, greacă, română și finlandeză.",
+    "h12wewpf": "Cine utilizează Modelul",
+    "hjvu0v4": "Fiecare grup intră într-un punct diferit și are nevoie de informații diferite. Nu orice utilizator trebuie să completeze fiecare câmp tehnic.",
+    "h1mijx9r": "Conducătorii de școli",
+    "hkukp6q": "De obicei intră printr-un scenariu: identifică responsabilul deciziei, beneficiarii, dovezile minime și data revizuirii.",
+    "h1ow0v9t": "Echipele de date ale școlilor",
+    "h1mdje8s": "Interpretează tiparele în contextul predării, al orarului și al sprijinului și consemnează explicațiile alternative și grupurile lipsă.",
+    "h1rguo6": "Administratorii de date și personalul tehnic",
+    "h1f5n8n0": "Confirmă o definiție stabilă, o sursă trasabilă, un ciclu de actualizare adecvat și o cale de acces controlată.",
+    "hm9kmne": "Partenerii naționali și validatorii",
+    "h17cdhyk": "Confirmă că descrierea reflectă contextul național: autoritatea sursei, regulile de calcul, accesul și limitele de calitate.",
+    "h1padbm0": "Următorul pas",
+    "huzksmn": "Începeți cu Modelul",
+    "h1y7dxn7": "Învățați metoda înainte de a răsfoi conceptele de date individuale.",
+    "h1mdz7f7": "Următorul: Modelul EDUDATA",
+    "h14pkf1x": "D3.1 — Modelul EDUDATA 1.0",
+    "hgsizkh": "Cum funcționează Modelul EDUDATA",
+    "hkgq15s": "Modelul este utilizat ca o succesiune de judecăți umane, nu ca un flux de lucru automatizat. Oamenii decid ce întrebare contează, dacă dovezile sunt adecvate, ce acțiune este proporțională și cum va fi revizuit rezultatul.",
+    "h1avjvmk": "Principii",
+    "h1k5751x": "Fundamente",
+    "h12o80nx": "Ciclul decizional",
+    "h19k82qh": "Modelul dovezilor",
+    "h1kgp0hy": "Calitate",
+    "h921ddt": "Viziune și principii",
+    "hrktilw": "Zece principii directoare",
+    "hou4kby": "Utilizați dovezile digitale pentru a îmbunătăți predarea, accesul și capacitatea organizațională, protejând totodată drepturile și autonomia elevilor și a personalului. Principiile se împart în patru grupuri: valoarea pentru decizie și proporționalitatea, semnificația și calitatea, asumarea responsabilității și, respectiv, echitatea, confidențialitatea și revizuirea.",
+    "h1g8g9a9": "Arhitectura Modelului",
+    "hai6zjq": "Persoane, dovezi și guvernanță",
+    "h1kvrass": "Datele fiabile fără un responsabil al deciziei produc analize, dar nu și acțiuni asumate. Un proces autorizat poate duce totuși la o decizie slabă dacă indicatorul înseamnă lucruri diferite de la o școală la alta. Un indicator bine definit nu este suficient dacă accesul, păstrarea sau responsabilitatea nu au fost convenite.",
+    "hakbkws": "Același set de date poate fi potrivit pentru planificarea națională anuală și nepotrivit pentru o decizie imediată privind un elev anume.",
+    "h16jkvzi": "Arhitectura Modelului EDUDATA. Săgețile arată relații conceptuale și de guvernanță, nu transferuri de date brute cu caracter personal.",
+    "hoghist": "Fundamentele de proiectare",
+    "hupy6zf": "Pe ce se sprijină Modelul",
+    "hib2ps0": "Nouă fundamente sunt aplicate succesiv: cadrul OCDE situează întrebarea, DigComp, DigCompEdu și SELFIE oferă un limbaj comun, dovezile din proiect testează potrivirea cu contextul național, GDPR și FAIR abordează prelucrarea legală și calitatea metadatelor, iar orientările privind IA vin la final. Alinierea la cadre nu stabilește, prin ea însăși, calitatea, accesul legal sau comparabilitatea.",
+    "h1mr0jd0": "Fundament",
+    "h1jao424": "Rolul în EDUDATA",
+    "h16ru99q": "Limita de utilizare",
+    "h9okxn4": "Cadrul analitic al OCDE",
+    "hs6sg3t": "Domenii de politică, structura la nivel de sistem și rezultate privind calitatea, echitatea și eficiența.",
+    "h1dq7rh8": "Oferă arhitectura; nu definește indicatori individuali și nu autorizează prelucrarea.",
+    "hdjf8yv": "DigComp 3.0",
+    "h1oywngw": "Taxonomia competențelor digitale ale elevilor și cetățenilor.",
+    "hzqmp8f": "Instrumentul și nivelul dovezilor trebuie consemnate; autoevaluarea nu reprezintă o competență demonstrată.",
+    "h16v3hp0": "DigCompEdu",
+    "h3trtc6": "Competența cadrelor didactice și utilizarea pedagogică a tehnologiilor digitale.",
+    "h1cnkpqm": "Sprijină dezvoltarea profesională și reflecția, nu clasificarea performanței personalului.",
+    "h5urrwt": "SELFIE",
+    "h5e855k": "Situația de referință la nivelul școlii și reflecția ulterioară.",
+    "hw9k7ph": "Autoreflecția deținută de școală nu ar trebui utilizată pentru clasamente externe.",
+    "hp7dlia": "Raportul de cartografiere comparativă",
+    "h112disf": "Dovezi din cele patru peisaje naționale ale datelor.",
+    "h12i4d55": "Sprijină selecția pentru Nucleu și Extensii; dovezile tematice nu reprezintă o validare la nivel de înregistrare.",
+    "h19tfksu": "Matricea de guvernanță",
+    "h1dypqbs": "Roluri, responsabilități, condiții de acces și fluxuri de date.",
+    "hwu04gz": "Custodia tehnică nu trebuie confundată cu autoritatea de a interpreta sau de a acționa.",
+    "hgjgksw": "GDPR",
+    "h8dm0kd": "Prelucrare legală, echitabilă, sigură și proporțională.",
+    "h1mjcv2n": "O corelare cu un cadru nu înlocuiește temeiul legal, minimizarea datelor sau evaluarea DPIA.",
+    "hrqfhug": "Principiile FAIR",
+    "hm4xmn1": "Metadate ușor de găsit, accesibile, interoperabile și reutilizabile.",
+    "h1nysahv": "Accesibil înseamnă în condiții declarate, nu neapărat acces deschis.",
+    "h1i8on5a": "Orientările proiectului privind IA",
+    "h1hn3u5n": "Utilizarea viitoare a IA în mod responsabil, de încredere și legată de un scop.",
+    "h17be3ci": "Lizibilitatea automată nu creează permisiunea pentru antrenare, profilare sau automatizare cu miză ridicată.",
+    "hrzuhr9": "Ciclul decizional în cinci etape",
+    "h1f15k70": "Orice utilizare a EDUDATA urmează aceleași cinci etape. Ele oferă o evidență comună a modului în care o întrebare a devenit o acțiune aprobată și arată unde procesul ar trebui să se oprească sau să revină cu un pas.",
+    "hds54dy": "<span><strong>Condiție de oprire:</strong> dacă nu poate fi identificată nicio acțiune realistă sau niciun responsabil al deciziei care să își asume decizia, solicitarea de date ar trebui, în mod normal, să se oprească.</span>",
+    "hy4bmcz": "Ciclul decizional EDUDATA al școlii. O progresie repetabilă de la formularea unei decizii la revizuirea rezultatelor și la revizuirea sau retragerea dovezilor utilizate.",
+    "hq7q9fq": "Formulare",
+    "hx90ow1": "Scrieți decizia sub forma unei întrebări. Numiți responsabilul, utilizatorii vizați, grupurile afectate și acțiunile fezabile.",
+    "hoqqg2v": "Verificare",
+    "h1vxipzo": "Confirmați definiția, sursa, calitatea, perioada de actualizare, accesul, autoritatea, agregarea și sarcina administrativă.",
+    "h6khkpm": "Interpretare",
+    "h15lnjxs": "Examinați tiparele folosind cunoștințele profesionale, grupurile lipsă, explicațiile alternative și limitele comparației.",
+    "h13woxt7": "Acțiune",
+    "hjdcgic": "Alegeți un răspuns proporțional, documentați motivul, atribuiți responsabilitatea și stabiliți o dată de revizuire.",
+    "htnr3lt": "Revizuire",
+    "h11nrvy7": "Măsurați rezultatele și efectele neintenționate; revizuiți acțiunea sau retrageți indicatorul.",
+    "h1i3jtyh": "Exemplu elaborat: de la dovezile privind prezența la sprijin",
+    "h14smyx0": "O școală observă o participare mai scăzută în anumite perioade și se întreabă dacă este necesară o schimbare a orarului, a sprijinului pentru acces sau a îndrumării și consilierii.",
+    "hcscafh": "Etapă",
+    "hup6tlc": "Ce se întâmplă în exemplu",
+    "h1j0deig": "Întrebarea este formulată la nivel de cohortă sau de orar, deoarece primul scop este identificarea unei posibile bariere organizaționale. Directorul școlii este responsabilul deciziei, iar acțiunile fezabile sunt consemnate înainte de a solicita mai multe informații.",
+    "hu91zc6": "Administratorul de date confirmă definiția prezenței, perioada de referință, populația și modul de tratare a absențelor motivate. Dacă o rată la nivel de cohortă poate răspunde la întrebare, procesul nu începe cu istoricul identificabil al elevilor.",
+    "h3zjz6o": "Echipa de date interpretează tiparul în corelație cu schimbările de orar, transportul, conectivitatea, accesibilitatea și sprijinul. O diferență între grupuri este un îndemn la investigare, nu o dovadă că unui elev îi lipsește motivația sau că reprezintă un risc.",
+    "h1a930nz": "Școala alege o măsură delimitată, de exemplu o ajustare a orarului sau sprijin suplimentar pentru o perioadă stabilită, și consemnează motivul, cine o pune în aplicare și cum va fi urmărită.",
+    "h1wa2i36": "La data convenită, școala verifică dacă participarea s-a îmbunătățit și dacă măsura a cauzat excludere sau o sarcină suplimentară. Lipsa unei îmbunătățiri nu justifică o monitorizare mai intruzivă; ea poate însemna că prima explicație a fost incompletă.",
+    "hfssdde": "Nucleul comun de date și Extensiile naționale",
+    "h18c3fo7": "D3.1 explică modul în care dovezile sunt utilizate într-o decizie guvernată; D3.2 oferă înregistrarea care explică ce înseamnă fiecare concept. Un concept intră în Nucleul comun de date numai dacă sprijină o decizie definită, are o semnificație comună funcțională în cele patru țări, are o sursă și o autoritate identificabile, cu o utilizare fezabilă, și are o calitate suficientă și este trasabil la un cadru recunoscut.",
+    "h153pr63": "Nucleul comun de date",
+    "h1ce7pi3": "Extensiile naționale",
+    "h1gqyxox": "Domeniu",
+    "h1frr4j7": "Concept",
+    "h3pd73": "Statut",
+    "h1wy9me8": "Reprezentare minimă",
+    "hwdrj7v": "<span><strong>Statutul dovezilor:</strong> „feedback confirmat” înseamnă că o temă apare în materialele partenerilor. Nu confirmă câmpurile exacte, proprietatea asupra sursei, autoritatea legală, condițiile de acces sau pregătirea tehnică.</span>",
+    "h1gvf8pr": "Pregătit pentru nucleu nu înseamnă „comparabil”",
+    "h18ljqcu": "Prezența este Pregătită pentru nucleu deoarece toate cele patru țări o colectează. Totuși, ratele naționale nu pot fi comparate până când nu sunt confirmate regulile de calcul, absențele motivate, numitorii și controalele de divulgare.",
+    "h1805i7i": "De ce unele concepte sunt condiționate",
+    "hq77hvc": "Competența digitală depinde de cadru, instrument și metodă. Un scor de autoevaluare, o sarcină la clasă și o evaluare formală nu sunt dovezi echivalente.",
+    "h6s21n9": "Nu fac parte din Nucleu",
+    "hi5u10v": "Jurnalele brute ale platformelor, etichetele automate de risc, înregistrările din categorii speciale privind elevii, clasamentele și scorurile de competență neechivalente. Excluderea nu interzice utilizarea națională legală.",
+    "h1hfpl8x": "Comparabilitate și calitate",
+    "hjqx8w9": "Comparabilitatea și calitatea datelor",
+    "h1wxvcpu": "Două sisteme pot schimba același câmp tehnic și totuși pot descrie situații diferite. Înainte de comparare sau reutilizare, Modelul verifică patru niveluri de aliniere și judecă calitatea în raport cu decizia, nu ca un scor unic.",
+    "h1pq2h0q": "Juridic",
+    "h1ym96pa": "Pot fi utilizate informațiile?",
+    "hlqvc0p": "Autoritate, compatibilitatea scopului, acces și păstrare.",
+    "hrigfve": "Organizațional",
+    "h1yuhipy": "Cine răspunde de fiecare pas?",
+    "hxwychx": "Roluri, aprobări, procese, niveluri de serviciu și controlul modificărilor.",
+    "h848w1t": "Semantic",
+    "h1bt581e": "Înseamnă același lucru?",
+    "h1pog2fc": "Definiție, populație, numitor, perioadă, codificare și tabel de corespondență.",
+    "hx2f5ns": "Tehnic",
+    "h1018xtn": "Îl pot păstra sistemele?",
+    "hh1ivy1": "Format, interfață, identificatori, versiune, securitate și validare.",
+    "h1azo53v": "Calitate specifică deciziei:",
+    "hwgku7d": "Completitudine",
+    "hly79s4": "Actualitate",
+    "h1a9zop3": "Consecvență",
+    "hu7ru84": "Acuratețe",
+    "h1k9tlrh": "Comparabilitate",
+    "hj9f9c5": "Distorsiuni și acoperire",
+    "hkb0yfp": "Sarcină administrativă",
+    "h14velud": "Specificația minimă pentru un indicator",
+    "hjzc0pw": "Dacă lipsesc populația, numitorul sau perioada de referință, cititorul nu poate ști dacă două valori descriu același lucru.",
+    "h8pkkxy": "Element",
+    "hh3yxug": "Întrebarea la care trebuie răspuns",
+    "h3ormio": "Definiție",
+    "h1s5669l": "Ce este inclus și ce este exclus?",
+    "h1s4ispe": "Populație",
+    "h1fliphb": "Ce persoane, instituții, active sau evenimente sunt reprezentate?",
+    "h1beegm2": "Unitate și numitor",
+    "hw0k8hw": "Cum este exprimată măsura și în raport cu ce este calculată?",
+    "hbje5hj": "Perioada de referință",
+    "hg8vsbq": "Ce an școlar, semestru, perioadă de eveniment sau val de sondaj se aplică?",
+    "hb8pujm": "Sursă și metodă",
+    "h1m36h6w": "Înregistrare administrativă, sondaj, evaluare, jurnal, inventar sau calcul?",
+    "h1scc4jp": "Agregare",
+    "hc6o8xe": "Care este cel mai scăzut nivel permis pentru utilizare sau publicare?",
+    "h17o7w3n": "Cât de completă, actuală, consecventă și exactă este?",
+    "hk7rk2e": "Statutul comparației",
+    "h11fl50b": "Validat, ajustat, doar național sau neevaluat?",
+    "hwfi0z2": "Verificarea calității în raport cu decizia",
+    "hfngne4": "Un inventar anual poate fi potrivit pentru planificarea bugetului național, dar prea vechi pentru o decizie urgentă de reparație.",
+    "hiekeir": "Dimensiune",
+    "h6ikx1": "Întrebare",
+    "hyi4uer": "Regulă",
+    "h123h7r7": "Sunt reprezentate școlile, persoanele sau activele așteptate?",
+    "hhk2jj1": "Arătați acoperirea și grupurile lipsă.",
+    "h17zerhn": "Este ciclul de actualizare adecvat?",
+    "h11cimfe": "Nu utilizați dovezi depășite pentru acțiuni imediate.",
+    "h12jiydr": "Sunt definițiile stabile în timp și de la un furnizor la altul?",
+    "h1omuuce": "Documentați modificările și întreruperile seriilor.",
+    "h1mlbnlb": "Ce verificări susțin corectitudinea?",
+    "h17r3tql": "Numiți verificările sau precizați că nu sunt documentate.",
+    "hx8g6b5": "Sunt aliniate populația, unitatea, perioada și codificarea?",
+    "h1oulcx1": "Nu clasificați și nu cumulați fără dovezi.",
+    "hhz4hhd": "Distorsiuni și acoperire",
+    "h1b1hnm3": "Cine sau ce poate fi subreprezentat?",
+    "hzu4u": "Interpretați lacunele înainte de a acționa.",
+    "hsria3q": "Ce muncă implică colectarea?",
+    "h1p4n1lv": "Preferați sursele existente, cu sarcină redusă.",
+    "h1eorfwi": "Compararea prezenței",
+    "hb1htvk": "Fiecare partener precizează nivelul de educație, populația, definiția timpului programat, absențele motivate, perioada și numitorul. O rată bazată pe orele frecventate nu este aceeași cu una bazată pe zilele de școală înregistrate. Statutul comparației este publicat împreună cu valoarea.",
+    "h15b6ygq": "Compararea disponibilității dispozitivelor",
+    "h199bzp9": "Un inventar numără toate dispozitivele achiziționate, altul doar pe cele atribuite, un al treilea doar pe cele care au trecut o verificare recentă. Fără o unitate convenită, o regulă privind starea de funcționare și o dată de referință, datele pot sprijini decizii locale de reparație, dar nu un clasament între țări.",
+    "heg47g1": "Căutați conceptele în Indexul de date",
+    "hl18qm2": "Următorul: Indexul de date",
+    "h1m276am": "D3.2 — Indexul datelor privind educația digitală",
+    "htkl4gm": "Indexul datelor privind educația digitală",
+    "h1qzqeac": "Indexul consemnează semnificația, sursa, disponibilitatea, calitatea, guvernanța, utilizarea permisă și starea de validare a unor concepte selectate. Conține metadate, nu date brute: niciun identificator personal, niciun istoric al elevilor sau al cadrelor didactice, nicio credențială, niciun jurnal nerestricționat și niciun acces la sistemele naționale.",
+    "h1kphdjf": "Modelul și Indexul împreună",
+    "hqx38j2": "Cum funcționează Indexul împreună cu Modelul",
+    "h192p83k": "Un utilizator pornește în D3.1 cu o întrebare educațională și un responsabil al deciziei, consultă D3.2 pentru a vedea ce înseamnă conceptul, dacă o sursă este confirmată, ce limite se aplică și ce utilizări sunt permise, apoi revine la Model pentru a interpreta, a acționa și a revizui.",
+    "h1vlsio6": "Element al Modelului",
+    "h12gfv7u": "Ce consemnează Indexul",
+    "h1n0sau0": "Scop, limite și utilizări interzise.",
+    "hyfvqd5": "Guvernanță",
+    "h17xs35s": "Proprietar, administrator de date, validator, utilizatorii deciziei și supraveghere.",
+    "h1laac34": "Domenii de date",
+    "hxivz0z": "Clasificarea în Nucleul comun și Extensie națională.",
+    "h1yoc10g": "Legături între dovezi și context, situația de referință, acțiune și urmărire.",
+    "h240ejn": "Definiție, populație, unitate, perioadă, codificare și statut.",
+    "h167duka": "Garanții",
+    "h195k5rs": "Acces, statutul datelor cu caracter personal, controale, clasa IA și excluderi.",
+    "hn0vgrd": "<span><strong>Publicarea metadatelor nu înseamnă acordarea accesului.</strong> O înregistrare publică poate arăta că există o sursă națională, precizând totodată că accesul este controlat, restricționat sau indisponibil pentru scopul propus.</span>",
+    "hooy235": "Citiți definiția în limbaj simplu, utilizarea vizată, declarația privind calitatea și îndrumările de interpretare.",
+    "h1ya4by2": "Administratorii de date",
+    "h1keyq3p": "Mențin semnificația și trasabilitatea: modificările definiției, codificării, perioadei de referință, metodei și autorității.",
+    "h6s7cpi": "Validatorii naționali",
+    "h10px8sk": "Utilizează înregistrarea ca listă de verificare a afirmațiilor care necesită confirmare națională.",
+    "h1bcawqz": "Responsabilii cu implementarea tehnică",
+    "hgxy7fn": "Utilizează identificatori persistenți, vocabulare controlate și reguli de export, astfel încât documentul, site-ul web și fișierele să descrie același concept.",
+    "h1ci7qyx": "Structura înregistrării",
+    "hud4dr6": "Ce conține o înregistrare",
+    "hfosrj8": "Fiecare înregistrare combină opt grupuri de metadate interconectate. O slăbiciune într-unul le afectează pe celelalte: un numitor neclar limitează comparabilitatea, o autoritate neconfirmată limitează publicarea, iar o sursă învechită poate să nu fie potrivită pentru o decizie imediată.",
+    "hqlwphm": "Citiți o înregistrare în ordine: ce înseamnă, unde poate exista, cine este responsabil, este suficient de fiabilă, ce utilizare este permisă și a fost validată? Diagrama este o hartă structurală, nu un flux de date.",
+    "h17yw0p7": "Structura unei înregistrări din Indexul de date EDUDATA. Opt grupuri de metadate fac vizibile semnificația, sursa, limitările, responsabilitățile, utilizarea permisă și statutul validării.",
+    "h53dg0q": "Acoperirea metadatelor",
+    "hx028q8": "Cele opt grupuri de metadate",
+    "h1f1o9lc": "Fiecare câmp este marcat cu <strong>R</strong> (obligatoriu pentru fiecare înregistrare publicată), <strong>C</strong> (obligatoriu atunci când se aplică, de ex. date cu caracter personal, acces restricționat, comparabilitate sau IA) sau <strong>O</strong> (îmbogățire opțională). Dicționarul complet al câmpurilor se află în Anexa A la D3.2.",
+    "h2maw9w": "Ce concepte intră în Index",
+    "hdbbxmt": "Test",
+    "h1c2wkdw": "Relevanța pentru decizie",
+    "h1gisxas": "Ce decizie sau scenariu numit îl utilizează?",
+    "h1yz1bd3": "Dovezi din cele patru țări",
+    "hjbj755": "Documentat în toate cele patru țări sau, în mod clar, o Extensie?",
+    "h3n9zq1": "Claritate semantică",
+    "h142zj2o": "Pot fi precizate definiția, populația, unitatea și perioada?",
+    "h1bwv29u": "Disponibilitate operațională",
+    "h1ihomsn": "Există o sursă și o autoritate numite?",
+    "h1awufu2": "Proporționalitate",
+    "h1p5p5hs": "Pot fi reutilizate informațiile existente fără o sarcină suplimentară?",
+    "h9iwppz": "Fezabilitate juridică",
+    "hgccmwl": "Pot fi descrise accesul legal și agregarea sigură?",
+    "het7qg7": "Este potrivit pentru decizia vizată?",
+    "h1pmvw88": "Trasabilitatea la cadre",
+    "h8nph5w": "Corespunde unei referințe recunoscute sau unui cod național?",
+    "h1pfx3gd": "De ce are nevoie o înregistrare înainte de publicare",
+    "h1ks2b1a": "Condiție",
+    "h1j0ihjs": "Domeniul selectat",
+    "h6saxfr": "Aprobat ca Nucleu comun, Extensie națională sau studiu de caz.",
+    "h1dqjwr9": "Decizie/scenariu numit și utilizatori vizați.",
+    "h1x7ffux": "Definiție canonică, populație, unitate, perioadă și agregare.",
+    "h1u4gt1h": "Trasabilitatea sursei",
+    "h1czkjn4": "Sursă și autoritate numite sau mențiunea explicită „de confirmat”.",
+    "hdkiq3a": "Proprietar, validator, acces, statutul datelor, utilizare permisă și interzisă.",
+    "h1s19kn0": "Calitate, comparabilitate, lacune și data evaluării.",
+    "h1hwihd0": "Eticheta de validare",
+    "hl34x4u": "Ilustrativ, revizuit de parteneri, validat la nivel național sau retras.",
+    "h2pi3qe": "Siguranța publică",
+    "h5c8dwc": "Fără valori brute, identificatori, credențiale, rezultate pentru celule mici sau detalii de securitate restricționate.",
+    "h144nvkm": "Catalog",
+    "ha6iiqr": "Răsfoiți exemple de înregistrări",
+    "hvy0dbv": "Căutați înregistrări",
+    "h1goax8x": "Toate domeniile",
+    "h1diicx": "Țară",
+    "h15yu7om": "Toate țările",
+    "hrpvfkb": "Domeniu de aplicare",
+    "hi91pri": "Toate înregistrările",
+    "h1jywnta": "Adecvarea pentru IA",
+    "hyx9nq6": "Clase IA pentru înregistrările din Index",
+    "h13le2r6": "Adecvarea pentru IA este clasificată separat de formatul tehnic și de calitatea FAIR. Înregistrările sunt implicit AI0 sau AI1; fiecare înregistrare primește cea mai scăzută clasă susținută de dovezile sale, iar orice clasă superioară necesită o aprobare scrisă separată, care nu decurge din publicare.",
+    "h11916hp": "Nepermis în Modelul 1.0",
+    "h1xzdjse": "Scoruri individuale de risc privind abandonul, disciplina, admiterea, notarea, CES sau performanța cadrelor didactice.",
+    "h167bqbc": "Recunoașterea emoțiilor, clasificarea biometrică, deducerea unor trăsături sensibile sau reidentificarea.",
+    "hjmwhpm": "Antrenarea pe date personale din educație doar pentru că o sursă poate fi citită automat.",
+    "h8nv9as": "Revizuire umană care nu poate respinge sau anula în mod competent un rezultat.",
+    "hsj7mbh": "Etapele validării",
+    "h551f": "Cum este validată o înregistrare",
+    "h5vop6t": "Rezultatul poate fi pozitiv, condiționat sau negativ. O descriere respinsă își păstrează pista de audit, astfel încât aceeași ipoteză să nu fie repetată ulterior.",
+    "h1vx1qy1": "<strong>Semnificație:</strong> confirmați definiția, populația, unitatea, numitorul, perioada și agregarea.",
+    "h14b2132": "<strong>Sursă:</strong> confirmați sursa exactă, autoritatea, ciclul de actualizare, formatul și calea realistă de acces.",
+    "h1kzh324": "<strong>Guvernanță:</strong> confirmați proprietarul, administratorul de date, validatorul, autoritatea legală, compatibilitatea, păstrarea, securitatea și controlul divulgării.",
+    "hr49q02": "<strong>Calitate:</strong> confirmați completitudinea, actualitatea, consecvența, acuratețea, datele lipsă și excluderile.",
+    "h13vnxyj": "<strong>Comparabilitate:</strong> confirmați dacă comparația este validă, ajustată sau nepotrivită.",
+    "h1u58kqp": "<strong>Utilizare pentru decizie:</strong> confirmați legătura cu decizia și limita de interpretare.",
+    "hocl291": "<strong>Clasa IA:</strong> atribuiți-o cu prudență și consemnați utilizările interzise.",
+    "h1bo0sh4": "<strong>Consemnare:</strong> validatorul, organizația, data, dovezile și data următoarei revizuiri.",
+    "h8zyhbi": "Cine verifică ce",
+    "h1anbxhp": "Întrebările privind semnificația educațională sau alinierea la cadre sunt adresate IURC; întrebările privind autoritatea sursei, accesul și funcționarea la nivel național rămân la organizația națională. IURC verifică consecvența înainte ca administratorul să publice.",
+    "hc5rg32": "Când este revizuită o înregistrare",
+    "h15ouqhz": "Conform ciclului de actualizare al sursei și ori de câte ori o sursă este înlocuită, o definiție sau un cod se modifică, autoritatea sau condițiile de acces se schimbă ori este propusă o nouă utilizare.",
+    "h1n4ah6v": "Retragerea unei înregistrări",
+    "hc524z4": "Înregistrările retrase nu sunt șterse. Ele trimit la orice înlocuitor și explică de ce nu mai sunt potrivite, astfel încât exporturile și citările anterioare să rămână inteligibile.",
+    "h1g25y4l": "Vedeți dovezile utilizate în practică",
+    "h1dnp33n": "Următorul: Scenarii decizionale",
+    "h1mq0jyr": "Aplicarea Modelului",
+    "h1cnokoa": "Cinci scenarii decizionale",
+    "hz4d03q": "Scenariile utilizează aceeași structură în Grecia, Cipru, România și Finlanda, deși sistemele naționale și căile de acces diferă. Ele nu sunt instrucțiuni de a colecta fiecare măsură enumerată, iar niciun indicator nu reprezintă o explicație completă a comportamentului elevilor sau al personalului.",
+    "h1gvmqkj": "Decizie",
+    "hn6zduc": "Numiți întrebarea și responsabilul care își asumă decizia.",
+    "h1wt8chw": "Dovezi",
+    "h58lugg": "Selectați conceptele minime necesare.",
+    "h2wk0tb": "Acțiune",
+    "hei96ko": "Alegeți un răspuns fezabil și proporțional.",
+    "haktdk0": "Rezultate",
+    "hceyy30": "Stabiliți măsuri și o dată de revizuire.",
+    "h11emcz1": "Garanție",
+    "h1hzylpf": "Precizați ce nu trebuie dedus sau automatizat.",
+    "hsej5rb": "Roluri, verificări privind confidențialitatea și reguli privind IA",
+    "h1yf79be": "Următorul: Guvernanță și garanții",
+    "h1y4tg5e": "Responsabilitate, confidențialitate și IA",
+    "hnidwb": "Guvernanță și garanții",
+    "h1wa0fuy": "EDUDATA separă autoritatea asupra unei decizii de autoritatea asupra datelor pe care se bazează. Mai multe roluri pot exista în aceeași organizație, dar fiecare trebuie să fie explicit, astfel încât operarea unui sistem să nu fie confundată cu autoritatea de a interpreta, de a publica sau de a acționa.",
+    "h106q4tg": "Rolurile de guvernanță",
+    "hc8s67s": "Cine răspunde de ce",
+    "h1x46wh": "Exemplu: o școală dorește să reducă perturbările cauzate de dispozitivele nefiabile ale elevilor. Directorul școlii este responsabilul deciziei de reparație sau de investiție; administratorul de date verifică modul în care este definit „dispozitiv funcțional”; custodele tehnic confirmă stadiul reparațiilor, dar nu decide cine are prioritate.",
+    "h1kmc1hu": "Cum circulă datele printr-un proces guvernat",
+    "hiuj7d4": "Fluxul nu este întotdeauna liniar: o problemă de calitate poate trimite procesul înapoi la sursă, iar o preocupare de guvernanță îl poate opri. Includerea unui concept în Index nu transferă înregistrări către EDUDATA și nu aprobă o nouă utilizare.",
+    "hr5qyuw": "Sursă",
+    "h2aznl2": "Datele rămân într-un sistem autorizat, un inventar, o evaluare sau un sondaj proporțional.",
+    "hfnqpxw": "Publicarea în Index nu implică niciun transfer.",
+    "hgy1qqi": "Validare",
+    "hx3ha01": "Autoritatea și administratorul de date verifică definiția, acoperirea, calitatea și ciclul de actualizare.",
+    "h1hxa1eu": "Punctele slabe rămân vizibile.",
+    "hpbsm6o": "Transformare",
+    "hi6r7fd": "Pentru scopul respectiv sunt create doar agregate aprobate sau extrase protejate.",
+    "h1r8mpog": "Se aplică regulile de suprimare și de acces.",
+    "hnda7yj": "Interpretare",
+    "h1hz3fl5": "Utilizatorii responsabili combină dovezile cu contextul educațional.",
+    "h66qvtx": "Nicio decizie automată.",
+    "h15n9m42": "Acțiune și revizuire",
+    "hhfafek": "Responsabilul deciziei consemnează acțiunea, rezultatele și revizuirile.",
+    "h8beei0": "Metadatele și istoricul modificărilor sunt actualizate.",
+    "h19j5wez": "Predări de responsabilitate",
+    "h15t4t41": "Ministerele, municipalitățile, furnizorii și școlile dețin adesea fiecare o parte a parcursului. La fiecare predare, destinatarul ar trebui să cunoască scopul, nivelul de detaliu permis, limitele sursei și cine este responsabil de următoarea decizie. Un indicator central nu este o instrucțiune.",
+    "h1x4dval": "Suspendare și escaladare",
+    "h15dg196": "Un administrator de date poate suspenda procesul atunci când o definiție se modifică fără un tabel de corespondență; RPD poate escalada o nouă corelare de date sau o nouă monitorizare. Consemnați motivul și cine va rezolva situația.",
+    "hxnk6sf": "Refuz",
+    "hc5hsgx": "Un director de școală poate refuza un clasament care nu este justificat din punct de vedere educațional, chiar dacă acesta este disponibil. Suspendările și refuzurile arată că modelul funcționează, nu că eșuează.",
+    "h17yt05o": "Activitate",
+    "h117dvkg": "Responsabilul deciziei",
+    "h1dd37yv": "Administratorul Indexului",
+    "hum430x": "A/R",
+    "h1iy8fea": "C",
+    "h1km61k4": "I",
+    "h1ie980c": "A",
+    "h1no1o6t": "R",
+    "h1cbpgrz": "Confidențialitate și proporționalitate",
+    "h535d7a": "Minimizarea datelor începe înainte de alegerea unei surse. Pentru planificarea obișnuită, agregatele autorizate sunt adesea suficiente. O nouă corelare de date, monitorizarea sistematică, informațiile din categorii speciale sau profilarea la nivel individual necesită o analiză separată a necesității și pot necesita escaladarea către RPD sau către departamentul juridic.",
+    "h1y3fyw8": "Datele agregate nu sunt automat anonime: grupurile mici sau combinațiile rare pot totuși identifica persoane, de aceea riscul de divulgare este verificat înainte de publicare.",
+    "hh4n3vb": "Parcursul decizional privind confidențialitatea și proporționalitatea. Verificările necesare înainte de a trece de la dovezi agregate la o prelucrare mai detaliată sau cu risc mai ridicat.",
+    "h11xq79z": "Ce trebuie consemnat înainte de a depăși nivelul agregatelor",
+    "h1sfrcvy": "Dovezi de păstrat",
+    "h1i03nfl": "Care este scopul?",
+    "h109ucyx": "Decizia, utilizatorii, acțiunea așteptată și necesitatea.",
+    "h15fyqfx": "Ce informații sunt necesare?",
+    "h506fqk": "Concepte, populație, nivel de detaliere și justificare.",
+    "h19yxnt6": "Cine este responsabil?",
+    "h10wgtwy": "Proprietarul/operatorul, persoana împuternicită, administratorul de date, validatorul, responsabilul deciziei și persoana de contact RPD.",
+    "hxq1a92": "Ce autorizează prelucrarea?",
+    "h1wb2vz9": "Temeiul de la articolul 6 sau mandatul și, după caz, condiția de la articolul 9.",
+    "hbp9ao8": "Cât timp și unde?",
+    "hu0rpdl": "Păstrare, stocare, transferuri și calea de ștergere/revizuire.",
+    "h2apffb": "Cine are acces?",
+    "h1cv8lpy": "Permisiuni bazate pe roluri, autentificare, jurnalizare și controlul rezultatelor.",
+    "h59rv36": "Ce riscuri rămân?",
+    "h1lkpnul": "Evaluarea preliminară DPIA, garanții, calea de gestionare a incidentelor, informarea privind drepturile și procedura de contestare.",
+    "h1kwa9mb": "IA responsabilă",
+    "hom0nnx": "Cum sunt tratate utilizările sprijinite de IA",
+    "h1mr2r6a": "Alfabetizarea în domeniul IA, achiziționarea unui instrument și utilizarea unui set de date sunt decizii separate. O școală poate preda alfabetizarea în domeniul IA fără a implementa vreun sistem de IA. Metadatele care pot fi citite automat nu fac datele pe care le descriu potrivite pentru antrenare, profilare sau decizii automatizate. Tratamentul trebuie să rămână conform cu Regulamentul UE privind IA.",
+    "h181q16g": "Necesită mai întâi o analiză de specialitate RPD / juridică",
+    "hx7ca8y": "Profilarea individuală.",
+    "h19gi9w5": "Corelarea surselor sensibile.",
+    "h1xdjkrt": "Monitorizarea sistematică.",
+    "h18j6h9d": "Date din categorii speciale la scară largă.",
+    "h2bjk76": "Transferurile transfrontaliere.",
+    "h1l2qoli": "IA care afectează persoane individuale.",
+    "h1hyt9f4": "Utilizare de rutină",
+    "h1vn96qi": "Un scop stabilit, o sursă autorizată și un rezultat agregat care fac deja parte din planificare. Rutina nu înseamnă lipsă de control: regulile privind definiția, calitatea, accesul și divulgarea se aplică în continuare.",
+    "hz3vvu": "Când trebuie escaladat",
+    "h15fpvjg": "Atunci când scopul se schimbă, sursele sunt corelate, se introduce monitorizarea, sunt utilizate date din categorii speciale sau noi clasificări la nivel individual ori IA poate afecta accesul, evaluarea sau oportunitățile. Renunțarea rămâne o opțiune.",
+    "h18e7j9z": "Achiziții și supraveghere",
+    "h16fdjyg": "Documentați scopul, datele, găzduirea, păstrarea, subcontractanții, securitatea, accesibilitatea și condițiile de ieșire. Numiți persoana care efectuează revizuirea umană, confirmați autoritatea acesteia de a anula deciziile instrumentului sau de a-l opri și continuați monitorizarea după implementare.",
+    "hshoiw": "Înainte de a continua",
+    "h17ylze6": "Listă de verificare înainte de o utilizare cu risc mai ridicat sau sprijinită de IA",
+    "her8hkb": "<strong>Scop:</strong> sunt consemnate decizia specifică, responsabilul, utilizatorii, acțiunea fezabilă și data revizuirii.",
+    "hscellk": "<strong>Minimizare:</strong> sunt utilizate doar conceptele necesare și cel mai scăzut nivel util de detaliere.",
+    "h10wsrt8": "<strong>Autoritate:</strong> sunt documentate temeiul legal, condiția pentru categoriile speciale și compatibilitatea.",
+    "hztnkv3": "<strong>Roluri:</strong> sunt numiți operatorul, persoana împuternicită, administratorul de date, validatorul, responsabilul deciziei și cel care asigură supravegherea.",
+    "h2b4frp": "<strong>Securitate:</strong> accesul, criptarea, jurnalele, incidentele și controlul rezultatelor sunt proporționale.",
+    "h1vf6fzo": "<strong>Drepturi și transparență:</strong> sunt disponibile căi de informare, rectificare și contestare.",
+    "ht5wbea": "<strong>DPIA:</strong> evaluarea preliminară a riscului ridicat este finalizată, iar riscul ridicat rezidual este escaladat.",
+    "h1pjzhst": "<strong>Clasificare IA:</strong> sunt documentate verificările privind utilizările interzise/cu risc ridicat și o supraveghere umană efectivă.",
+    "h1gdb1o9": "<strong>Distorsiuni și accesibilitate:</strong> sunt testate acoperirea, discriminarea, utilizabilitatea și accesibilitatea.",
+    "h109exeg": "<strong>Ieșire și revizuire:</strong> sunt definite păstrarea, ștergerea, ieșirea furnizorului, revizuirea rezultatelor și controlul modificărilor.",
+    "h8ltpdp": "Rapoarte și pașii următori",
+    "hlv9dp7": "Următorul: Resurse",
+    "h1s1ug1f": "Rapoarte și stadiul livrării",
+    "hx9b5or": "Site-ul web este un nivel de prezentare structurată. Rapoartele rămân referința completă pentru Model, schema catalogului, acoperirea contractuală, anexe și citări.",
+    "h12b9f7b": "Modelul EDUDATA 1.0",
+    "hrt7m6j": "Descărcați PDF",
+    "hmd82it": "Descărcați DOCX",
+    "hsqkbcv": "Indexul datelor privind educația digitală",
+    "howl2dk": "Parcursul livrării",
+    "hr0dfm2": "Foaia de parcurs până la publicare",
+    "hz7d47h": "Consorțiul EDUDATA",
+    "hgy5vf9": "Partenerii proiectului",
+    "h1ocmy2u": "EDUDATA reunește unsprezece organizații din Grecia, Cipru, România și Finlanda, împreună cu o rețea europeană cu sediul în Belgia: universități, organisme naționale din domeniul educației, o autoritate școlară regională, centre de cercetare și inovare și o școală.",
+    "h1e6hpsv": "Dovezi pentru Nucleu în cele patru țări",
+    "h1xy1zs7": "Fiecare concept propus pentru Nucleu apare în cartografierea comparativă (D2.1, sursa P2) pentru Grecia, Cipru, România și Finlanda. „Dovezi tematice” înseamnă că acel concept face parte din peisajul național. Acestea nu confirmă sursa națională exactă, autoritatea, metoda de calcul sau modalitatea de acces: aceste elemente rămân în așteptare până când se atașează un răspuns național autorizat.",
+    "htgr0hn": "Statut propus",
+    "h1kl1wqi": "Grecia",
+    "h13w72cz": "Cipru",
+    "h17dojuo": "România",
+    "hm59cub": "Finlanda",
+    "h1vgi6jd": "Dovezi necesare înainte ca un concept să fie confirmat ca Pregătit pentru nucleu",
+    "h67c2ek": "Fiecare țară trebuie să furnizeze următoarele elemente înainte ca un statut propus să devină unul confirmat.",
+    "h8kttxj": "Ce confirmă fiecare țară",
+    "h15q42pa": "Termenul și definiția națională oficială",
+    "h18ehk0z": "Formularea oficială, inclusiv ce se include și ce se exclude.",
+    "h1tevaq0": "Sursa și autoritatea",
+    "htr1i6z": "Sistemul sau sursa denumită și organizația responsabilă de aceasta.",
+    "hzsqfha": "Populația și metoda de calcul",
+    "h18s1ol9": "Acoperirea, unitatea, numărătorul, numitorul, perioada și excluderile.",
+    "hb8qoo7": "Disponibilitatea și accesul",
+    "h1i669l1": "Disponibilitatea efectivă, clasa de acces și procedura de aprobare.",
+    "h1au427t": "Calitatea și comparabilitatea",
+    "h16sj6y": "Verificările cunoscute, lacunele și statutul comparabilității.",
+    "h1xqgh5n": "Guvernanța și utilizarea permisă",
+    "h1scyw4p": "Proprietarul, administratorul de date, validatorul, utilizările permise și cele interzise.",
+    "ha1dn9d": "Referința dovezii",
+    "h966p2g": "Document, specificație sau confirmare autorizată care poate fi urmărită.",
+    "h60jy1n": "Consemnarea validării",
+    "h1eqmwvs": "Validatorul, organizația, data, decizia și condițiile.",
+    "hy27xdp": "Niveluri de guvernanță consemnate în fiecare înregistrare",
+    "h16myxin": "Fiecare înregistrare precizează unde este controlată sursa, cine o validează, unde dovezile pot sprijini o decizie, cine publică metadatele și cine aprobă accesul. Prin urmare, o înregistrare poate apărea la mai multe niveluri de guvernanță fără ca aceasta să însemne că autoritatea se transferă între niveluri. Filtrul după nivelul de guvernanță din catalogul de mai jos utilizează aceste câmpuri.",
+    "h4d0paf": "Câmp",
+    "hzmrp9r": "Valori permise",
+    "h1ff8fwe": "Nivelul sursei",
+    "h13813u8": "UE; consorțiu; național; regional; municipal; furnizor; școală; clasă",
+    "halbvbh": "Unde este generată sursa sau unde este controlată operațional.",
+    "h10r7yuk": "Nivelul validării",
+    "h7n8jw1": "consorțiu; național; regional; furnizor",
+    "h2473xy": "Nivelul autorizat să confirme descrierea înregistrării.",
+    "h1xdaog7": "Nivelul utilizării decizionale",
+    "h1mio256": "UE; național; regional; municipal; furnizor; școală; clasă",
+    "h13d4xs9": "Nivelul la care dovezile pot sprijini o decizie denumită.",
+    "h1u73bpj": "Nivelul publicării",
+    "hnb15nx": "Nivelul responsabil de publicarea metadatelor.",
+    "hmmk9f": "Nivelul aprobării accesului",
+    "hdfr7xb": "național; regional; municipal; furnizor; școală; proprietarul datelor",
+    "h3lvv7r": "Nivelul sau rolul care autorizează accesul la informațiile de bază.",
+    "hpts43n": "Paisprezece înregistrări: cele zece concepte propuse pentru Nucleul comun și patru Extensii naționale. Fiecare înregistrare completează întreaga structură de metadate, dar niciuna nu este încă validată la nivel național: faptele naționale necunoscute sunt marcate ca fiind în așteptare, nu inventate. Prezența este exemplul ilustrat: ușor de recunoscut, dar greu de comparat în siguranță.",
+    "h3nf6rf": "Nivel de guvernanță",
+    "h19fwikz": "Toate nivelurile",
+    "h1n6vkud": "Formular de validare națională la nivel de înregistrare (20 de elemente)",
+    "h1y4mmo4": "Se completează separat pentru fiecare înregistrare și țară. Consemnează confirmarea faptelor, nu o opinie generală asupra raportului. Elementele necompletate rămân în așteptare și nu sunt considerate aprobare.",
+    "hnbgr71": "Element de validare",
+    "hl9evqd": "Completare de către partener",
+    "hoe24py": "ID-ul înregistrării și țara",
+    "hclgbza": "Validatorul, rolul și organizația",
+    "h1yqk92w": "Termenul național oficial",
+    "h2a5u9w": "Definiția oficială și referința dovezii",
+    "h1i79uyx": "Sistemul-sursă și autoritatea responsabilă",
+    "htm4z1a": "Populația, unitatea, numărătorul și numitorul",
+    "h147iia5": "Perioada de referință, excluderile și agregarea",
+    "hjzwebj": "Disponibilitatea, formatul și ciclul de actualizare",
+    "h1xd5r9a": "Proprietarul, administratorul de date și autoritatea care aprobă accesul",
+    "h1nt29v1": "Clasa de acces și statutul privind datele cu caracter personal",
+    "h1f028hs": "Utilizări permise și interzise",
+    "h1yeela": "Calitatea, datele lipsă și limitările cunoscute",
+    "h24aygt": "Decizia privind comparabilitatea",
+    "hnec9z9": "Validat / ajustat / doar conceptual / doar național / neevaluat",
+    "htmeu15": "Niveluri de guvernanță confirmate",
+    "h1wr54il": "Sursă / validare / utilizare decizională / publicare / aprobarea accesului",
+    "h18nds55": "Adecvarea pentru IA și utilizările interzise ale IA",
+    "h8lnwve": "Rezultatul validării",
+    "hhfnd6w": "Validat / validat cu condiții / respins / nu poate fi confirmat",
+    "hn3ji4y": "Condiții și corecturi necesare",
+    "hei6mny": "Data validării și dovezile atașate",
+    "h1qwtrkp": "Data sau evenimentul declanșator al următoarei revizuiri",
+    "h1c7xi0s": "Consemnarea finalizării de către administratorul Indexului",
+    "h1snftdg": "Nivelurile de guvernanță și autoritatea lor",
+    "hxb27hj": "Organizația care definește un concept comun nu este neapărat cea care confirmă o sursă națională, aprobă accesul sau ia o decizie la nivelul școlii. De aceea, EDUDATA menține separată autoritatea fiecărui nivel de guvernanță.",
+    "hi4lhtp": "Nivel",
+    "h1shvp76": "Autoritate tipică",
+    "holdhot": "Limită explicită",
+    "h1i1jn6l": "Consorțiu / WP3",
+    "h18ysatq": "Modelul comun, schema, coerența științifică și procesul de publicare a metadatelor publice.",
+    "hpsnvzw": "Nu validează autoritatea legală națională și nu deschide sistemele naționale.",
+    "hwaxbzr": "Național",
+    "h1o9soko": "Definiția națională, autoritatea sursei, condițiile de acces, validarea și comparabilitatea națională.",
+    "h4fnnmg": "Nu îl înlocuiește pe responsabilul deciziei educaționale.",
+    "h1mhher5": "Regional / municipal",
+    "h12ovbu3": "Servicii regionale, infrastructură, resurse și administrare stabilită prin mandat local.",
+    "hkimwdm": "Se aplică numai acolo unde sistemul național atribuie această responsabilitate.",
+    "h1fwgdgx": "Școală / furnizor",
+    "h1tq25df": "Întrebarea educațională, interpretarea în context, acțiunea proporționată și monitorizarea ulterioară.",
+    "hefuxpw": "Nu redefinește conceptele naționale și nu autorizează prelucrări fără legătură cu scopul.",
+    "hwj8425": "Proprietarul datelor / operator",
+    "hmti8de": "Scopul, mijloacele, autoritatea legală și accesul la prelucrarea de bază.",
+    "h1meroho": "Publicarea metadatelor nu transferă această autoritate.",
+    "hdj961": "Persoană împuternicită / custode tehnic",
+    "h1pqyafn": "Operarea aprobată a sistemului, securitatea, transformarea și implementarea tehnică.",
+    "h3zntuk": "Capacitatea tehnică nu înseamnă autoritate de decizie sau de validare.",
+    "hhhvrzr": "Matricea responsabilităților pe mai multe niveluri",
+    "h4ixd67": "A = răspunde (accountable), R = responsabil, C = consultat, I = informat. Aceasta este o alocare propusă pentru validarea de către parteneri, nu o afirmație că mandatele naționale sunt identice. Fiecare partener confirmă organizația responsabilă, orice nivel care nu se aplică și calea de escaladare; până atunci, atribuirea rămâne în așteptare. Legislația națională, mandatele instituționale și deciziile documentate ale consorțiului au prioritate.",
+    "h17hfrrp": "Tehnic / Index",
+    "h1yueftk": "Menținerea Modelului comun și a schemei",
+    "h27ytse": "Selectarea conceptelor propuse pentru Nucleul comun",
+    "h1427z6e": "Confirmarea definiției și a sursei naționale",
+    "h2e3n6n": "Confirmarea condițiilor legale / de acces naționale",
+    "h1gfgbcq": "Menținerea calității datelor-sursă",
+    "hyry4fi": "A/C",
+    "h1fln9hz": "R/C",
+    "htjm3y4": "Validarea înregistrării naționale din Index",
+    "h1hj2wpx": "Definirea deciziei și a acțiunii școlii",
+    "ht9o3b1": "Interpretarea dovezilor în context",
+    "h1j9cqie": "Publicarea metadatelor publice",
+    "h106atgo": "Aprobarea accesului la datele de bază",
+    "hoqg4es": "Aprobarea utilizării IA cu risc mai ridicat",
+    "h1u80qsw": "Gestionarea unui incident sau a unei plângeri",
+    "hq9cr7k": "Aprobarea unei modificări semnificative a înregistrării",
+    "h1jtx7rh": "Retragerea sau înlocuirea unei înregistrări",
+    "h1jgze3m": "Căi de escaladare",
+    "huxysel": "Atunci când responsabilitățile se suprapun sau apare o problemă, aceasta trece de la primul responsabil la un punct de escaladare desemnat, iar dovezile sunt păstrate.",
+    "h1a19rqb": "Factor declanșator",
+    "h2vf1wm": "Primul responsabil",
+    "h15y7l92": "Escaladare către",
+    "h6jwgcs": "Dovezi păstrate",
+    "h4cr15c": "Dezacord privind definiția sau tabelul de corespondență",
+    "h1bsbmi5": "Administrator de date",
+    "hsumqgw": "Validatorul național și coordonatorul științific IURC",
+    "h1lrez80": "Problema, alternativele, decizia și data intrării în vigoare.",
+    "h1ux5izc": "Autoritate a sursei sau acces neclar",
+    "hj2sez9": "Validatorul național propus",
+    "hka7nco": "Proprietarul datelor / operatorul și autoritatea națională competentă",
+    "hlk4ikk": "Referința autorității și decizia privind accesul.",
+    "h1uh07dj": "Prelucrare cu risc ridicat a datelor cu caracter personal",
+    "h1dg0b8s": "Responsabilul deciziei / proprietarul datelor",
+    "h18yim3q": "RPD sau compartimentul juridic, înainte de utilizare",
+    "hp3eqew": "Evaluarea preliminară, avizul, decizia privind DPIA și condițiile.",
+    "hqkhsfp": "Deficiență de calitate sau date lipsă semnificative",
+    "h114mgv3": "Responsabilul deciziei și validatorul",
+    "h4gkbt6": "Evaluarea, deciziile afectate și remedierea.",
+    "h1a1edsn": "Nouă utilizare AI2–AI4",
+    "hndkuz1": "Proprietarul datelor, RPD / compartimentul juridic și organismul de aprobare desemnat",
+    "hw0hb73": "Scopul, modelul, datele, garanțiile și aprobarea.",
+    "hywmwwx": "Incident, plângere sau cerere privind drepturile",
+    "hqk63eg": "Responsabilul operațional",
+    "hjqy0k8": "Operatorul, securitatea / RPD și autoritatea competentă, acolo unde este necesar",
+    "hj3fpu": "Registrul incidentului, răspunsul și acțiunea corectivă.",
+    "h1aubbrz": "Modificare semnificativă a metadatelor publice",
+    "hxyvdk5": "Validatorul național și IURC",
+    "hmf5v3g": "Cererea de modificare, dovezile și consemnarea publicării.",
+    "h1l9yy3f": "Versiunea 0.9 · Copie în limba engleză pre-finală pentru validare · 29 noiembrie 2026",
+    "h1ho36yy": "Scopul, principiile, fundamentele de proiectare, guvernanța pe mai multe niveluri și fluxul de date, ciclul decizional, modelul de dovezi, comparabilitatea, confidențialitatea și IA, scenariile, implementarea și Anexele A–H, inclusiv matricea de guvernanță pe mai multe niveluri, dovezile consultării, stadiul pregătirii pentru aprobare și matricea dovezilor pe țări pentru Nucleul comun.",
+    "h19cx09j": "Schema de metadate cu câmpuri pentru nivelurile de guvernanță, regulile de admitere și publicare, sfera datelor din Modelul 1.0, paisprezece înregistrări complete înainte de validare, guvernanța, calitatea și clasele IA, specificația Indexului interactiv, validarea și mentenanța, precum și Anexele A–E, inclusiv formularul de validare națională la nivel de înregistrare.",
+    "hs8q5o9": "<span><strong>Statutul acestor rapoarte:</strong> versiuni master complete în limba engleză, pregătite pentru validarea structurată de către parteneri și la nivel național. Nu se pretinde încă nicio aprobare finală a consorțiului sau validare națională a înregistrărilor. Atribuirile propuse în materie de guvernanță, dovezile pe țări și confirmările la nivel de înregistrare rămân vizibil în așteptare până la furnizarea unor dovezi autorizate.</span>",
+    "hwix1hl": "Rapoartele pre-finale în limba engleză (Versiunea 0.9) constituie sursa pentru restul pachetului contractual. După validarea de către parteneri și aprobarea formală, acestea devin versiunea master aprobată în limba engleză. Definițiile rămân controlate în timpul traducerii, astfel încât toate versiunile lingvistice să corespundă, iar lipsa unui răspuns din partea partenerilor nu este considerată aprobare.",
+    "h1lfpl2z": "Aprobare și stadiul pregătirii",
+    "h13wktw7": "Stadiul fiecărei componente",
+    "hfcth6g": "„Pregătit” înseamnă că IURC a elaborat materialul de validare în limba engleză. Nu înseamnă că partenerul responsabil sau organismul de guvernanță l-a aprobat.",
+    "hfs4v5l": "Cine confirmă",
+    "hvmvigj": "Stadiul actual",
+    "hxpjtli": "Dovezi necesare pentru închidere",
+    "hu5in2q": "Structura conceptuală în limba engleză",
+    "hnj0kae": "Procesul de revizuire IURC / WP3",
+    "hpsic3p": "<span class=\"status-badge is-conditional\">Pregătit pentru consultare</span>",
+    "h2sfivn": "Jurnalul revizuirii de către parteneri, cu problemele rezolvate.",
+    "ho45wdr": "Nucleul comun propus",
+    "h1h6efqs": "Consorțiul, cu contribuții naționale autorizate",
+    "hy3l9": "<span class=\"status-badge is-conditional\">În așteptare</span>",
+    "hky1e6f": "Matricea dovezilor pe țări și decizia consemnată a consorțiului.",
+    "h1hvh4lw": "Partenerul național relevant",
+    "h1i6l272": "Formularul de validare națională și referințele dovezilor.",
+    "hj26dn1": "Matricea de guvernanță pe mai multe niveluri",
+    "hq2axf1": "Consorțiul și rolurile naționale relevante",
+    "h1x6w6m1": "<span class=\"status-badge is-conditional\">Propus; în așteptarea confirmării</span>",
+    "h1ajfnyo": "Atribuiri nominale, excepții și căi de escaladare.",
+    "h1x8p7w8": "Schema de metadate D3.2",
+    "hqrqdho": "Revizuire de către IURC și implementatorul tehnic",
+    "h1s30kok": "Revizuirea schemei și jurnalul problemelor.",
+    "h106yubw": "Înregistrările individuale din Index",
+    "hitbwq5": "Validatorul național autorizat",
+    "hdcr4ly": "<span class=\"status-badge is-conditional\">Netransmis / în așteptare</span>",
+    "h8a2yma": "Formulare de validare la nivel de înregistrare completate.",
+    "hvlshzy": "Publicarea versiunii master în limba engleză",
+    "h3kedy6": "Organismul autorizat de guvernanță a proiectului",
+    "h8xua9k": "<span class=\"status-badge is-conditional\">Neinițiat</span>",
+    "h1smvv0t": "Decizie formală după rezolvarea problemelor din consultare.",
+    "h98gewi": "Dovezi privind consultarea și contribuțiile",
+    "h1qqotd1": "Documentele partenerilor, evenimentele de consultare și aprobarea formală sunt ținute separat. Numai dovezile prezente în pachetul proiectului sunt consemnate ca primite; procesele-verbale ale reuniunilor sau confirmările participanților care lipsesc nu sunt presupuse.",
+    "ho4495s": "ID",
+    "hat272q": "Țară / nivel",
+    "h1rh1942": "Dovadă sau consultare",
+    "h1gcet68": "Statut actual",
+    "hnqhwzj": "Cum este utilizată",
+    "h13b7kh5": "CON-001",
+    "h15bqj07": "Patru țări",
+    "hlgbqv9": "Raportul de cartografiere comparativă D2.1 și cartografierile naționale",
+    "hptxrah": "Disponibil ca dovadă documentară a proiectului.",
+    "h5j2s6k": "Sprijină sfera conceptelor și întrebările adresate țărilor; nu validează înregistrările exacte.",
+    "h12h8re8": "CON-002",
+    "hpo58a7": "Feedbackul consolidat al IEP privind WP3",
+    "h1uv4gpu": "Disponibil.",
+    "hmyf7b5": "Integrat în justificarea Nucleu / Extensie și în întrebările de validare.",
+    "h12r8d37": "CON-003",
+    "hcbgzzy": "Șablonul de feedback al partenerilor pentru WP3",
+    "h17wcd02": "Integrat ca contribuție tematică; câmpurile exacte privind sursa rămân în așteptare.",
+    "h1456dk2": "CON-004",
+    "hub3prl": "Integrat ca contribuție tematică; câmpurile privind sursa locală și accesul rămân în așteptare.",
+    "h14f5z91": "CON-005",
+    "h6ct84i": "Feedback WP3 la nivel de înregistrare",
+    "h13hqa9n": "Încă neprimit.",
+    "h19ebbe7": "Toate câmpurile înregistrărilor pentru România rămân în așteptarea confirmării naționale.",
+    "h13l7664": "CON-006",
+    "hi48mec": "Consorțiu",
+    "hfgiypk": "Consemnările sesiunilor WP3 de brainstorming și generare de idei",
+    "hc183pn": "Procesele-verbale, listele de prezență și consemnările deciziilor nu au fost încă furnizate.",
+    "h1qwq7q8": "Vor fi atașate când vor fi disponibile.",
+    "h13v6rv3": "CON-007",
+    "h485c4q": "Consultări naționale cu 3–4 participanți pe țară",
+    "h1khedn5": "Consemnările consultărilor nu au fost încă furnizate.",
+    "hpymgkg": "Participanții, data, metoda, comentariile și modul de soluționare rămân în așteptare.",
+    "h1594sby": "CON-008",
+    "hvb5u11": "Nivelul UE",
+    "halu1cr": "Consultarea comitetului consultativ",
+    "hsnww22": "Consemnarea consultării nu a fost încă furnizată.",
+    "hfyv33d": "Participanții, data, comentariile și modul de soluționare rămân în așteptare.",
+    "ha9maod": "Ce consemnează fiecare intrare din jurnalul consultărilor",
+    "h1ff0ret": "Conținut obligatoriu",
+    "h18pzv29": "ID-ul consultării",
+    "h1ps8ebr": "Identificator persistent.",
+    "hyt1sx1": "Partenerul / organizația și rolul",
+    "hjhlhpg": "Organizația, plus numele participantului sau rolul autorizat.",
+    "h1wy7h8t": "Data și metoda",
+    "htkfpw1": "Reuniune, atelier, feedback scris sau formular de validare.",
+    "h19pid": "Materialul revizuit",
+    "h14pwd9u": "Secțiunea, matricea, conceptul sau înregistrarea din Index exactă.",
+    "h17f6b6u": "Contribuția primită",
+    "h1nzjb0z": "Rezumat factual concis, cu referința dovezii.",
+    "h12yvh04": "Mod de soluționare",
+    "h62uogn": "Acceptat, parțial acceptat, respins sau în așteptare, cu motivare.",
+    "hqa8cex": "Modificarea implementată",
+    "hcczix7": "Secțiunea exactă a raportului, câmpul înregistrării sau decizia de a nu modifica.",
+    "h1hfyyk0": "Deschis, rezolvat sau înlocuit.",
+    "ha0ck32": "Elemente care trebuie încă furnizate de parteneri",
+    "h148jfw1": "Validatorii naționali și organizațiile acestora, nominalizați.",
+    "h1ye399r": "Sistemele-sursă naționale și autoritățile exacte, acolo unde nu au fost încă furnizate.",
+    "h1cdzlu": "Condițiile de calcul și de acces specifice fiecărei țări.",
+    "h1td5kin": "Consemnările complete ale consultărilor naționale.",
+    "h1867cvb": "Atribuirile de roluri pe mai multe niveluri aprobate.",
+    "h1qkt0c8": "Aprobarea consorțiului și avizarea formală finală."
+  },
+  "attr": {
+    "h12abj4a": "Pagina principală EDUDATA",
+    "higxv7n": "EDUDATA",
+    "hv00hcd": "Navigare principală",
+    "hof3ovi": "EDUDATA pe scurt",
+    "h1wo39l9": "Arhitectura EDUDATA, care leagă persoanele, dovezile și guvernanța de scenariile decizionale și de Indexul de date.",
+    "hdfc3fw": "Fir de navigare",
+    "hj0uvb": "Pe această pagină",
+    "hggqgwh": "Arhitectura Modelului EDUDATA.",
+    "h1rb9959": "Ciclul EDUDATA în cinci etape: Formulare, Verificare, Interpretare, Acțiune și Revizuire.",
+    "h1pcda6f": "Vizualizări ale modelului dovezilor",
+    "hrhq0bc": "Opt grupuri de metadate legate de o înregistrare din Indexul EDUDATA.",
+    "h1jikvuf": "Căutați un concept, o țară sau o sursă",
+    "hhje4ps": "Parcursul decizional EDUDATA privind confidențialitatea și proporționalitatea.",
+    "h1v569x2": "Partenerii proiectului (linkurile se deschid într-o filă nouă)",
+    "hkce39b": "Ionian University Research Center",
+    "h1ymvr9w": "Institute of Educational Policy",
+    "h31n0mh": "CARDET360",
+    "h1jvlxxq": "Cyprus Pedagogical Institute",
+    "hww3szv": "INNOVADE",
+    "h1btiv0v": "Universitatea Națională de Știință și Tehnologie POLITEHNICA București — Centrul Universitar Pitești",
+    "hkc0lsm": "Inspectoratul Școlar Județean Argeș",
+    "h1yuyj56": "University of Jyväskylä",
+    "hityebx": "Lapunmäen yhtenäiskoulu",
+    "h218510": "ALL DIGITAL",
+    "h5dgcps": "Cofinanțat de Uniunea Europeană"
+  },
+  "data": {
+    "principles": [
+      [
+        "Scopul înaintea colectării",
+        "Numiți decizia, utilizatorii și acțiunea fezabilă înainte de a selecta dovezile."
+      ],
+      [
+        "Valoare educațională",
+        "Reutilizați sau colectați informații numai atunci când acestea pot îmbunătăți un proces definit."
+      ],
+      [
+        "Nivelul minim necesar de detaliu",
+        "Preferați datele agregate existente; justificați prelucrarea datelor cu caracter personal sau sensibile."
+      ],
+      [
+        "Responsabilitate umană",
+        "O persoană sau un organism numit răspunde de interpretare, acțiune și monitorizarea ulterioară."
+      ],
+      [
+        "Sens comun, diferențe vizibile",
+        "Utilizați definiții comune și faceți cunoscute diferențele naționale."
+      ],
+      [
+        "Calitate adecvată deciziei",
+        "Evaluați adecvarea în raport cu utilizarea preconizată, nu printr-un scor abstract."
+      ],
+      [
+        "Protecția vieții private și securitate începând cu etapa de proiectare",
+        "Planificați din timp temeiul legal, accesul, păstrarea, securitatea și controlul divulgării."
+      ],
+      [
+        "Echitate și accesibilitate",
+        "Testați excluziunea, părtinirea, ușurința în utilizare și sarcina administrativă."
+      ],
+      [
+        "Colectare o singură dată, reutilizare atentă",
+        "Reduceți duplicarea fără a presupune compatibilitatea automată a scopurilor."
+      ],
+      [
+        "Revizuire și retragere",
+        "Revizuiți sau renunțați la indicatorii care creează sarcini fără a conduce la acțiuni utile."
+      ]
+    ],
+    "core": [
+      {
+        "concept": "Înscriere / statut de studiu",
+        "status": "Pregătit pentru nucleu",
+        "representation": "Numere și rate agregate pe nivel ISCED și an școlar."
+      },
+      {
+        "concept": "Prezență / absențe",
+        "status": "Pregătit pentru nucleu",
+        "representation": "Rată agregată, cu o perioadă de referință comună și o definiție a absenței motivate."
+      },
+      {
+        "concept": "Promovare, absolvire și repetenție",
+        "status": "Condiționat pentru nucleu",
+        "representation": "Date agregate pe cohorte; necesită reguli armonizate."
+      },
+      {
+        "concept": "Rezultate la evaluări / examene",
+        "status": "Condiționat pentru nucleu",
+        "representation": "Distribuții agregate contextualizate; fără clasamente comune în absența echivalenței."
+      },
+      {
+        "concept": "Profilul și repartizarea personalului",
+        "status": "Pregătit pentru nucleu",
+        "representation": "Numere agregate pe rol, statut, calificare și interval de normă de lucru."
+      },
+      {
+        "concept": "Participarea la dezvoltare profesională",
+        "status": "Pregătit pentru nucleu",
+        "representation": "Rata de participare, tema, intervalul de durată și perioada de referință."
+      },
+      {
+        "concept": "Competență digitală / nivel de pregătire",
+        "status": "Condiționat pentru nucleu",
+        "representation": "Cadrul, instrumentul, metoda și nivelul dovezilor trebuie înregistrate."
+      },
+      {
+        "concept": "Disponibilitatea dispozitivelor funcționale",
+        "status": "Pregătit pentru nucleu",
+        "representation": "Dispozitive funcționale raportate la un numitor convenit (elevi sau spații de predare)."
+      },
+      {
+        "concept": "Conectivitate",
+        "status": "Pregătit pentru nucleu",
+        "representation": "Disponibilitate, plus o măsură clar identificată a calității serviciului."
+      },
+      {
+        "concept": "Capacitatea de asistență tehnică / mentenanță",
+        "status": "Condiționat pentru nucleu",
+        "representation": "Modelul de asistență, timpul de răspuns și intervalul solicitărilor nerezolvate."
+      }
+    ],
+    "extensions": [
+      {
+        "title": "Infrastructură și fluxuri administrative",
+        "text": "Ciclul de viață detaliat al echipamentelor TIC; maparea fluxurilor de date administrative între sisteme; studiu privind disponibilitatea datelor despre competența digitală a elevilor.",
+        "status": "Direcție confirmată de IEP; accesul exact la sisteme și agregarea publică urmează să fie validate."
+      },
+      {
+        "title": "eDEA și dovezi privind îmbunătățirea școlii",
+        "text": "Înregistrări eDEA privind înscrierea, autoevaluarea școlii și dezvoltarea profesională a cadrelor didactice, împreună cu studii de caz privind gestionarea echipamentelor și utilizarea platformelor.",
+        "status": "Temele eDEA sunt confirmate; câmpurile, nivelul de maturitate și guvernanța necesită validare."
+      },
+      {
+        "title": "Echitate, sprijin timpuriu și securitate cibernetică",
+        "text": "Context socioeconomic, CES (cerințe educaționale speciale), indicatori de avertizare timpurie MATE, examene/promovare, infrastructură rural–urban și incidente de securitate cibernetică.",
+        "status": "Propunere de proiectare IURC bazată pe WP2; validarea WP3 pentru România este încă în curs."
+      },
+      {
+        "title": "Nivel de pregătire, bunăstare și date municipale",
+        "text": "OPEKA, ROPEKA, tehnostres/bunăstare digitală, KOSKI/Vipunen și date municipale privind resursele sau sprijinul.",
+        "status": "Confirmat în feedbackul finlandez disponibil; accesul local și comparabilitatea necesită validare."
+      }
+    ],
+    "scenarios": [
+      {
+        "title": "Orientarea dezvoltării profesionale digitale a cadrelor didactice",
+        "intro": "O școală sau un furnizor poate ști că personalul are nevoie de sprijin, fără a ști ce capacitate ar trebui prioritizată. Scenariul folosește dovezi orientate spre dezvoltare, nu clasamente ale performanței individuale.",
+        "question": "Ce capacități ar trebui abordate în următorul ciclu de dezvoltare profesională?",
+        "evidence": "Participarea la formare; competența/încrederea cadrelor didactice; utilizarea pedagogică; sprijinul; infrastructura relevantă.",
+        "action": "Selectați una sau două priorități, combinați formarea cu sprijinul colegial și eliminați barierele de infrastructură.",
+        "outcomes": "Participare, practică aplicată, nevoi agregate de încredere/sprijin, relevanță și bariere rămase.",
+        "safeguard": "Fără clasamente individuale sau gestionarea performanței; autoevaluarea este orientată spre dezvoltare."
+      },
+      {
+        "title": "Alocarea echitabilă a dispozitivelor, conectivității și asistenței tehnice",
+        "intro": "Investiția ar trebui să răspundă unei bariere identificate privind predarea sau accesul, nu doar numărului de echipamente. Scenariul combină disponibilitatea funcțională, capacitatea de asistență și scopul educațional.",
+        "question": "Ce acțiune de investiție sau de mentenanță ar trebui finanțată mai întâi?",
+        "evidence": "Dispozitive funcționale; conectivitate; solicitări de mentenanță nerezolvate; accesibilitate; utilizarea educațională efectivă; angajamente bugetare.",
+        "action": "Reparați sau redistribuiți mai întâi, apoi investiți în funcție de o barieră documentată privind predarea sau accesul.",
+        "outcomes": "Fiabilitate, solicitări nerezolvate, acces semnificativ, utilizare în scopul preconizat și cost per barieră eliminată.",
+        "safeguard": "Utilizați categorii agregate de nevoi; protejați informațiile privind accesibilitatea/sprijinul; nu deduceți dezavantajul din jurnalele de sistem."
+      },
+      {
+        "title": "Planificarea sprijinului pentru competența digitală a elevilor",
+        "intro": "Sprijinul pentru dezvoltarea competențelor pornește de la nevoile curriculare și de la dovezi la nivel de cohortă. Acesta nu creează etichete individuale permanente și nici repartizări automate la intervenții.",
+        "question": "Ce domeniu de competență necesită mai mult timp în curriculum sau mai mult sprijin pentru predare?",
+        "evidence": "Dovezi legate de curriculum; domeniul DigComp; participare; acces; nivelul de pregătire al cadrelor didactice; sprijin pentru învățare.",
+        "action": "Integrați activități țintite în predarea obișnuită și sprijiniți cadrele didactice care le desfășoară.",
+        "outcomes": "Dovezi la nivel de cohortă, calitatea activităților, participare, fezabilitate pentru cadrele didactice și lacune rămase.",
+        "safeguard": "Fără etichete automate de competență sau repartizare individuală la intervenții; mai întâi dovezile existente."
+      },
+      {
+        "title": "Reducerea excluziunii digitale și a dezangajării prin sprijin la nivel de grup",
+        "intro": "Tiparele de absență sau de dezangajare pot indica o barieră de acces la nivelul întregii școli, dar nu stabilesc prin ele însele un risc individual. Scenariul se concentrează pe măsuri de sprijin agregate și pe procese umane de consiliere și îndrumare.",
+        "question": "Ce măsură la nivelul școlii sau al cohortei abordează o barieră de acces?",
+        "evidence": "Prezență/participare agregată; indicatori de sprijin; acces la dispozitive/conectivitate; accesibilitate; promovare; acoperirea actuală a sprijinului.",
+        "action": "Ajustați împrumutul de echipamente, resursele accesibile, studiul asistat, ajutorul tehnic, comunicarea cu familiile sau organizarea orarului.",
+        "outcomes": "Participare agregată, solicitări de acces nerezolvate, continuitate, utilizarea sprijinului și bariere sistemice eliminate.",
+        "safeguard": "Fără scor individual de abandon școlar sau trimiteri automate; se aplică suprimarea datelor pentru grupuri mici și proceduri umane de consiliere și îndrumare."
+      },
+      {
+        "title": "Revizuirea unui instrument digital sau bazat pe IA",
+        "intro": "Adoptarea unui instrument este o decizie instituțională care pune în balanță valoarea educațională, accesibilitatea, volumul de muncă, costul, prelucrarea datelor și opțiunile de ieșire. Acest scenariu aplică garanțiile privind protecția vieții private și utilizarea responsabilă a IA.",
+        "question": "Ar trebui școala să păstreze, să extindă, să înlocuiască sau să refuze un instrument?",
+        "evidence": "Scopul educațional; inventarul instrumentelor; adoptarea agregată; experiența utilizatorilor; accesibilitate; cost; datele prelucrate; incidente; volum de muncă/tehnostres.",
+        "action": "Evaluați în raport cu criterii comune și păstrați instrumentul numai acolo unde valoarea este demonstrată și riscurile pot fi gestionate.",
+        "outcomes": "Scop educațional, utilitate, accesibilitate, fiabilitate, volum de muncă, cost, incidente și finalizarea revizuirii de guvernanță.",
+        "safeguard": "Fără automatizare cu miză mare, recunoașterea emoțiilor sau recomandări nerevizuite; sunt obligatorii supravegherea umană și un plan de ieșire."
+      }
+    ],
+    "partners": [
+      {
+        "role": "Coordonează WP3 și Modelul EDUDATA",
+        "summary": "Universitatea Ionică, cu sediul în Corfu, Grecia, este o universitate publică de cercetare cu un profil interdisciplinar puternic, care acoperă informatica, științele umaniste și științele vieții.",
+        "body": [
+          [
+            "p",
+            "Universitatea Ionică, cu sediul în Corfu, Grecia, este o universitate publică de cercetare cu un profil interdisciplinar puternic, care acoperă informatica, științele umaniste și științele vieții. Universitatea participă prin Laboratorul de Bioinformatică și Electrofiziologie Umană (BiHELab) al Departamentului de Informatică, condus de prof. Panagiotis Vlamos. BiHELab este o unitate de cercetare consacrată, cu peste 200 de publicații evaluate inter pares și participare la peste 10 proiecte finanțate de UE, dedicată construirii de modele cantitative, bazate pe date, pentru sisteme umane complexe."
+          ],
+          [
+            "p",
+            "Echipa are o expertiză substanțială în știința datelor și analiza EEG, dezvoltată prin ani de lucru cu seturi de date biomedicale și clinice la scară largă. Aceasta include învățarea automată și învățarea profundă pentru date eterogene și de volum mare, modelarea predictivă și sistemele de sprijin decizional, precum și proiectarea de medii de învățare personalizate bazate pe IA. Laboratorul are, de asemenea, o experiență solidă în achiziția, preprocesarea și analiza semnalelor EEG, inclusiv analiza rețelelor și a conectivității cerebrale, cu metode ușor transferabile din cercetarea clinică în studiul atenției, cogniției și învățării."
+          ]
+        ]
+      },
+      {
+        "summary": "Institutul de Politică Educațională (IEP) este organismul științific național care sprijină Ministerul Educației din Grecia în domenii-cheie, inclusiv dezvoltarea curriculumului, dezvoltarea profesională a cadrelor didactice și evaluarea sistemului de educație.",
+        "body": [
+          [
+            "p",
+            "Institutul de Politică Educațională (IEP) este organismul științific național care sprijină Ministerul Educației din Grecia în domenii-cheie, inclusiv dezvoltarea curriculumului, dezvoltarea profesională a cadrelor didactice și evaluarea sistemului de educație. Funcționând la intersecția dintre politica educațională, cercetare și practica școlară, IEP joacă un rol central în conturarea strategiilor naționale de educație și în facilitarea punerii lor în aplicare."
+          ],
+          [
+            "p",
+            "Institutul este, de asemenea, responsabil pentru coordonarea participării Greciei la marile studii educaționale internaționale, precum PISA, ICILS și TALIS, contribuind astfel la elaborarea de politici bazate pe dovezi și la îmbunătățirea sistemului. Prin aceste activități, IEP colaborează îndeaproape cu școli, cadre didactice, instituții de învățământ superior, organizații internaționale și factori de decizie politică."
+          ],
+          [
+            "p",
+            "Un punct forte esențial al IEP îl reprezintă dezvoltarea profesională a cadrelor didactice. Institutul a creat un ecosistem național care sprijină formarea continuă a peste 150.000 de cadre didactice din întreaga Grecie. În paralel, IEP conduce inițiative de educație digitală la scară largă, inclusiv dezvoltarea de curriculumuri digitale, resurse educaționale deschise și medii de învățare inovatoare. Mai recent, și-a extins atenția asupra integrării inteligenței artificiale în educație, oferind instrumente și programe de formare care sprijină atât cadrele didactice, cât și elevii."
+          ]
+        ]
+      },
+      {
+        "summary": "CARDET360 este o organizație independentă de inovare socială cu sediul în Grecia, care se bazează pe expertiza și experiența organizației CARDET, recunoscută la nivel internațional (www.cardet.org).",
+        "body": [
+          [
+            "p",
+            "CARDET360 este o organizație independentă de inovare socială cu sediul în Grecia, care se bazează pe expertiza și experiența organizației CARDET, recunoscută la nivel internațional (www.cardet.org). Având parteneriate solide cu instituții de prim rang precum Comisia Europeană, Organizația Națiunilor Unite, Microsoft și Google, CARDET360 este dedicată capacitării persoanelor și comunităților, atât la nivel local, cât și la nivel global."
+          ],
+          [
+            "p",
+            "Echipa CARDET360 excelează în proiectarea și implementarea unor inițiative inovatoare care abordează provocările contemporane. Activitatea sa acoperă mai multe domenii-cheie, printre care:"
+          ],
+          [
+            "ul",
+            [
+              "Educație și competențe digitale",
+              "Transformare digitală și inovare",
+              "Drepturile omului, incluziune socială și capacitarea tinerilor",
+              "Tranziție verde și dezvoltare durabilă",
+              "Sănătate mintală și bunăstare",
+              "Antreprenoriat și schimbare socială"
+            ]
+          ],
+          [
+            "p",
+            "Misiunea CARDET360 este de a promova dezvoltarea durabilă și schimbarea socială incluzivă prin intervenții țintite și programe educaționale care răspund nevoilor locale, păstrând în același timp o perspectivă globală."
+          ]
+        ]
+      },
+      {
+        "summary": "Institutul Pedagogic din Cipru este o direcție a Ministerului Educației, Sportului și Tineretului din Cipru și cuprinde departamentele de Formare, Documentare Educațională, Tehnologie Educațională, Centrul de Cercetare și Evaluare Educațională și Unitatea de Dezvoltare a Curriculumului.",
+        "body": [
+          [
+            "p",
+            "Institutul Pedagogic din Cipru este o direcție a Ministerului Educației, Sportului și Tineretului din Cipru și cuprinde departamentele de Formare, Documentare Educațională, Tehnologie Educațională, Centrul de Cercetare și Evaluare Educațională și Unitatea de Dezvoltare a Curriculumului."
+          ],
+          [
+            "p",
+            "Viziunea Institutului Pedagogic din Cipru este de a oferi dezvoltare profesională continuă cadrelor didactice de la toate nivelurile de învățământ. De asemenea, urmărește să contribuie substanțial la planificarea și implementarea politicii educaționale, ținând seama de literatura de specialitate, de cercetare și de prioritățile stabilite de Ministerul Educației, Sportului și Tineretului, în vederea îmbunătățirii calității sistemului educațional. Misiunea Institutului Pedagogic din Cipru constă în proiectarea și implementarea dezvoltării profesionale continue a cadrelor didactice de la toate nivelurile de învățământ, stabilirea unui cadru pentru competențele cadrelor didactice și promovarea temelor transversale care reprezintă priorități educaționale. Astfel, institutul îmbunătățește conținutul și eficacitatea educației oferite, în concordanță cu contextul internațional, european și local mai larg. CPI contribuie la formularea de recomandări de politici pentru Minister. Prin cercetare și activitate de teren, precum și prin reprezentarea în grupuri de lucru și de experți ale Comisiei Europene, CPI este informat cu privire la tendințele actuale din educație. Totodată, CPI colaborează îndeaproape cu universitățile publice și private din Cipru, precum și cu universități și alte organisme profesionale din străinătate."
+          ]
+        ]
+      },
+      {
+        "summary": "CARDET (Center for the Advancement of Research and Development in Educational Technology – Centrul pentru Promovarea Cercetării și Dezvoltării în Tehnologia Educațională) este principalul centru independent de cercetare și educație din Cipru și unul dintre cele mai importante din regiunea euro-mediteraneeană, dedicat valorificării potențialului educației ca motor major în construirea unei lumi mai bune.",
+        "body": [
+          [
+            "p",
+            "CARDET (Center for the Advancement of Research and Development in Educational Technology – Centrul pentru Promovarea Cercetării și Dezvoltării în Tehnologia Educațională) este principalul centru independent de cercetare și educație din Cipru și unul dintre cele mai importante din regiunea euro-mediteraneeană, dedicat valorificării potențialului educației ca motor major în construirea unei lumi mai bune."
+          ]
+        ]
+      },
+      {
+        "role": "Coordonează dezvoltarea tehnică a Indexului de date",
+        "summary": "INNOVADE este o organizație de inovare socială cu o vastă expertiză în proiectarea și implementarea de proiecte și soluții în contexte diverse din întreaga lume.",
+        "body": [
+          [
+            "p",
+            "INNOVADE este o organizație de inovare socială cu o vastă expertiză în proiectarea și implementarea de proiecte și soluții în contexte diverse din întreaga lume. Echipa are o experiență de decenii, cu peste 100 de proiecte implementate în peste 30 de țări. Domeniile de activitate se concentrează în principal pe generarea unor schimbări pozitive în organizații și în sistemele sociale. Expertiza include educația adulților, formarea profesională, inovarea socială, antreprenoriatul social, consolidarea capacităților și tehnologia informației și comunicațiilor. Scopul său este de a ajuta părțile interesate să își definească și să își atingă obiectivele strategice și să își realizeze obiectivele operaționale, oferind un nivel excepțional de sprijin specializat. INNOVADE colaborează cu organizațiile pentru a le ajuta să integreze progresele tehnologice și instrumentele de productivitate în procesele lor, astfel încât să își îmbunătățească performanța și să își crească productivitatea și profitabilitatea."
+          ]
+        ]
+      },
+      {
+        "summary": "Centrul Universitar Pitești al Universității Naționale de Știință și Tehnologie POLITEHNICA București provine din prima școală de învățământ superior din Pitești, înființată în 1962 sub denumirea de „Institutul Pedagogic de 3 ani”, cu specializări pedagogice în Matematică, Fizică, Biologie, Chimie, Filologie și Educație Fizică și Sport.",
+        "body": [
+          [
+            "p",
+            "Centrul Universitar Pitești al Universității Naționale de Știință și Tehnologie POLITEHNICA București provine din prima școală de învățământ superior din Pitești, înființată în 1962 sub denumirea de „Institutul Pedagogic de 3 ani”, cu specializări pedagogice în Matematică, Fizică, Biologie, Chimie, Filologie și Educație Fizică și Sport. A urmat deschiderea către specializări tehnice, care a dus la înființarea Institutului de Subingineri (1969), unificat în 1974 sub denumirea de „Institutul de Învățământ Superior”. Ulterior au existat diverse alte forme de organizare, inclusiv o perioadă de subordonare față de Institutul Politehnic București, până în 1991, când, prin Ordinul ministrului nr. 4894/22.03.1991, a primit denumirea de „Universitatea din Pitești”."
+          ],
+          [
+            "p",
+            "Prin Legea nr. 186/2023, pe baza fuziunii prin absorbție a Universității din Pitești de către Universitatea POLITEHNICA din București, a luat ființă Universitatea Națională de Știință și Tehnologie POLITEHNICA București, parte a sistemului național de învățământ superior."
+          ]
+        ]
+      },
+      {
+        "summary": "Inspectoratul Școlar Județean Argeș este o autoritate publică regională responsabilă de coordonarea și monitorizarea sistemului de educație într-o rețea școlară amplă și diversă.",
+        "body": [
+          [
+            "p",
+            "Inspectoratul Școlar Județean Argeș este o autoritate publică regională responsabilă de coordonarea și monitorizarea sistemului de educație într-o rețea școlară amplă și diversă. Acesta supraveghează 175 de unități cu personalitate juridică și 263 de structuri arondate, inclusiv 36 de școli particulare, 5 unități de învățământ special, 6 unități de activități extrașcolare (palate și cluburi), precum și Casa Corpului Didactic (CCD) și Centrul Județean de Resurse și Asistență Educațională (CJRAE). Sistemul deservește 88.646 de elevi, dintre care 25.697 în învățământul primar, sprijiniți de 6.174 de cadre didactice, dintre care 1.326 sunt învățători, și de 705 persoane din personalul didactic auxiliar, inclusiv 89 de bibliotecari școlari. Echipa de bază a Inspectoratului include 24 de inspectori (13 în departamentul Curriculum și inspecție școlară și 11 în departamentul Management), 1 consilier juridic, 2 auditori interni, 1 analist pentru rețeaua școlară și 10 angajați în departamentul economico-administrativ, fiind condusă de un inspector școlar general și doi inspectori școlari generali adjuncți."
+          ],
+          [
+            "p",
+            "Instituția joacă un rol-cheie în implementarea politicilor educaționale naționale, în sprijinirea dezvoltării profesionale a cadrelor didactice și în monitorizarea rezultatelor elevilor. Are o experiență solidă în coordonarea activităților legate de alfabetizare, inclusiv evaluările naționale la nivelul învățământului primar și inițiativele care vizează îmbunătățirea înțelegerii textului citit și a competențelor de bază. Prin Planul Național de Redresare și Reziliență (PNRR) al României, școlile din județul Argeș au fost dotate cu infrastructură TIC modernă, ceea ce oferă o bază digitală solidă pentru adoptarea unor abordări inovatoare, bazate pe date, în predare, învățare și managementul școlar."
+          ]
+        ]
+      },
+      {
+        "summary": "Universitatea din Jyväskylä (JYU) a fost fondată în 1863 și a fost atunci primul colegiu de formare a cadrelor didactice de limbă finlandeză (așa-numitul Seminar Pedagogic).",
+        "body": [
+          [
+            "p",
+            "Universitatea din Jyväskylä (JYU) a fost fondată în 1863 și a fost atunci primul colegiu de formare a cadrelor didactice de limbă finlandeză (așa-numitul Seminar Pedagogic). În prezent, aproximativ 15.000 de studenți sunt înscriși în programele de studii ale universității. Este clasată drept a patra cea mai mare universitate din Finlanda după numărul de diplome de master. Universitatea din Jyväskylä a participat și participă la o varietate de proiecte internaționale și naționale, în principal în domeniul învățării îmbunătățite prin tehnologie. În cadrul acestor proiecte, JYU s-a concentrat pe furnizarea de soluții de învățare deschisă, învățare colaborativă, învățare personalizată, precum și pe internaționalizarea și localizarea activităților de învățare. Pe baza unei solide experiențe pedagogice, JYU a conturat și conceptualizat diverse soluții și activități de învățare pentru diferite grupuri-țintă, precum profesioniști, școli și instituții de învățământ superior. Pe baza acestor experiențe anterioare, JYU combină o expertiză înaltă în învățarea îmbunătățită prin tehnologie, evaluarea și dezvoltarea competențelor transversale și, în special, a competențelor interculturale pe baza unor modele pedagogice, precum și conceptualizarea și contextualizarea scenariilor, activităților și soluțiilor de învățare."
+          ]
+        ]
+      },
+      {
+        "summary": "Lapunmäen Yhtenäiskoulu este o școală finlandeză cu ciclu unic (comprehensive school) care oferă atât învățământ primar, cât și gimnazial.",
+        "body": [
+          [
+            "p",
+            "Lapunmäen Yhtenäiskoulu este o școală finlandeză cu ciclu unic (comprehensive school) care oferă atât învățământ primar, cât și gimnazial. Școala este dedicată sprijinirii dezvoltării și învățării holistice a elevilor într-un mediu sigur, incluziv și încurajator, punând accent pe cooperare, pe metode moderne de învățare și pe bunăstarea elevilor."
+          ]
+        ]
+      },
+      {
+        "summary": "All Digital este o asociație paneuropeană cu sediul la Bruxelles, care reprezintă peste 100 de organizații membre ce colaborează cu 25.000 de centre de competențe digitale, oferind în fiecare an formare și consiliere pentru 2,3 milioane de persoane din Europa.",
+        "body": [
+          [
+            "p",
+            "All Digital este o asociație paneuropeană cu sediul la Bruxelles, care reprezintă peste 100 de organizații membre ce colaborează cu 25.000 de centre de competențe digitale, oferind în fiecare an formare și consiliere pentru 2,3 milioane de persoane din Europa. Scopul său este de a le permite europenilor fără competențe digitale de bază să valorifice oportunitățile create de transformarea digitală. All Digital promovează metodologii și certificări, facilitează parteneriate între membri și părți interesate, organizează evenimente și campanii de conștientizare, implementează proiecte și sondaje. De asemenea, asociația contribuie la politica UE în domeniile competențelor, ocupării forței de muncă, incluziunii sociale și economice, inovării sociale și Pieței unice digitale, prin documente de politică și comunicare țintită."
+          ]
+        ]
+      }
+    ],
+    "records": [
+      {
+        "concept": "Prezența și absențele elevilor",
+        "definition": "Numărul sau rata agregată a prezenței și absențelor elevilor pentru un nivel de învățământ și o perioadă de referință definite; istoricele care permit identificarea sunt excluse din Indexul public.",
+        "source": "Sisteme administrative / sisteme informatice privind elevii (SIS)",
+        "availability": "Dovezi din patru țări; alinierea metodei de calcul este în curs.",
+        "ai": "AI1 — doar descriptiv",
+        "governance": "Accesul la datele de bază rămâne la autoritatea-sursă autorizată; utilizarea publică se limitează la metadate sigure și date agregate.",
+        "note": "Fără scor individual de avertizare timpurie, sancțiuni automate sau antrenare neaprobată."
+      },
+      {
+        "concept": "Participarea la dezvoltare profesională digitală",
+        "source": "Registrul de dezvoltare profesională, sistemul de personal sau sondaj",
+        "availability": "Alinierea temelor și a numitorului este în curs.",
+        "ai": "AI1; fără evaluarea prin scor a cadrelor didactice",
+        "governance": "Accesul la datele de bază rămâne la sursa autorizată; Indexul public conține doar metadate și date agregate sigure.",
+        "note": "Fără evaluare automată a performanței cadrelor didactice."
+      },
+      {
+        "concept": "Disponibilitatea dispozitivelor funcționale accesibile elevilor",
+        "source": "Inventarul echipamentelor",
+        "availability": "Alinierea statutului funcțional și a numitorului este în curs.",
+        "ai": "AI1; AI2 pentru alocare doar cu revizuire umană",
+        "governance": "Accesul la datele de bază rămâne la sursa autorizată; Indexul public conține doar metadate și date agregate sigure.",
+        "note": "Sprijinul pentru alocare necesită o analiză a echității și aprobare umană."
+      },
+      {
+        "concept": "Disponibilitatea și adecvarea conectivității școlilor",
+        "source": "Înregistrări privind rețeaua și infrastructura",
+        "availability": "Pragul de adecvare nu este armonizat.",
+        "ai": "AI1 — descriptiv",
+        "governance": "Accesul la datele de bază rămâne la sursa autorizată; Indexul public conține doar metadate și date agregate sigure.",
+        "note": "Disponibilitatea nu echivalează cu fiabilitatea sau cu o utilizare educațională semnificativă."
+      },
+      {
+        "concept": "Starea echipamentelor digitale și situația mentenanței",
+        "source": "Sisteme de inventar din Grecia",
+        "availability": "Validarea națională a sursei și a guvernanței este în curs.",
+        "ai": "AI1; fără clasamente ale școlilor",
+        "governance": "Accesul la datele de bază rămâne la sursa autorizată; Indexul public conține doar metadate și date agregate sigure.",
+        "note": "Nu expuneți detalii de securitate la nivel de echipament și nu realizați clasamente ale școlilor."
+      },
+      {
+        "concept": "Dovezi eDEA privind autoevaluarea și dezvoltarea școlii",
+        "source": "eDEA (mediu în curs de dezvoltare)",
+        "availability": "Câmpurile, nivelul de maturitate, temeiul legal și accesul sunt în curs de stabilire.",
+        "ai": "AI0 / AI1, în așteptarea validării",
+        "governance": "Accesul la datele de bază rămâne la sursa autorizată; Indexul public conține doar metadate și date agregate sigure.",
+        "note": "Indexul public conține metadate, nu înregistrări cu caracter personal sau la nivel de școală."
+      },
+      {
+        "concept": "Set de indicatori de avertizare timpurie pentru planificarea sprijinului",
+        "source": "MATE și sistemele conexe",
+        "availability": "Propunere de proiectare a proiectului; fără validare WP3 pentru România.",
+        "ai": "AI0; fără profilare individuală automată",
+        "governance": "Accesul la datele de bază rămâne la sursa autorizată; Indexul public conține doar metadate și date agregate sigure.",
+        "note": "Modelul 1.0 interzice profilarea automată a riscului individual."
+      },
+      {
+        "concept": "Bunăstarea digitală și tehnostresul cadrelor didactice",
+        "source": "OPEKA sau instrumente conexe",
+        "availability": "Instrumentul, accesul și controalele pentru grupuri mici sunt în curs de stabilire.",
+        "ai": "AI1 — doar descriptiv",
+        "governance": "Accesul la datele de bază rămâne la sursa autorizată; Indexul public conține doar metadate și date agregate sigure.",
+        "note": "Fără deducerea stresului individual, evaluare prin scor în scop de angajare sau decizii automate de resurse umane."
+      },
+      {
+        "concept": "Înscrierea și statutul de studii",
+        "definition": "Înscrierea agregată sau statutul agregat de studii active pentru un nivel de învățământ, un tip de instituție și o dată sau perioadă de referință definite.",
+        "source": "Sisteme administrative / sisteme informatice privind elevii (SIS)",
+        "availability": "Regulile naționale privind statutul și data de referință sunt în așteptare.",
+        "ai": "AI1 — doar descriptiv",
+        "governance": "Accesul la datele de bază rămâne la sursa autorizată; Indexul public conține doar metadate și date agregate sigure.",
+        "note": "Fără identificarea elevilor individuali, analize nefundamentate ale excluderii sau clasamente publice."
+      },
+      {
+        "concept": "Promovarea, finalizarea studiilor și repetarea anului",
+        "definition": "Statutul agregat al promovării, finalizării studiilor sau repetării anului de către elevi, pentru o cohortă și un program educațional definite.",
+        "source": "Sistem administrativ sau statistic",
+        "availability": "Alinierea cohortelor și a regulilor privind statutul este în așteptare.",
+        "ai": "AI1; fără predicții individuale",
+        "governance": "Accesul la datele de bază rămâne la sursa autorizată; Indexul public conține doar metadate și date agregate sigure.",
+        "note": "Fără predicții individuale, clasamente publice ale furnizorilor sau afirmații cauzale fără context."
+      },
+      {
+        "concept": "Rezultatele la evaluări și examene",
+        "definition": "Rezultate agregate la evaluări sau examene, descrise împreună cu instrumentul, populația, scala și condițiile de administrare.",
+        "source": "Sistemul de evaluare sau de examinare",
+        "availability": "Echivalența instrumentelor și contextualizarea sunt în așteptare.",
+        "ai": "AI1; fără clasamente comune",
+        "governance": "Accesul la datele de bază rămâne la sursa autorizată; Indexul public conține doar metadate și date agregate sigure.",
+        "note": "Fără clasamente între țări în absența unei echivalențe demonstrate, fără profilare individuală sau decizii automate cu miză mare."
+      },
+      {
+        "concept": "Profilul și repartizarea personalului didactic",
+        "definition": "Informații agregate privind profilul și repartizarea personalului didactic, pentru roluri, calificări, statut și intervale de normă de lucru definite.",
+        "source": "Sistemul de personal sau de resurse umane",
+        "availability": "Alinierea codurilor pentru roluri, FTE și calificări este în așteptare.",
+        "ai": "AI1; fără evaluarea prin scor a personalului",
+        "governance": "Accesul la datele de bază rămâne la sursa autorizată; Indexul public conține doar metadate și date agregate sigure.",
+        "note": "Fără evaluarea performanței individuale, măsuri privind angajarea sau clasamente publice ale personalului sau ale școlilor."
+      },
+      {
+        "concept": "Competența digitală și nivelul de pregătire ale cadrelor didactice",
+        "definition": "Dovezi privind competența digitală sau nivelul de pregătire ale cadrelor didactice, descrise împreună cu cadrul, instrumentul, metoda și nivelul dovezilor utilizate.",
+        "source": "DigCompEdu / SELFIE sau un instrument național",
+        "availability": "Alinierea instrumentelor și a metodei de colectare a dovezilor este în așteptare.",
+        "ai": "AI1; fără clasamente individuale",
+        "governance": "Accesul la datele de bază rămâne la sursa autorizată; Indexul public conține doar metadate și date agregate sigure.",
+        "note": "Autoevaluarea declarativă, observarea și performanța demonstrată nu sunt dovezi echivalente; fără clasamente individuale sau măsuri privind angajarea."
+      },
+      {
+        "concept": "Capacitatea de sprijin tehnic și de mentenanță",
+        "definition": "Capacitatea și promptitudinea serviciilor de sprijin tehnic și de mentenanță pentru infrastructura digitală educațională.",
+        "source": "Sistemul de helpdesk sau de mentenanță",
+        "availability": "Alinierea modelului de servicii și a timpilor de răspuns este în așteptare.",
+        "ai": "AI1 — doar descriptiv",
+        "governance": "Accesul la datele de bază rămâne la sursa autorizată; Indexul public conține doar metadate și date agregate sigure.",
+        "note": "Volumul de tichete poate reflecta cererea, practica de raportare sau defecțiuni ale serviciului; fără expunerea incidentelor de securitate sau clasamente ale personalului."
+      }
+    ],
+    "roles": [
+      [
+        "Responsabilul deciziei",
+        "Definește întrebarea, autorizează acțiunea și răspunde de monitorizarea ulterioară.",
+        "Școală, furnizor, municipalitate sau minister"
+      ],
+      [
+        "Proprietarul datelor / operator",
+        "Stabilește scopurile și mijloacele autorizate pentru prelucrarea datelor de bază.",
+        "Autoritatea publică sau instituția relevantă"
+      ],
+      [
+        "Administrator de date (data steward)",
+        "Gestionează definițiile, proveniența, verificările de calitate și metadatele.",
+        "Funcție administrativă, statistică sau TIC"
+      ],
+      [
+        "Validator",
+        "Confirmă că un concept și o sursă sunt descrise corect.",
+        "Partener sau autoritate națională autorizată"
+      ],
+      [
+        "Echipa de date a școlii",
+        "Interpretează dovezile în contextul educațional și documentează recomandările.",
+        "Reprezentanți ai conducerii, ai cadrelor didactice, ai personalului de sprijin și ai personalului tehnic"
+      ],
+      [
+        "Custode tehnic / persoană împuternicită",
+        "Operează sistemele și controalele aprobate de acces/securitate.",
+        "Departament TIC intern sau furnizor contractat"
+      ],
+      [
+        "RPD / consilier juridic",
+        "Analizează legalitatea, proporționalitatea, drepturile și prelucrările cu risc ridicat.",
+        "Rol consultativ sau de supraveghere independent"
+      ],
+      [
+        "Administratorul Indexului",
+        "Publică metadatele, statutul, limitările și istoricul modificărilor.",
+        "Coordonatorul tehnic INNOVADE, cu aprobarea științifică a IURC"
+      ]
+    ],
+    "fieldGroups": [
+      [
+        "Identitate și clasificare",
+        "ID-ul înregistrării, denumirea conceptului, eticheta afișată, definiția, versiunea, statutul înregistrării, sfera de aplicare, țara, domeniul și alinierea la cadre de referință."
+      ],
+      [
+        "Specificație statistică și semantică",
+        "Populația, nivelul de învățământ, unitatea, unitatea de observare, agregarea publicată, perioada de referință, dezagregarea, codificarea și tabelul de corespondență."
+      ],
+      [
+        "Sursa și caracteristicile tehnice",
+        "Sistemul-sursă, tipul și autoritatea; metoda de colectare, actualizarea, disponibilitatea, formatul, lizibilitatea automată, interoperabilitatea și volumul de muncă."
+      ],
+      [
+        "Guvernanță, cadru legal, etică și securitate",
+        "Proprietarul, administratorul, validatorul, nivelul de guvernanță, accesul, statutul privind datele cu caracter personal, temeiul legal, scopul, utilizările, păstrarea și controalele."
+      ],
+      [
+        "Calitate, comparabilitate și proveniență",
+        "Calitatea, completitudinea, actualitatea, coerența, acuratețea, comparabilitatea, datele lipsă, lacunele, proveniența și data evaluării."
+      ],
+      [
+        "Legături cu decizii și scenarii",
+        "Scopul decizional, utilizatorii vizați, scenariul, rolul în ciclu, interpretarea, conceptele conexe și posibilitatea de a acționa."
+      ],
+      [
+        "Adecvarea pentru IA și limite",
+        "Clasa IA, utilizările permise și interzise, eligibilitatea pentru antrenare, reprezentativitatea, părtinirea, supravegherea, explicabilitatea și aprobarea."
+      ],
+      [
+        "Validare și ciclu de viață",
+        "Statutul validării naționale, autoritatea și data, modificările, administratorul, data revizuirii și motivul retragerii."
+      ]
+    ],
+    "indexAiClasses": [
+      [
+        "AI0 — Neadecvat",
+        "Fără utilizare IA/ML; metadatele pot rămâne disponibile pentru căutare. Se aplică atunci când legalitatea, calitatea, sursa sau scopul nu sunt confirmate."
+      ],
+      [
+        "AI1 — Descriptiv",
+        "Tablouri de bord și rezumate nepredictive. Necesită definiție, proveniență, limitări și acces aprobat."
+      ],
+      [
+        "AI2 — Sprijin pentru decizia umană",
+        "Detectare sau recomandări agregate, revizuite de o persoană responsabilă. Necesită scop, analiza părtinirii, jurnale, posibilitatea de a anula rezultatul și îndrumări de interpretare."
+      ],
+      [
+        "AI3 — Evaluarea modelelor",
+        "Testarea controlată a robusteții sau a echității unui model specificat. Mediu securizat, protocol aprobat și fără implementare automată."
+      ],
+      [
+        "AI4 — Antrenare / ajustare fină",
+        "Scop legal specific, cu aprobare scrisă separată. Necesită temei legal, minimizarea datelor, securitate, proveniență, reprezentativitate, păstrare și guvernanță."
+      ]
+    ],
+    "aiClasses": [
+      [
+        "Alfabetizare în domeniul IA",
+        "Personalul care operează sisteme IA are nevoie de un nivel de alfabetizare adecvat contextului; competența elevilor nu autorizează implementarea sistemelor."
+      ],
+      [
+        "Utilizare descriptivă",
+        "Tablourile de bord și rezumatele rămân supuse regulilor privind calitatea, protecția vieții private, accesul și interpretarea."
+      ],
+      [
+        "Sprijin pentru decizia umană",
+        "Planificare agregată sau detectarea tiparelor numai cu scop definit, calitate, analiza părtinirii, jurnale, supraveghere competentă și autoritatea de a respinge rezultatul."
+      ],
+      [
+        "Verificarea riscului ridicat",
+        "Utilizările pentru admitere, acces sau repartizare, evaluarea sau orientarea învățării, evaluarea nivelului de educație și monitorizarea testelor necesită clasificare formală și controale."
+      ],
+      [
+        "Excluse / interzise",
+        "Recunoașterea emoțiilor (cu excepția unor excepții legale restrânse), deducerea trăsăturilor sensibile, reidentificarea, sancționarea disciplinară automată, scorurile individuale de abandon școlar sau de vulnerabilitate, antrenarea neaprobată."
+      ]
+    ],
+    "implementation": [
+      [
+        "1",
+        "Aprobarea conținutului",
+        "Revizuirea principiilor, a Nucleului, a Extensiilor, a rolurilor, a scenariilor și a excluderilor.",
+        "Registrul de revizuire al partenerilor și versiunea principală aprobată în limba engleză."
+      ],
+      [
+        "2",
+        "Validare națională",
+        "Confirmarea surselor, proprietarilor, definițiilor, temeiurilor legale, accesului, ciclurilor de actualizare și calității.",
+        "Registru de validare națională la nivel de înregistrare."
+      ],
+      [
+        "3",
+        "Traducere",
+        "Elaborarea versiunilor GR, RO și FI pornind de la versiunea principală aprobată.",
+        "Fișiere controlate și registru terminologic."
+      ],
+      [
+        "4",
+        "Publicare interactivă",
+        "Implementarea navigării prin Model și Index, a diagramelor, filtrelor, accesibilității și a identificatorilor persistenți.",
+        "Site web public multilingv, rezultatele testelor și versiunea arhivată."
+      ],
+      [
+        "5",
+        "Mentenanță",
+        "Pilotarea scenariilor, analiza utilității și a sarcinii administrative, actualizarea înregistrărilor și pregătirea Modelului 2.0.",
+        "Istoricul modificărilor, datele de revizuire și deciziile documentate."
+      ]
+    ],
+    "diagrams": {
+      "d31_cycle.png": [
+        [
+          "1. Formulare",
+          "Formulați decizia sub forma unei întrebări. Numiți responsabilul deciziei, utilizatorii vizați, grupurile afectate și acțiunile realist posibile. Dacă nu poate fi numită nicio acțiune sau niciun responsabil, procesul ar trebui, în mod normal, să se oprească aici."
+        ],
+        [
+          "2. Verificare",
+          "Confirmați definiția, sursa, calitatea, perioada de actualizare, accesul, temeiul legal, nivelul de agregare și sarcina pe care o presupune colectarea datelor."
+        ],
+        [
+          "3. Interpretare",
+          "Citiți tiparul împreună cu cunoștințele profesionale: grupurile lipsă, explicațiile alternative și limitele oricărei comparații."
+        ],
+        [
+          "4. Acțiune",
+          "Alegeți un răspuns proporțional, consemnați motivul, stabiliți cine îl implementează și fixați o dată de revizuire."
+        ],
+        [
+          "5. Revizuire",
+          "Măsurați rezultatele și efectele neintenționate. Apoi revizuiți acțiunea sau retrageți indicatorul dacă acesta nu mai ajută la luarea unei decizii."
+        ],
+        [
+          "Revizuire sau retragere",
+          "Ciclul se reia: ceea ce se învață în etapa de revizuire modelează următoarea întrebare, iar dovezile care adaugă sarcini fără a sprijini o decizie sunt abandonate."
+        ]
+      ],
+      "d31_architecture.png": [
+        [
+          "Contextul decizional",
+          "Orice utilizare pornește de la o decizie educațională sau de guvernanță reală, evaluată din perspectiva calității, echității și eficienței — nu de la setul de date care se întâmplă să fie disponibil."
+        ],
+        [
+          "Dovezi",
+          "Un Nucleu comun de date restrâns, comun tuturor celor patru țări, plus Extensii naționale pentru dovezile utile la nivel național, dar care nu sunt comparabile peste tot. Definițiile, calitatea și limitările însoțesc datele."
+        ],
+        [
+          "Oameni",
+          "Directori de școală, echipe de date, cadre didactice, elevi, personal tehnic și autorități. Oamenii rămân responsabili pentru interpretare, aprobare și monitorizarea ulterioară."
+        ],
+        [
+          "Guvernanță",
+          "Scopul, rolurile, validarea, accesul, garanțiile și răspunderea sunt stabilite înainte ca dovezile să fie interpretate sau ca o acțiune să fie aprobată."
+        ],
+        [
+          "Cinci scenarii decizionale",
+          "Exemple practice, conduse de oameni: dezvoltarea cadrelor didactice, sprijinul pentru infrastructură, competența digitală a elevilor, incluziunea digitală și revizuirea instrumentelor digitale sau bazate pe IA."
+        ],
+        [
+          "Indexul datelor privind educația digitală",
+          "Catalogul public (D3.2). Acesta descrie sursa, formatul, disponibilitatea, calitatea, guvernanța și utilizarea permisă. Conține doar metadate — niciodată date cu caracter personal brute."
+        ]
+      ],
+      "d31_privacy.png": [
+        [
+          "Porniți de la decizie",
+          "Numiți mai întâi decizia educațională sau de guvernanță. Datele sunt luate în considerare numai după ce există un scop clar și o persoană care răspunde de rezultat."
+        ],
+        [
+          "Sunt suficiente informațiile agregate?",
+          "Folosiți cel mai scăzut nivel de detaliu care încă răspunde la întrebare. Majoritatea deciziilor școlare pot fi sprijinite prin numere, rate sau rezumate anonime."
+        ],
+        [
+          "Da: folosiți rezultatul cel mai sigur",
+          "Publicați sau folosiți doar rezultatul sigur cel mai puțin detaliat și înregistrați definiția, calitatea și utilizarea permisă a acestuia."
+        ],
+        [
+          "Nu: justificați un nivel mai mare de detaliu",
+          "Consemnați în scris de ce o prelucrare mai detaliată este necesară și proporțională pentru această decizie specifică."
+        ],
+        [
+          "Verificări înainte de acces",
+          "Confirmați temeiul legal, categoriile speciale de date, rolurile, păstrarea, securitatea, o evaluare a impactului asupra protecției datelor (DPIA) acolo unde este necesară și o revizuire umană reală."
+        ],
+        [
+          "Opriți-vă dacă condițiile nu sunt îndeplinite",
+          "Nu continuați până când nu a fost rezolvată orice condiție juridică, etică sau de securitate nerezolvată."
+        ]
+      ],
+      "d32_record_structure.png": [
+        [
+          "Înregistrare din Indexul EDUDATA",
+          "O înregistrare descrie un singur concept de date privind educația. Cele opt grupuri de metadate ale sale sunt interconectate: o slăbiciune într-unul le afectează pe celelalte."
+        ],
+        [
+          "Identitate și sferă de aplicare",
+          "ID-ul înregistrării, denumirea conceptului, definiția, versiunea, statutul, sfera de aplicare (Nucleul comun sau Extensie națională), țara, domeniul și alinierea la cadre de referință."
+        ],
+        [
+          "Semnificație statistică",
+          "Populația, nivelul de învățământ, unitatea, perioada de referință, agregarea, dezagregarea și codificarea — ce măsoară de fapt cifra."
+        ],
+        [
+          "Sursă și format",
+          "Sistemul-sursă și autoritatea, metoda de colectare, ciclul de actualizare, disponibilitatea, formatul, lizibilitatea automată și interoperabilitatea."
+        ],
+        [
+          "Guvernanță și cadru legal",
+          "Proprietarul, administratorul, validatorul, condițiile de acces, statutul privind datele cu caracter personal, temeiul legal, scopul, utilizările permise, păstrarea și controalele."
+        ],
+        [
+          "Calitate și comparabilitate",
+          "Completitudinea, actualitatea, coerența, acuratețea, datele lipsă, lacunele cunoscute, proveniența și dacă o comparație între țări este validă."
+        ],
+        [
+          "Decizie și scenariu",
+          "Ce decizie sprijină conceptul, cine îl utilizează, în ce scenariu apare și cum ar trebui interpretat."
+        ],
+        [
+          "Limitele IA",
+          "Clasa IA (AI0–AI4), utilizările permise și interzise, eligibilitatea pentru antrenare, verificările privind părtinirea, supravegherea umană și aprobarea."
+        ],
+        [
+          "Validare și ciclu de viață",
+          "Statutul revizuirii, autoritatea de validare și data, istoricul modificărilor, administratorul, data următoarei revizuiri și motivul retragerii."
+        ]
+      ]
+    },
+    "recordMeta": {
+      "EDU-CORE-STU-001": {
+        "definition": "Numărul sau rata agregată a prezenței și absențelor elevilor pentru o populație înscrisă, un nivel de învățământ și o perioadă de referință definite. Regulile naționale privind timpul programat și absențele motivate urmează să fie cartografiate.",
+        "framework": "OECD participare/echitate; Cartografierea comparativă; Matricea de guvernanță; GDPR; FAIR; Orientările proiectului privind IA.",
+        "population": "Elevii înscriși; unitatea de observare poate fi ziua, sesiunea sau perioada de predare programată și necesită confirmare națională.",
+        "unit": "Număr și procent/rată.",
+        "aggregation": "Date agregate la nivel de școală/furnizor, regional sau național, sub rezerva controlului divulgării.",
+        "period": "Semestru sau an școlar; perioadele operaționale mai scurte necesită un scop declarat.",
+        "collection": "Înregistrare administrativă într-un sistem informatic privind elevii sau într-un sistem de evidență a prezenței.",
+        "update": "De la zilnic la anual, în funcție de sursă; în așteptarea confirmării naționale.",
+        "format": "Bază de date/raport/tablou de bord; formatul lizibil automat și modalitatea de export sunt în așteptare.",
+        "access": "Date de bază controlate sau restricționate; doar metadate publice și date agregate sigure.",
+        "personal": "Date cu caracter personal la sursă; Indexul public nu conține valori la nivel de elev.",
+        "quality": "Provizoriu. Completitudinea, modificările înscrierilor, înregistrările lipsă și regulile privind numitorul necesită evaluare.",
+        "comparability": "Doar la nivel de concept până la cartografierea regulilor naționale privind numărătorul, numitorul, perioada de referință și absențele.",
+        "permitted": "Monitorizarea agregată a participării, revizuirea orarului/accesului și planificarea autorizată a sprijinului.",
+        "prohibited": "Predicții individuale, sancțiuni automate, clasamente publice, reidentificare sau antrenarea neaprobată a modelelor.",
+        "interpretation": "Absența indică un tipar de participare; nu stabilește motivația, cauza sau riscul viitor.",
+        "governance": "sursă: școală/furnizor; validare: națională; utilizare decizională: școală/furnizor; publicarea metadatelor: consorțiu."
+      },
+      "EDU-CORE-TEA-001": {
+        "definition": "Participarea cadrelor didactice sau a personalului din educație la activități de dezvoltare profesională digitală într-o perioadă definită, clasificată pe teme și intervale de durată.",
+        "framework": "OECD factori favorizanți; DigCompEdu; SELFIE; Cartografierea comparativă; Matricea de guvernanță; GDPR; FAIR.",
+        "population": "Cadrele didactice sau personalul din educație din cadrul furnizorului sau sistemului precizat.",
+        "unit": "Număr, procent de participare și interval de durată.",
+        "aggregation": "Date agregate la nivel de furnizor, regional sau național.",
+        "period": "An școlar sau calendaristic.",
+        "collection": "Registrul de dezvoltare profesională, sistemul de personal sau un sondaj validat.",
+        "update": "În funcție de eveniment, semestrial sau anual; în așteptarea confirmării naționale.",
+        "format": "Registru, foaie de calcul, bază de date sau raport; formatele naționale exacte sunt în așteptare.",
+        "access": "Sursă controlată; doar metadate publice și date agregate care nu permit divulgarea.",
+        "personal": "Date cu caracter personal la sursă; evidențele participării nu trebuie expuse public.",
+        "quality": "Provizoriu. Codificarea temelor, numitorul, statutul finalizării și acoperirea formărilor externe necesită confirmare.",
+        "comparability": "Comparabil numai după alinierea populației de participanți, a codificării temelor și a regulilor privind durata.",
+        "permitted": "Planificarea și revizuirea ofertei de dezvoltare profesională.",
+        "prohibited": "Clasamente ale cadrelor didactice, măsuri privind angajarea, deducerea competenței sau evaluarea automată a performanței prin scor.",
+        "interpretation": "Participarea este o dovadă a accesului la dezvoltare, nu a competenței demonstrate sau a impactului la clasă.",
+        "governance": "sursă: furnizor/național; validare: națională; utilizare decizională: școală/furnizor sau național; publicare: consorțiu."
+      },
+      "EDU-CORE-INF-001": {
+        "definition": "Disponibilitatea dispozitivelor digitale funcționale pe care elevii le pot utiliza în scopul educațional precizat, raportată la un numitor definit (elevi sau spații de predare).",
+        "framework": "OECD infrastructură; SELFIE; Cartografierea comparativă; Matricea de guvernanță; FAIR; Orientările proiectului privind IA.",
+        "population": "Dispozitivele gestionate și numitorul autorizat (elevi sau spații de predare).",
+        "unit": "Număr, raport sau procent.",
+        "aggregation": "Date agregate la nivel de școală/furnizor, municipal/regional sau național.",
+        "period": "Moment de referință, cu data inventarului.",
+        "collection": "Inventarul echipamentelor și evidențele de mentenanță.",
+        "update": "De la timp real la anual; data inventarului este obligatorie.",
+        "format": "Bază de date a echipamentelor, foaie de calcul sau raport; statutul privind lizibilitatea automată este în așteptare.",
+        "access": "Sursă operațională controlată; doar metadate publice și date agregate sigure.",
+        "personal": "În mod normal, date de inventar fără caracter personal, dar legăturile cu repartizarea și sprijinul pot face relevante datele cu caracter personal.",
+        "quality": "Provizoriu. Starea funcțională, disponibilitatea în timpul orelor, utilizarea partajată și vechimea inventarului necesită verificări.",
+        "comparability": "Necesită o definiție funcțională comună și un numitor comun; numărul brut de dispozitive nu este comparabil.",
+        "permitted": "Reparații, redistribuire, achiziții și planificarea accesului.",
+        "prohibited": "Clasamente ale școlilor fără context sau deducerea dezavantajului individual din repartizarea dispozitivelor.",
+        "interpretation": "Un dispozitiv înscris în inventar nu este neapărat funcțional, accesibil sau disponibil atunci când este necesar.",
+        "governance": "sursă: școală/municipal/național; validare: națională; utilizare decizională: școală/municipal; publicare: consorțiu."
+      },
+      "EDU-CORE-INF-002": {
+        "definition": "Disponibilitatea și adecvarea conectivității la internet sau la rețea pentru activitățile educaționale, locul și perioada de referință precizate.",
+        "framework": "OECD infrastructură; SELFIE; Cartografierea comparativă; Matricea de guvernanță; FAIR.",
+        "population": "Școli, locații, spații de predare sau servicii de rețea.",
+        "unit": "Categorie de disponibilitate, lățime de bandă, fiabilitate sau măsură a calității serviciului.",
+        "aggregation": "Date agregate la nivel de școală/locație, regional sau național.",
+        "period": "Moment de referință sau perioadă de monitorizare definită.",
+        "collection": "Evidențe privind rețeaua, infrastructura, contractele sau monitorizarea serviciilor.",
+        "update": "De la timp real la anual, în funcție de măsură.",
+        "format": "Sistem de monitorizare, registru de contracte, tablou de bord sau raport.",
+        "access": "Detaliile operaționale pot fi restricționate; metadatele publice trebuie să excludă informațiile de rețea sensibile din punctul de vedere al securității.",
+        "personal": "În mod normal, fără caracter personal; jurnalele la nivel de utilizator nu fac parte din înregistrarea publică.",
+        "quality": "Provizoriu. Pragul de adecvare, serviciul măsurat față de cel contractat și acoperirea întreruperilor necesită confirmare.",
+        "comparability": "Nicio comparație directă până la alinierea pragurilor de adecvare, a locațiilor și a metodelor de măsurare.",
+        "permitted": "Planificarea infrastructurii și revizuirea serviciilor.",
+        "prohibited": "Expunerea detaliilor de securitate a rețelei, supravegherea utilizatorilor sau clasamente fără o nevoie contextuală.",
+        "interpretation": "Viteza contractată sau disponibilitatea nominală nu demonstrează prin ele însele un acces fiabil în sala de clasă.",
+        "governance": "sursă: furnizor/municipal/național; validare: națională; utilizare decizională: școală/municipal/național; publicare: consorțiu."
+      },
+      "EDU-GR-INF-001": {
+        "definition": "Informații privind starea, situația mentenanței și ciclul de viață al echipamentelor digitale din extensia națională propusă pentru Grecia.",
+        "framework": "OECD infrastructură; Cartografierea comparativă; feedbackul partenerilor greci; Matricea de guvernanță; FAIR.",
+        "population": "Echipamentele digitale gestionate de organizația educațională greacă relevantă.",
+        "unit": "Număr și categorie de ciclu de viață/stare.",
+        "aggregation": "Date agregate la nivel de școală sau la un nivel administrativ autorizat.",
+        "period": "Moment de referință, plus istoricul mentenanței, acolo unde este autorizat.",
+        "collection": "Sistemele grecești de inventar al echipamentelor și de mentenanță; sursa exactă este în așteptare.",
+        "update": "În așteptarea confirmării naționale.",
+        "format": "În așteptarea confirmării naționale.",
+        "access": "În așteptare; se preconizează o sursă operațională controlată.",
+        "personal": "În principal date despre echipamente; legăturile cu repartizarea sau sprijinul pot face relevante datele cu caracter personal.",
+        "quality": "Neevaluat; sursa, acoperirea, codificarea și ciclul de actualizare necesită validare din partea Greciei.",
+        "comparability": "Extensie națională; nu se pretinde comparabilitate între țări.",
+        "permitted": "Mentenanța și planificarea infrastructurii din Grecia, după confirmarea națională.",
+        "prohibited": "Clasamente publice ale școlilor, expunerea detaliilor de securitate sau corelarea individuală neaprobată.",
+        "interpretation": "Înregistrarea păstrează o utilizare națională propusă, fără a o prezenta ca un concept al Nucleului comun celor patru țări.",
+        "governance": "nivelurile sursei/validării/deciziei: în așteptarea confirmării din Grecia; publicare: consorțiu, după validare."
+      },
+      "EDU-CY-EDEA-001": {
+        "definition": "Dovezi privind autoevaluarea și dezvoltarea școlii, asociate mediului eDEA în curs de dezvoltare din Cipru.",
+        "framework": "SELFIE; OECD factori favorizanți; Cartografierea comparativă; feedbackul partenerilor ciprioți; Matricea de guvernanță; GDPR; FAIR.",
+        "population": "Școli, personal sau activități de dezvoltare reprezentate în proiectarea confirmată a eDEA.",
+        "unit": "Categorie, indicator sau scor agregat; specificația exactă este în așteptare.",
+        "aggregation": "Se preconizează date agregate la nivel de școală/furnizor; în așteptarea confirmării naționale.",
+        "period": "Ciclul sondajului sau al evaluării; în așteptare.",
+        "collection": "Mediul eDEA sau procesul conex de evaluare a școlii; nivelul de maturitate și sursa exactă sunt în așteptare.",
+        "update": "În așteptarea confirmării naționale.",
+        "format": "În așteptarea confirmării naționale.",
+        "access": "În așteptare; doar metadate în Indexul public până la confirmarea guvernanței.",
+        "personal": "Necunoscut/mixt, în așteptarea revizuirii la nivel de câmp.",
+        "quality": "Neevaluat; instrumentul, acoperirea, nivelul de maturitate și autoritatea necesită validare.",
+        "comparability": "Extensie națională; nu se pretinde echivalență între țări.",
+        "permitted": "Dezvoltarea și autoevaluarea școlii, după confirmarea națională.",
+        "prohibited": "Clasamente cu miză mare ale școlilor sau ale personalului și recomandări automate fără aprobare.",
+        "interpretation": "Dovezile de autoevaluare sprijină reflecția și planificarea; ele nu reprezintă o apreciere independentă a performanței.",
+        "governance": "nivelurile sursei/validării/deciziei: în așteptarea confirmării din Cipru; publicare: consorțiu, după validare."
+      },
+      "EDU-RO-EWS-001": {
+        "definition": "Set de indicatori de avertizare timpurie propus pentru România, destinat planificării autorizate a sprijinului; câmpurile exacte și semnificația operațională necesită validare din partea României.",
+        "framework": "OECD echitate/participare; Cartografierea comparativă; legătura propusă cu MATE; Matricea de guvernanță; GDPR; Orientările proiectului privind IA.",
+        "population": "Elevii sau grupurile acoperite de procesul național autorizat de sprijin; în așteptarea confirmării.",
+        "unit": "Indicator/categorie sau număr agregat; specificația exactă este în așteptare.",
+        "aggregation": "Doar metadate publice; orice utilizare operațională la nivel de elev rămâne în afara Indexului public.",
+        "period": "În așteptarea confirmării naționale.",
+        "collection": "MATE și sistemele conexe, propuse pe baza dovezilor din WP2; neconfirmate prin validarea WP3 pentru România.",
+        "update": "În așteptare.",
+        "format": "În așteptare.",
+        "access": "Se preconizează un mediu operațional restricționat/securizat; fără date de bază publice.",
+        "personal": "Probabil date cu caracter personal și cu sensibilitate potențial ridicată; este necesară o analiză juridică la nivel de câmp.",
+        "quality": "Neevaluat; nu există o validare la nivel de înregistrare pentru România.",
+        "comparability": "Extensie națională; nu se pretinde comparație între țări.",
+        "permitted": "Numai planificarea autorizată a sprijinului, după confirmarea națională, juridică și de guvernanță.",
+        "prohibited": "Profilarea publică, trimiterea sau sancționarea automată, publicarea scorurilor individuale de risc și antrenarea neaprobată a IA.",
+        "interpretation": "Un semnal de alertă poate indica nevoia unei revizuiri umane; nu trebuie tratat ca dovadă a unui rezultat al elevului sau a unei cauze.",
+        "governance": "toate nivelurile naționale ale sursei, validării și deciziei sunt în așteptarea confirmării din România; publicare: doar metadate, de către consorțiu."
+      },
+      "EDU-FI-WELL-001": {
+        "definition": "Dovezi agregate privind bunăstarea digitală și tehnostresul cadrelor didactice, obținute dintr-un instrument finlandez autorizat sau dintr-un proces conex.",
+        "framework": "OECD factori favorizanți; DigCompEdu; SELFIE; Cartografierea comparativă; feedbackul partenerilor finlandezi; GDPR; FAIR.",
+        "population": "Cadrele didactice sau personalul din educație acoperite de instrumentul precizat.",
+        "unit": "Scor agregat, categorie sau procent, cu consemnarea instrumentului/versiunii.",
+        "aggregation": "Date agregate la nivel de școală/furnizor, municipal sau național, cu controale pentru grupuri mici.",
+        "period": "Etapa sondajului sau perioadă de referință definită.",
+        "collection": "OPEKA sau un instrument validat conex; accesul exact și versiunea instrumentului sunt în așteptare.",
+        "update": "Ciclul sondajului; în așteptarea confirmării.",
+        "format": "Export/raport al sondajului; formatul exact este în așteptare.",
+        "access": "Sursă controlată; doar metadate publice și date agregate protejate.",
+        "personal": "Date cu caracter personal la sursă; informațiile privind bunăstarea necesită o confidențialitate și o agregare atente.",
+        "quality": "Provizoriu. Rata de răspuns, versiunea instrumentului, reprezentativitatea și suprimarea datelor pentru grupuri mici necesită validare.",
+        "comparability": "Extensie națională, cu excepția cazului în care instrumentul, populația și modul de administrare sunt aliniate în mod demonstrabil.",
+        "permitted": "Planificarea agregată a dezvoltării profesionale, a volumului de muncă și a sprijinului organizațional.",
+        "prohibited": "Evaluarea individuală a personalului, măsuri privind angajarea, diagnosticare sau clasamente publice ale școlilor.",
+        "interpretation": "Tehnostresul autodeclarat identifică condițiile percepute; nu este o măsură clinică sau un scor individual de performanță.",
+        "governance": "sursă: furnizor/municipal/național; validare: partenerul finlandez autorizat; utilizare decizională: furnizor/municipal; publicare: consorțiu."
+      },
+      "EDU-CORE-STU-002": {
+        "definition": "Înscrierea agregată sau statutul agregat de studii active pentru un nivel de învățământ, un tip de instituție și o dată sau perioadă de referință definite.",
+        "framework": "OECD participare; Cartografierea comparativă; Matricea de guvernanță; GDPR; FAIR.",
+        "population": "Elevii înscriși în sfera educațională precizată.",
+        "unit": "Număr, procent sau categorie de statut.",
+        "aggregation": "Date agregate la nivel de școală/furnizor, regional sau național.",
+        "period": "Data de referință, anul școlar sau o perioadă de raportare definită.",
+        "collection": "Sistem administrativ de înscriere sau sistem informatic privind elevii.",
+        "update": "De la în funcție de eveniment până la anual; în așteptarea confirmării naționale.",
+        "format": "Bază de date, extras statistic sau raport; formatele naționale exacte sunt în așteptare.",
+        "access": "Controlat la sursă; doar metadate publice și date agregate supuse controlului divulgării.",
+        "personal": "Date cu caracter personal la sursă; fără valori la nivel de elev în Index.",
+        "quality": "Provizoriu. Înscrierile duplicate, transferurile, înscrierile târzii și regulile privind statutul necesită confirmare.",
+        "comparability": "Necesită alinierea sferei educaționale, a datei de referință și a regulilor privind statutul activ.",
+        "permitted": "Capacitate, participare și planificare autorizată.",
+        "prohibited": "Identificarea elevilor individuali, analize nefundamentate ale excluderii sau clasamente publice.",
+        "interpretation": "Înscrierea indică înregistrarea formală, nu prezența, implicarea sau progresul învățării.",
+        "governance": "sursă: furnizor/național; validare: națională; utilizare decizională: furnizor/național; publicare: consorțiu."
+      },
+      "EDU-CORE-PER-001": {
+        "definition": "Statutul agregat al promovării, finalizării studiilor sau repetării anului de către elevi, pentru o cohortă și un program educațional definite.",
+        "framework": "OECD calitate/echitate; Cartografierea comparativă; Matricea de guvernanță; GDPR; FAIR.",
+        "population": "Cohortă definită de elevi în cadrul unui nivel de învățământ sau al unui program.",
+        "unit": "Număr, rată sau procent.",
+        "aggregation": "Date agregate pe cohorte la nivel de furnizor, regional sau național.",
+        "period": "An școlar sau ciclul cohortei.",
+        "collection": "Sistem administrativ privind elevii/promovarea sau statistici oficiale.",
+        "update": "Anual sau pe cohorte; în așteptarea confirmării naționale.",
+        "format": "Bază de date, tabel statistic sau raport.",
+        "access": "Sursă controlată; doar metadate publice și date agregate aprobate.",
+        "personal": "Date cu caracter personal la sursă; rezultatele pe cohorte necesită controlul divulgării.",
+        "quality": "Provizoriu. Construirea cohortelor, transferurile, întreruperile și regulile privind finalizarea necesită cartografiere.",
+        "comparability": "Condiționat pentru nucleu; nicio comparație până la alinierea regulilor privind cohortele și statutul.",
+        "permitted": "Planificarea la nivel de sistem și de furnizor, analiza echității și evaluarea programelor.",
+        "prohibited": "Predicții individuale, clasamente publice ale furnizorilor sau afirmații cauzale fără context.",
+        "interpretation": "Statutul promovării descrie un rezultat administrativ și nu stabilește motivul acestuia.",
+        "governance": "sursă: furnizor/național; validare: națională; utilizare decizională: furnizor/național; publicare: consorțiu."
+      },
+      "EDU-CORE-PER-002": {
+        "definition": "Rezultate agregate la evaluări sau examene, descrise împreună cu instrumentul, populația, scala și condițiile de administrare.",
+        "framework": "OECD rezultate; DigComp, acolo unde este cazul; Cartografierea comparativă; Matricea de guvernanță; GDPR; FAIR.",
+        "population": "Elevii care au participat la evaluarea sau examenul denumit.",
+        "unit": "Distribuția scorurilor, nivel/categorie, rata de promovare sau procent.",
+        "aggregation": "Date agregate la nivel de furnizor, regional sau național, sub rezerva controalelor de echivalență și de divulgare.",
+        "period": "Sesiunea de administrare a evaluării sau anul școlar.",
+        "collection": "Sistemul oficial de evaluare/examinare sau un instrument validat.",
+        "update": "Pentru fiecare ciclu de administrare.",
+        "format": "Bază de date a evaluărilor, extras statistic sau raport.",
+        "access": "Rezultate de bază controlate/restricționate; doar metadate publice și date agregate aprobate.",
+        "personal": "Date cu caracter personal la sursă; impact potențial ridicat dacă sunt corelate cu decizii individuale.",
+        "quality": "Provizoriu. Validitatea instrumentului, participarea, scalarea, excluderile și condițiile de administrare necesită dovezi.",
+        "comparability": "Condiționat pentru nucleu; clasamentele comune sunt interzise în absența unei echivalențe demonstrate.",
+        "permitted": "Revizuirea curriculumului și a programelor pe baza dovezilor agregate contextualizate.",
+        "prohibited": "Clasamente nefundamentate între țări, profilare individuală sau decizii automate cu miză mare.",
+        "interpretation": "Un rezultat reflectă performanța la un instrument specificat, în condițiile precizate, nu o măsură universală a abilității.",
+        "governance": "sursă/validare: organismul național sau autorizat de evaluare; utilizare decizională: furnizor/național; publicare: consorțiu."
+      },
+      "EDU-CORE-TEA-002": {
+        "definition": "Informații agregate privind profilul și repartizarea personalului didactic, pentru roluri, calificări, statut și intervale de normă de lucru definite.",
+        "framework": "OECD personal/factori favorizanți; Cartografierea comparativă; Matricea de guvernanță; GDPR; FAIR.",
+        "population": "Cadrele didactice sau personalul din educație din sfera educațională precizată.",
+        "unit": "Număr, procent, raport sau interval de normă de lucru.",
+        "aggregation": "Date agregate la nivel de furnizor, regional sau național.",
+        "period": "Data de referință sau anul școlar/calendaristic.",
+        "collection": "Sistem de administrare a personalului, de salarizare sau de resurse umane.",
+        "update": "De la în funcție de eveniment până la anual; în așteptarea confirmării naționale.",
+        "format": "Bază de date administrativă, extras statistic sau raport.",
+        "access": "Date de bază privind personalul controlate; doar metadate publice și date agregate protejate.",
+        "personal": "Date cu caracter personal la sursă; informațiile privind angajarea necesită acces strict bazat pe roluri.",
+        "quality": "Provizoriu. Codurile rolurilor, echivalența normă întreagă, repartizările multiple și codificarea calificărilor necesită confirmare.",
+        "comparability": "Necesită clasificări aliniate ale rolurilor, statutului, calificărilor și normei de lucru.",
+        "permitted": "Planificarea personalului și analiza agregată a capacității.",
+        "prohibited": "Evaluarea performanței individuale, măsuri privind angajarea sau clasamente publice ale personalului/școlilor.",
+        "interpretation": "Profilul personalului descrie capacitatea și repartizarea; nu măsoară calitatea predării.",
+        "governance": "sursă: furnizor/național; validare: națională; utilizare decizională: furnizor/național; publicare: consorțiu."
+      },
+      "EDU-CORE-TEA-003": {
+        "definition": "Dovezi privind competența digitală sau nivelul de pregătire ale cadrelor didactice, descrise împreună cu cadrul, instrumentul, metoda și nivelul dovezilor utilizate.",
+        "framework": "DigCompEdu; SELFIE; OECD factori favorizanți; Cartografierea comparativă; Matricea de guvernanță; GDPR; FAIR.",
+        "population": "Cadrele didactice sau personalul din educație care participă la instrumentul sau procesul denumit.",
+        "unit": "Nivel din cadrul de referință, categorie, scor sau procent.",
+        "aggregation": "Date agregate la nivel de furnizor, regional sau național, cu păstrarea instrumentului/versiunii.",
+        "period": "Ciclul sondajului, al evaluării sau al observării.",
+        "collection": "Autoevaluare, evaluare validată, observare sau dovezi mixte; metoda trebuie să fie explicită.",
+        "update": "Ciclul instrumentului; în așteptarea confirmării naționale.",
+        "format": "Export al sondajului/evaluării, tablou de bord sau raport.",
+        "access": "Sursă controlată; doar metadate publice și rezultate agregate.",
+        "personal": "Date cu caracter personal la sursă și potențial sensibile în contextul angajării.",
+        "quality": "Provizoriu. Validitatea instrumentului, rata de răspuns, metoda de colectare a dovezilor și reprezentativitatea necesită evaluare.",
+        "comparability": "Condiționat pentru nucleu; autoevaluarea declarativă, observarea și performanța demonstrată nu sunt echivalente.",
+        "permitted": "Planificarea agregată a dezvoltării profesionale și evaluarea sprijinului.",
+        "prohibited": "Clasamente individuale, măsuri privind angajarea sau deducerea eficacității la clasă.",
+        "interpretation": "Rezultatul reprezintă dovezi obținute printr-o metodă denumită, nu o apreciere completă a competenței profesionale.",
+        "governance": "sursă: furnizor/național; validare: națională; utilizare decizională: furnizor/național; publicare: consorțiu."
+      },
+      "EDU-CORE-INF-003": {
+        "definition": "Capacitatea și promptitudinea serviciilor de sprijin tehnic și de mentenanță pentru infrastructura digitală educațională.",
+        "framework": "OECD infrastructură/factori favorizanți; SELFIE; Cartografierea comparativă; Matricea de guvernanță; FAIR.",
+        "population": "Solicitări de sprijin, echipamente gestionate, școli sau unități de servicii din sfera precizată.",
+        "unit": "Număr, interval al timpului de răspuns, rată de rezolvare, restanțe sau categorie de serviciu.",
+        "aggregation": "Date agregate la nivel de furnizor, municipal/regional sau național.",
+        "period": "Lună, semestru sau an școlar/calendaristic.",
+        "collection": "Sistem de helpdesk, de mentenanță sau de gestionare a serviciilor.",
+        "update": "De la timp real la anual, în funcție de măsură.",
+        "format": "Sistem de tichete, bază de date, tablou de bord sau raport.",
+        "access": "Detalii operaționale controlate; metadatele publice exclud datele de autentificare și conținutul incidentelor sensibil din punctul de vedere al securității.",
+        "personal": "Mixt; conținutul tichetelor poate include informații despre personal, elevi sau securitate.",
+        "quality": "Provizoriu. Sfera tichetelor, solicitările duplicate, regulile de închidere și acoperirea sprijinului externalizat necesită confirmare.",
+        "comparability": "Condiționat pentru nucleu; modelul de servicii și definițiile răspunsului trebuie aliniate.",
+        "permitted": "Planificarea serviciilor, prioritizarea mentenanței și revizuirea capacității.",
+        "prohibited": "Expunerea incidentelor de securitate, clasamente individuale ale personalului sau comparații fără contextul modelului de servicii.",
+        "interpretation": "Volumul de tichete poate reflecta cererea, practica de raportare sau defecțiuni ale serviciului și trebuie interpretat împreună cu capacitatea și acoperirea.",
+        "governance": "sursă: furnizor/municipal/național; validare: națională; utilizare decizională: furnizor/municipal; publicare: consorțiu."
+      }
+    }
+  }
+}

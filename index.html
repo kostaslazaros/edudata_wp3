@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="EDUDATA is a European Erasmus+ project that gives schools and education authorities practical guidelines for using digital education data responsibly to make better decisions.">
+  <meta name="color-scheme" content="light">
+  <title>EDUDATA — Model and Data Index</title>
+  <link rel="icon" type="image/png" href="assets/brand/edudata-icon.png">
+  <link rel="preload" href="assets/fonts/roboto-flex-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" hreflang="en" href="?lang=en">
+  <link rel="alternate" hreflang="el" href="?lang=el">
+  <link rel="alternate" hreflang="ro" href="?lang=ro">
+  <link rel="alternate" hreflang="fi" href="?lang=fi">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="identity-bar">
+      <a class="brand" href="#home" data-tab-link="home" aria-label="EDUDATA home">
+        <img class="brand-logo" src="assets/brand/edudata-logo-stacked.png" alt="EDUDATA" width="164" height="266">
+        <span class="brand-tag">Digital Education Data Governance</span>
+      </a>
+      <div class="header-meta">
+        <div class="lang-switch">
+          <button type="button" class="lang-toggle" aria-expanded="false" aria-controls="langList" aria-haspopup="true" aria-label="Language: English">
+            <span class="lang-flag" data-flag="en"></span><span class="lang-code">EN</span>
+            <svg class="lang-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="lang-list" id="langList" hidden>
+            <li><button type="button" data-lang="en" lang="en" aria-current="true"><span class="lang-flag" data-flag="en"></span><span>English</span></button></li>
+            <li><button type="button" data-lang="el" lang="el"><span class="lang-flag" data-flag="el"></span><span>Ελληνικά</span></button></li>
+            <li><button type="button" data-lang="ro" lang="ro"><span class="lang-flag" data-flag="ro"></span><span>Română</span></button></li>
+            <li><button type="button" data-lang="fi" lang="fi"><span class="lang-flag" data-flag="fi"></span><span>Suomi</span></button></li>
+          </ul>
+        </div>
+        <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="primaryNav"><span class="ico menu-open" data-icon="menu" aria-hidden="true"></span><span class="ico menu-close" data-icon="x" aria-hidden="true"></span>Menu</button>
+      </div>
+    </div>
+    <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation" role="tablist">
+      <a href="#home" data-tab-link="home" role="tab"><span class="ico" data-icon="home" aria-hidden="true"></span>Home</a>
+      <a href="#model" data-tab-link="model" role="tab"><span class="ico" data-icon="layers" aria-hidden="true"></span>EDUDATA Model</a>
+      <a href="#index" data-tab-link="index" role="tab"><span class="ico" data-icon="database" aria-hidden="true"></span>Data Index</a>
+      <a href="#scenarios" data-tab-link="scenarios" role="tab"><span class="ico" data-icon="signpost" aria-hidden="true"></span>Decision Scenarios</a>
+      <a href="#governance" data-tab-link="governance" role="tab"><span class="ico" data-icon="shield" aria-hidden="true"></span>Governance &amp; Safeguards</a>
+      <a href="#resources" data-tab-link="resources" role="tab"><span class="ico" data-icon="file" aria-hidden="true"></span>Resources</a>
+      <a href="#partners" data-tab-link="partners" role="tab"><span class="ico" data-icon="users" aria-hidden="true"></span>Partners</a>
+    </nav>
+  </header>
+  <div class="draft-notice" role="note" hidden><div class="page-width"><span class="draft-text"></span> <a href="?lang=en" class="draft-en"></a></div></div>
+
+  <main id="main" tabindex="-1">
+    <!-- ============================ HOME ============================ -->
+    <section class="tab-page" id="home" data-tab-page aria-labelledby="home-title">
+      <div class="hero-wrap">
+        <svg class="hero-art" viewBox="0 0 640 520" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="heroGrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="currentColor" stroke-width=".6" opacity=".18"/></pattern>
+            <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="640" height="520" fill="url(#heroGrid)"/>
+          <circle cx="400" cy="260" r="220" fill="url(#heroGlow)"/>
+          <g class="art-rings" fill="none" stroke="currentColor">
+            <circle cx="400" cy="260" r="190" stroke-width="1" opacity=".22"/>
+            <circle cx="400" cy="260" r="130" stroke-width="1" opacity=".3" stroke-dasharray="3 7"/>
+            <circle cx="400" cy="260" r="70" stroke-width="1.2" opacity=".4"/>
+          </g>
+          <g class="art-links" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path pathLength="1" d="M400 260 L280 150"/>
+            <path pathLength="1" d="M400 260 L540 170"/>
+            <path pathLength="1" d="M400 260 L420 420"/>
+            <path pathLength="1" d="M280 150 L540 170"/>
+            <path pathLength="1" d="M540 170 L420 420"/>
+            <path pathLength="1" d="M420 420 L280 150"/>
+          </g>
+          <g class="art-nodes">
+            <g class="art-node n1"><g transform="translate(280 150)"><circle r="30"/><g class="art-glyph" data-art-icon="users" transform="translate(-14 -14) scale(1.1667)"></g></g></g>
+            <g class="art-node n2"><g transform="translate(540 170)"><circle r="30"/><g class="art-glyph" data-art-icon="database" transform="translate(-14 -14) scale(1.1667)"></g></g></g>
+            <g class="art-node n3"><g transform="translate(420 420)"><circle r="30"/><g class="art-glyph" data-art-icon="shield" transform="translate(-14 -14) scale(1.1667)"></g></g></g>
+            <g class="art-node core"><g transform="translate(400 260)"><circle r="42"/><g class="art-glyph" data-art-icon="target" transform="translate(-20 -20) scale(1.6667)"></g></g></g>
+          </g>
+          <g class="art-dots" fill="currentColor">
+            <circle cx="210" cy="300" r="3"/><circle cx="590" cy="320" r="2.5"/><circle cx="330" cy="460" r="2"/><circle cx="470" cy="80" r="3"/><circle cx="600" cy="440" r="2"/><circle cx="250" cy="70" r="2"/>
+          </g>
+        </svg>
+        <div class="hero page-width">
+          <div class="hero-copy">
+            <p class="kicker"><span class="ico" data-icon="compass" aria-hidden="true"></span>A European project under Erasmus+</p>
+            <h1 id="home-title">Practical guidelines for using education data well</h1>
+            <p class="hero-lede">EDUDATA (Digital Education Data Governance) helps schools and education authorities use the data they already hold to make better decisions about teaching, digital infrastructure and learner support, while protecting the rights of learners and staff. Its central rule is simple: start with the decision, not the dataset.</p>
+            <div class="button-row">
+              <a class="button primary" href="#model" data-tab-link="model">Explore the Model<span class="ico" data-icon="arrow" aria-hidden="true"></span></a>
+              <a class="button secondary" href="#index" data-tab-link="index"><span class="ico" data-icon="database" aria-hidden="true"></span>Open the Data Index</a>
+            </div>
+            <p class="hero-note"><span class="ico" data-icon="info" aria-hidden="true"></span><span><strong>EDUDATA does not collect data.</strong> It is not a central repository: it does not transfer national records, publish personal data or make automated decisions.</span></p>
+          </div>
+          <aside class="hero-summary" aria-label="EDUDATA in brief">
+            <p class="summary-heading">EDUDATA in brief</p>
+            <dl>
+              <div><span class="ico tile" data-icon="book" aria-hidden="true"></span><dt>What it is</dt><dd>A set of guidelines (the EDUDATA Model) and a catalogue of education data (the Data Index).</dd></div>
+              <div><span class="ico tile" data-icon="target" aria-hidden="true"></span><dt>Purpose</dt><dd>Turn education data into clear, fair decisions that someone owns and reviews.</dd></div>
+              <div><span class="ico tile" data-icon="users" aria-hidden="true"></span><dt>Who it is for</dt><dd>School leaders, school data teams, technical staff and education authorities.</dd></div>
+              <div><span class="ico tile" data-icon="globe" aria-hidden="true"></span><dt>Where</dt><dd>A European Erasmus+ project with partners in Greece, Cyprus, Romania and Finland.</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+
+      <div class="section-band light">
+        <div class="page-width split-intro">
+          <div>
+            <p class="section-number">01</p>
+            <p class="kicker">About the project</p>
+            <h2>What is EDUDATA?</h2>
+          </div>
+          <div class="prose">
+            <p>EDUDATA is a European project under the <em>Erasmus+</em> programme (Forward-Looking Projects). Partners from Greece, Cyprus, Romania and Finland, with Ionian University and the technical partner INNOVADE leading this work, address one question: how can schools use digital education data responsibly to improve teaching, access and learner support?</p>
+            <p>The project produces two connected outputs. The <em>EDUDATA Model</em> is a set of guidelines: ten principles, clear roles, a five-step route from a question to a reviewed action, safeguards for privacy and AI, and five worked school scenarios. The <em>Data Index</em> is a public catalogue that explains what selected education data mean, where they come from and how they may be used.</p>
+            <p>Why is this needed? Schools and authorities often hold more information than they can use with confidence. The same label, such as attendance, can be calculated in different ways in different systems, and responsibility for the data is often split between a technical provider, a ministry and the school. EDUDATA makes meaning, responsibility and limits clear before anyone acts on the evidence.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="page-width home-journey" aria-labelledby="journey-title">
+        <div class="section-heading narrow">
+          <p class="section-number">02</p>
+          <p class="kicker">How to begin</p>
+          <h2 id="journey-title">Where to start</h2>
+          <p>Start with the decision, then check the evidence and safeguards, and finish by reviewing what the action achieved.</p>
+        </div>
+        <ol class="journey-list">
+          <li><span>1</span><div><span class="ico journey-ico" data-icon="layers" aria-hidden="true"></span><h3>Understand the Model</h3><p>Learn the principles, roles and five-stage decision cycle.</p><a href="#model" data-tab-link="model">Go to the Model<span class="ico" data-icon="arrow" aria-hidden="true"></span></a></div></li>
+          <li><span>2</span><div><span class="ico journey-ico" data-icon="signpost" aria-hidden="true"></span><h3>Choose a decision scenario</h3><p>See the minimum evidence, action, outcomes and safeguard for a practical question.</p><a href="#scenarios" data-tab-link="scenarios">View the scenarios<span class="ico" data-icon="arrow" aria-hidden="true"></span></a></div></li>
+          <li><span>3</span><div><span class="ico journey-ico" data-icon="search" aria-hidden="true"></span><h3>Inspect the Data Index</h3><p>Read what a concept means, where it may exist and which limitations apply.</p><a href="#index" data-tab-link="index">Browse the Index<span class="ico" data-icon="arrow" aria-hidden="true"></span></a></div></li>
+          <li><span>4</span><div><span class="ico journey-ico" data-icon="shieldCheck" aria-hidden="true"></span><h3>Apply governance and safeguards</h3><p>Confirm responsibility, legal conditions, quality, proportionality and AI boundaries.</p><a href="#governance" data-tab-link="governance">Review the safeguards<span class="ico" data-icon="arrow" aria-hidden="true"></span></a></div></li>
+        </ol>
+      </section>
+
+      <section class="page-width figure-section" aria-labelledby="home-architecture-title">
+        <div class="figure-copy">
+          <p class="section-number">03</p>
+          <p class="kicker">Architecture</p>
+          <h2 id="home-architecture-title">How the Model fits together</h2>
+          <p>Three things must be present at the same time: responsible people, interpretable evidence and explicit governance. The five scenarios apply them to real decisions, and the Data Index keeps definitions, sources and limitations visible.</p>
+          <p>The arrows in the diagram represent conceptual and governance relationships. They do not represent transfers of raw personal records.</p>
+        </div>
+        <figure class="report-figure">
+          <img src="assets/diagrams/d31_architecture.png" alt="EDUDATA architecture linking people, evidence and governance to decision scenarios and the Data Index.">
+          <figcaption>EDUDATA Model architecture. People, governed evidence and accountable decision processes connect the five scenarios with the metadata-only Data Index.</figcaption>
+        </figure>
+      </section>
+
+      <div class="section-band dark">
+        <div class="page-width deliverable-relationship">
+          <div><span class="ico rel-ico" data-icon="layers" aria-hidden="true"></span><span>D3.1</span><h2>EDUDATA Model</h2><p>The guidelines: principles, roles, a five-step decision process, safeguards and practical scenarios.</p></div>
+          <div class="relationship-arrow" aria-hidden="true">+</div>
+          <div><span class="ico rel-ico" data-icon="database" aria-hidden="true"></span><span>D3.2</span><h2>Data Index</h2><p>The catalogue: what selected education data mean, where they come from and how they may be used.</p></div>
+          <div class="relationship-arrow" aria-hidden="true">=</div>
+          <div><span class="ico rel-ico" data-icon="monitor" aria-hidden="true"></span><span>Website</span><h2>This website</h2><p>Brings the Model and the Index together in English, Greek, Romanian and Finnish.</p></div>
+        </div>
+      </div>
+
+      <section class="page-width audience-section" aria-labelledby="audience-title">
+        <div class="section-heading narrow"><p class="section-number">04</p><p class="kicker">Who it is for</p><h2 id="audience-title">Who uses the Model</h2><p>Each group enters at a different point and needs different information. Not every user needs to complete every technical field.</p></div>
+        <div class="audience-table" role="list">
+          <div role="listitem"><span class="ico tile" data-icon="school" aria-hidden="true"></span><h3>School leaders</h3><p>Usually enter through a scenario: identify the decision owner, beneficiaries, minimum evidence and the review date.</p></div>
+          <div role="listitem"><span class="ico tile" data-icon="chart" aria-hidden="true"></span><h3>School data teams</h3><p>Interpret patterns alongside teaching, timetable and support context, and record alternative explanations and missing groups.</p></div>
+          <div role="listitem"><span class="ico tile" data-icon="cpu" aria-hidden="true"></span><h3>Data stewards and technical staff</h3><p>Confirm a stable definition, traceable source, suitable update cycle and controlled access route.</p></div>
+          <div role="listitem"><span class="ico tile" data-icon="landmark" aria-hidden="true"></span><h3>National partners and validators</h3><p>Confirm that the description reflects the national setting: source authority, calculation rules, access and quality limits.</p></div>
+        </div>
+      </section>
+
+      <section class="page-width next-step-panel" aria-labelledby="home-next-title">
+        <div><p class="kicker">Next</p><h2 id="home-next-title">Start with the Model</h2><p>Learn the method before browsing individual data concepts.</p></div>
+        <a class="button primary" href="#model" data-tab-link="model">Next: EDUDATA Model<span class="ico" data-icon="arrow" aria-hidden="true"></span></a>
+      </section>
+    </section>
+
+    <!-- ============================ MODEL ============================ -->
+    <section class="tab-page" id="model" data-tab-page aria-labelledby="model-title" hidden>
+      <div class="intro-wrap">
+        <header class="page-intro page-width">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#home" data-tab-link="home"><span class="ico" data-icon="home" aria-hidden="true"></span>Home</a><span aria-hidden="true">/</span><span>EDUDATA Model</span></nav>
+          <span class="ico intro-ico" data-icon="layers" aria-hidden="true"></span>
+          <p class="kicker">D3.1 — EDUDATA Model 1.0</p>
+          <h1 id="model-title">How the EDUDATA Model works</h1>
+          <p>The Model is used as a sequence of human judgements, not an automated workflow. People decide which question matters, whether the evidence is adequate, what action is proportionate and how the outcome will be reviewed.</p>
+        </header>
+      </div>
+
+      <div class="local-nav-wrap"><nav class="local-nav page-width" aria-label="On this page"><a href="#model-principles">Principles</a><a href="#model-architecture">Architecture</a><a href="#model-foundations">Foundations</a><a href="#model-cycle">Decision cycle</a><a href="#model-evidence">Evidence model</a><a href="#model-quality">Quality</a></nav></div>
+
+      <section class="page-width content-section" id="model-principles">
+        <div class="section-heading narrow"><p class="section-number">01</p><p class="kicker">Vision and principles</p><h2>Ten guiding principles</h2><p>Use digital evidence to improve teaching, access and organisational capacity while protecting the rights and agency of learners and staff. The principles fall into four groups: decision value and proportionality, meaning and quality, accountability, and equity, privacy and review.</p></div>
+        <ol class="principle-list" id="principleList"></ol>
+      </section>
+
+      <section class="section-band light" id="model-architecture">
+        <div class="page-width figure-section">
+          <div class="figure-copy"><p class="section-number">02</p><p class="kicker">Model architecture</p><h2>People, evidence and governance</h2><p>Reliable data without a decision owner produces analysis but no accountable action. An authorised process can still lead to a poor decision if the indicator means different things across schools. A well-defined indicator is not enough if access, retention or responsibility have not been agreed.</p><p>The same dataset may be right for annual national planning and wrong for an immediate decision about an individual learner.</p></div>
+          <figure class="report-figure"><img src="assets/diagrams/d31_architecture.png" alt="Architecture of the EDUDATA Model."><figcaption>EDUDATA Model architecture. Arrows show conceptual and governance relationships, not transfers of raw personal data.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="page-width content-section" id="model-foundations">
+        <div class="section-heading narrow"><p class="section-number">03</p><p class="kicker">Design foundations</p><h2>What the Model builds on</h2><p>Nine foundations are applied in sequence: the OECD framework locates the question, DigComp, DigCompEdu and SELFIE give a shared language, project evidence tests national fit, GDPR and FAIR address lawful processing and metadata quality, and AI guidance comes last. Framework alignment does not by itself establish quality, lawful access or comparability.</p></div>
+        <div class="responsive-table table-block" style="margin-top:0"><table><thead><tr><th>Foundation</th><th>Role in EDUDATA</th><th>Limit of use</th></tr></thead><tbody>
+          <tr><td>OECD Analytical Framework</td><td>Policy domains, system-level structure and quality, equity and efficiency outcomes.</td><td>Provides the architecture; does not define individual indicators or authorise processing.</td></tr>
+          <tr><td>DigComp 3.0</td><td>Learner and citizen digital-competence taxonomy.</td><td>The instrument and evidence level must be recorded; self-report is not demonstrated competence.</td></tr>
+          <tr><td>DigCompEdu</td><td>Educator competence and pedagogical use of digital technologies.</td><td>Supports professional development and reflection, not staff performance ranking.</td></tr>
+          <tr><td>SELFIE</td><td>School-level baseline and follow-up reflection.</td><td>School-owned self-reflection should not be used for external ranking.</td></tr>
+          <tr><td>Comparative Mapping Report</td><td>Evidence from the four national data landscapes.</td><td>Supports Core and Extension selection; thematic evidence is not record-level validation.</td></tr>
+          <tr><td>Governance Matrix</td><td>Roles, responsibilities, access conditions and data flows.</td><td>Technical custody must not be confused with authority to interpret or act.</td></tr>
+          <tr><td>GDPR</td><td>Lawful, fair, secure and proportionate processing.</td><td>A framework mapping does not replace lawful basis, minimisation or DPIA review.</td></tr>
+          <tr><td>FAIR principles</td><td>Findable, accessible, interoperable and reusable metadata.</td><td>Accessible means under stated conditions, not necessarily open access.</td></tr>
+          <tr><td>Project AI guidance</td><td>Responsible, trustworthy and purpose-linked future AI use.</td><td>Machine readability does not create permission for training, profiling or high-stakes automation.</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="page-width figure-section" id="model-cycle">
+        <div class="figure-copy"><p class="section-number">04</p><p class="kicker">Decision cycle</p><h2>The five-stage decision cycle</h2><p>Every use of EDUDATA follows the same five stages. They give a common record of how a question became an approved action, and show where the process should pause or go back a step.</p><p class="rule-note"><span class="ico" data-icon="alert" aria-hidden="true"></span><span><strong>Stop condition:</strong> if no realistic action or accountable decision owner can be identified, the data request should normally stop.</span></p></div>
+        <figure class="report-figure"><img src="assets/diagrams/d31_cycle.png" alt="Five-stage EDUDATA cycle: Frame, Check, Interpret, Act and Review."><figcaption>EDUDATA school decision cycle. A repeatable progression from framing a decision to reviewing outcomes and revising or retiring the evidence used.</figcaption></figure>
+      </section>
+
+      <section class="page-width" style="padding-bottom:72px">
+        <div class="decision-pattern"><div><span>1</span><span class="ico tile" data-icon="target" aria-hidden="true"></span><h3>Frame</h3><p>Write the decision as a question. Name the owner, intended users, affected groups and feasible actions.</p></div><div><span>2</span><span class="ico tile" data-icon="search" aria-hidden="true"></span><h3>Check</h3><p>Confirm definition, source, quality, update period, access, authority, aggregation and burden.</p></div><div><span>3</span><span class="ico tile" data-icon="eye" aria-hidden="true"></span><h3>Interpret</h3><p>Examine patterns with professional knowledge, missing groups, alternatives and comparison limits.</p></div><div><span>4</span><span class="ico tile" data-icon="zap" aria-hidden="true"></span><h3>Act</h3><p>Choose a proportionate response, document why, assign responsibility and set a review date.</p></div><div><span>5</span><span class="ico tile" data-icon="refresh" aria-hidden="true"></span><h3>Review</h3><p>Measure outcomes and unintended effects; revise the action or retire the indicator.</p></div></div>
+        <div class="table-block">
+          <h3>Worked example: from attendance evidence to support</h3>
+          <p>A school notices lower participation during particular periods and asks whether a change in timetable, access support or pastoral provision is needed.</p>
+          <div class="responsive-table"><table><thead><tr><th>Stage</th><th>What happens in the example</th></tr></thead><tbody>
+            <tr><td>Frame</td><td>The question is set at cohort or timetable level, because the first purpose is to find a possible organisational barrier. The school leader is the decision owner, and feasible actions are recorded before more information is requested.</td></tr>
+            <tr><td>Check</td><td>The data steward confirms the attendance definition, reference period, population and treatment of authorised absence. If a cohort-level rate can answer the question, the process does not start with identifiable learner histories.</td></tr>
+            <tr><td>Interpret</td><td>The data team reads the pattern alongside timetable changes, transport, connectivity, accessibility and support. A difference between groups is a prompt to investigate, not evidence that a learner lacks motivation or presents a risk.</td></tr>
+            <tr><td>Act</td><td>The school chooses a bounded measure, such as a timetable adjustment or extra support for a set period, and records why, who implements it and how it will be followed up.</td></tr>
+            <tr><td>Review</td><td>At the agreed date the school checks whether participation improved and whether the measure caused exclusion or extra burden. No improvement does not justify more intrusive monitoring; it may mean the first explanation was incomplete.</td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+
+      <section class="section-band light" id="model-evidence">
+        <div class="page-width">
+          <div class="section-heading"><p class="section-number">05</p><p class="kicker">Evidence model</p><h2>Common Data Core and National Extensions</h2><p>D3.1 explains how evidence is used in a governed decision; D3.2 provides the record explaining what each concept means. A concept enters the Common Data Core only if it supports a defined decision, has a workable common meaning across the four countries, has an identifiable source and authority with a feasible use, and is of sufficient quality and traceable to a recognised framework.</p></div>
+          <div class="subtabs" role="tablist" aria-label="Evidence model views">
+            <span class="subtab-indicator" aria-hidden="true"></span>
+            <button type="button" class="subtab active" data-evidence-view="core" aria-selected="true"><span class="ico" data-icon="database" aria-hidden="true"></span>Common Data Core</button>
+            <button type="button" class="subtab" data-evidence-view="extensions" aria-selected="false"><span class="ico" data-icon="globe" aria-hidden="true"></span>National Extensions</button>
+          </div>
+          <div id="corePanel" class="subtab-panel">
+            <div class="responsive-table"><table><thead><tr><th>Domain</th><th>Concept</th><th>Status</th><th>Minimum representation</th></tr></thead><tbody id="coreRows"></tbody></table></div>
+          </div>
+          <div id="extensionsPanel" class="subtab-panel" hidden><div class="extension-list" id="extensionList"></div><p class="rule-note" style="margin-top:20px"><span class="ico" data-icon="info" aria-hidden="true"></span><span><strong>Evidence status:</strong> "confirmed feedback" means a theme appears in partner material. It does not confirm exact fields, source ownership, legal authority, access conditions or technical readiness.</span></p></div>
+          <div class="note-row">
+            <div><h3><span class="ico" data-icon="checkCircle" aria-hidden="true"></span>Core-Ready is not "comparable"</h3><p>Attendance is Core-Ready because all four countries collect it. National rates still cannot be compared until calculation rules, authorised absence, denominators and disclosure controls are confirmed.</p></div>
+            <div><h3><span class="ico" data-icon="clock" aria-hidden="true"></span>Why some concepts are conditional</h3><p>Digital competence depends on the framework, instrument and method. A self-assessment score, a classroom task and a formal assessment are not equivalent evidence.</p></div>
+            <div><h3><span class="ico" data-icon="ban" aria-hidden="true"></span>Not in the Core</h3><p>Raw platform logs, automated risk labels, special-category learner records, rankings and non-equivalent competence scores. Exclusion does not ban lawful national use.</p></div>
+          </div>
+          <div class="table-block">
+            <h3>Evidence for the Core across the four countries</h3>
+            <p>Each proposed Core concept appears in the comparative mapping (D2.1, source P2) for Greece, Cyprus, Romania and Finland. "Thematic evidence" means the concept is part of the national landscape. It does not confirm the exact national source, authority, calculation or access route: those stay pending until an authorised national response is attached.</p>
+            <div class="responsive-table"><table class="evidence-matrix"><thead><tr><th>Concept</th><th>Proposed status</th><th>Greece</th><th>Cyprus</th><th>Romania</th><th>Finland</th></tr></thead><tbody id="coreEvidenceRows"></tbody></table></div>
+          </div>
+          <div class="table-block">
+            <h3>Evidence needed before a concept is confirmed as Core-Ready</h3>
+            <p>Each country must supply the following before a proposed status becomes a confirmed one.</p>
+            <div class="responsive-table"><table class="compact"><thead><tr><th>Evidence</th><th>What each country confirms</th></tr></thead><tbody>
+              <tr><td>Official national term and definition</td><td>Authoritative wording, inclusions and exclusions.</td></tr>
+              <tr><td>Source and authority</td><td>Named system or source, and the organisation responsible for it.</td></tr>
+              <tr><td>Population and calculation</td><td>Coverage, unit, numerator, denominator, period and exclusions.</td></tr>
+              <tr><td>Availability and access</td><td>Actual availability, access class and approval route.</td></tr>
+              <tr><td>Quality and comparability</td><td>Known checks, gaps and comparison status.</td></tr>
+              <tr><td>Governance and permitted use</td><td>Owner, steward, validator, permitted and prohibited uses.</td></tr>
+              <tr><td>Evidence reference</td><td>Traceable document, specification or authorised confirmation.</td></tr>
+              <tr><td>Validation record</td><td>Validator, organisation, date, decision and conditions.</td></tr>
+            </tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-width content-section" id="model-quality">
+        <div class="section-heading narrow"><p class="section-number">06</p><p class="kicker">Comparability and quality</p><h2>Comparability and data quality</h2><p>Two systems can exchange the same technical field and still describe different situations. Before comparison or reuse, the Model checks four layers of alignment, and judges quality against the decision rather than as a single score.</p></div>
+        <div class="definition-grid">
+          <div><span class="ico tile" data-icon="scale" aria-hidden="true"></span><span>Legal</span><h3>May the information be used?</h3><p>Authority, purpose compatibility, access and retention.</p></div>
+          <div><span class="ico tile" data-icon="network" aria-hidden="true"></span><span>Organisational</span><h3>Who owns each step?</h3><p>Roles, approvals, processes, service levels and change control.</p></div>
+          <div><span class="ico tile" data-icon="book" aria-hidden="true"></span><span>Semantic</span><h3>Does it mean the same thing?</h3><p>Definition, population, denominator, period, coding and crosswalk.</p></div>
+          <div><span class="ico tile" data-icon="server" aria-hidden="true"></span><span>Technical</span><h3>Can systems preserve it?</h3><p>Format, interface, identifiers, version, security and validation.</p></div>
+        </div>
+        <div class="quality-line"><strong><span class="ico" data-icon="badge" aria-hidden="true"></span>Decision-specific quality:</strong><span>Completeness</span><span>Timeliness</span><span>Consistency</span><span>Accuracy</span><span>Comparability</span><span>Bias &amp; coverage</span><span>Burden</span></div>
+        <div class="table-block">
+          <h3>Minimum specification for an indicator</h3>
+          <p>If the population, denominator or reference period is missing, a reader cannot tell whether two values describe the same thing.</p>
+          <div class="responsive-table"><table><thead><tr><th>Item</th><th>Question to answer</th></tr></thead><tbody>
+            <tr><td>Definition</td><td>What is included and excluded?</td></tr>
+            <tr><td>Population</td><td>Which people, institutions, assets or events are represented?</td></tr>
+            <tr><td>Unit and denominator</td><td>How is the measure expressed and calculated against what?</td></tr>
+            <tr><td>Reference period</td><td>Which academic year, term, event period or survey wave applies?</td></tr>
+            <tr><td>Source and method</td><td>Administrative entry, survey, assessment, log, inventory or calculation?</td></tr>
+            <tr><td>Aggregation</td><td>What is the lowest permitted level for use or publication?</td></tr>
+            <tr><td>Quality</td><td>How complete, timely, consistent and accurate is it?</td></tr>
+            <tr><td>Comparison status</td><td>Validated, adjusted, national only or not assessed?</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="table-block">
+          <h3>Checking quality against the decision</h3>
+          <p>An annual inventory may be fine for national budget planning but too old for an urgent repair decision.</p>
+          <div class="responsive-table"><table><thead><tr><th>Dimension</th><th>Question</th><th>Rule</th></tr></thead><tbody>
+            <tr><td>Completeness</td><td>Are expected schools, people or assets represented?</td><td>Show coverage and missing groups.</td></tr>
+            <tr><td>Timeliness</td><td>Is the update cycle suitable?</td><td>Do not use stale evidence for immediate action.</td></tr>
+            <tr><td>Consistency</td><td>Are definitions stable over time and providers?</td><td>Document changes and breaks.</td></tr>
+            <tr><td>Accuracy</td><td>What checks support correctness?</td><td>Name checks or state that they are not documented.</td></tr>
+            <tr><td>Comparability</td><td>Are population, unit, period and coding aligned?</td><td>Do not rank or pool without evidence.</td></tr>
+            <tr><td>Bias and coverage</td><td>Who or what may be under-represented?</td><td>Interpret gaps before action.</td></tr>
+            <tr><td>Burden</td><td>What work does collection create?</td><td>Prefer existing low-burden sources.</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="note-row two">
+          <div><h3><span class="ico" data-icon="graduation" aria-hidden="true"></span>Comparing attendance</h3><p>Each partner states the education level, population, scheduled-time definition, authorised absence, period and denominator. A rate based on attended periods is not the same as one based on registered school days. The comparison status is published with the value.</p></div>
+          <div><h3><span class="ico" data-icon="server" aria-hidden="true"></span>Comparing device availability</h3><p>One inventory counts all purchased devices, another only assigned ones, a third only those that passed a recent check. Without an agreed unit, functional-status rule and reference date, the data can support local repair decisions but not cross-country ranking.</p></div>
+        </div>
+      </section>
+      <section class="page-width next-step-panel"><div><p class="kicker">Next</p><h2>Look up the concepts in the Data Index</h2></div><a class="button primary" href="#index" data-tab-link="index">Next: Data Index<span class="ico" data-icon="arrow" aria-hidden="true"></span></a></section>
+    </section>
+
+    <!-- ============================ INDEX ============================ -->
+    <section class="tab-page" id="index" data-tab-page aria-labelledby="index-title" hidden>
+      <div class="intro-wrap">
+        <header class="page-intro page-width">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#home" data-tab-link="home"><span class="ico" data-icon="home" aria-hidden="true"></span>Home</a><span aria-hidden="true">/</span><span>Data Index</span></nav>
+          <span class="ico intro-ico" data-icon="database" aria-hidden="true"></span>
+          <p class="kicker">D3.2 — Digital Education Data Index</p>
+          <h1 id="index-title">The Digital Education Data Index</h1>
+          <p>The Index records the meaning, source, availability, quality, governance, permitted use and validation state of selected concepts. It contains metadata, not raw data: no personal identifiers, learner or teacher histories, credentials, unrestricted logs or access to national systems.</p>
+        </header>
+      </div>
+
+      <section class="page-width content-section">
+        <div class="section-heading narrow"><p class="section-number">01</p><p class="kicker">Model and Index together</p><h2>How the Index works with the Model</h2><p>A user starts in D3.1 with an educational question and a decision owner, checks D3.2 to see what the concept means, whether a source is confirmed, what limits apply and which uses are permitted, and then returns to the Model to interpret, act and review.</p></div>
+        <div class="responsive-table"><table><thead><tr><th>Model element</th><th>What the Index records</th></tr></thead><tbody>
+          <tr><td>Vision and principles</td><td>Purpose, limits and prohibited uses.</td></tr>
+          <tr><td>Governance</td><td>Owner, steward, validator, decision users and oversight.</td></tr>
+          <tr><td>Data domains</td><td>Common Core and National Extension classification.</td></tr>
+          <tr><td>Decision cycle</td><td>Links from evidence to context, baseline, action and follow-up.</td></tr>
+          <tr><td>Comparability</td><td>Definition, population, unit, period, coding and status.</td></tr>
+          <tr><td>Safeguards</td><td>Access, personal-data status, controls, AI class and exclusions.</td></tr>
+        </tbody></table></div>
+        <p class="rule-note" style="margin-top:22px"><span class="ico" data-icon="info" aria-hidden="true"></span><span><strong>Publishing metadata is not granting access.</strong> A public record can say that a national source exists while stating that access is controlled, restricted or not available for the proposed purpose.</span></p>
+        <div class="audience-table" role="list" style="margin-top:28px">
+          <div role="listitem"><span class="ico tile" data-icon="school" aria-hidden="true"></span><h3>School leaders</h3><p>Read the plain-language definition, intended use, quality statement and interpretation guidance.</p></div>
+          <div role="listitem"><span class="ico tile" data-icon="book" aria-hidden="true"></span><h3>Data stewards</h3><p>Maintain meaning and traceability: changes to definition, coding, reference period, method and authority.</p></div>
+          <div role="listitem"><span class="ico tile" data-icon="badge" aria-hidden="true"></span><h3>National validators</h3><p>Use the record as a checklist of statements that need national confirmation.</p></div>
+          <div role="listitem"><span class="ico tile" data-icon="cpu" aria-hidden="true"></span><h3>Technical implementers</h3><p>Use persistent IDs, controlled vocabularies and export rules so document, website and files describe the same concept.</p></div>
+        </div>
+      </section>
+
+      <section class="section-band light">
+        <div class="page-width figure-section">
+          <div class="figure-copy"><p class="section-number">02</p><p class="kicker">Record structure</p><h2>What a record contains</h2><p>Every record combines eight connected metadata groups. A weakness in one affects the others: an unclear denominator limits comparability, an unconfirmed authority limits publication, and an outdated source may not suit an immediate decision.</p><p>Read a record in order: what does it mean, where may it exist, who is responsible, is it reliable enough, what use is allowed, and has it been validated? The diagram is a structural map, not a data flow.</p></div>
+          <figure class="report-figure"><img src="assets/diagrams/d32_record_structure.png" alt="Eight metadata groups connected to one EDUDATA Index record."><figcaption>Structure of an EDUDATA Data Index record. Eight metadata groups make meaning, source, limitations, responsibilities, permitted use and validation status visible.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="page-width content-section">
+        <div class="section-heading narrow"><p class="section-number">03</p><p class="kicker">Metadata coverage</p><h2>The eight metadata groups</h2><p>Each field is marked <strong>R</strong> (required for every published record), <strong>C</strong> (required when it applies, e.g. personal data, restricted access, comparability or AI) or <strong>O</strong> (optional enrichment). The full field dictionary is in Annex A of D3.2.</p></div>
+        <div class="field-group-list" id="fieldGroupList"></div>
+        <div class="two-col">
+          <div class="table-block">
+            <h3>Which concepts get into the Index</h3>
+            <div class="responsive-table"><table class="compact"><thead><tr><th>Test</th><th>Question</th></tr></thead><tbody>
+              <tr><td>Decision relevance</td><td>Which named decision or scenario uses it?</td></tr>
+              <tr><td>Four-country evidence</td><td>Documented across all four countries, or clearly an Extension?</td></tr>
+              <tr><td>Semantic clarity</td><td>Can definition, population, unit and period be stated?</td></tr>
+              <tr><td>Operational availability</td><td>Is there a named source and authority?</td></tr>
+              <tr><td>Proportionality</td><td>Can existing information be reused without extra burden?</td></tr>
+              <tr><td>Legal feasibility</td><td>Can lawful access and safe aggregation be described?</td></tr>
+              <tr><td>Quality</td><td>Is it fit for the intended decision?</td></tr>
+              <tr><td>Framework traceability</td><td>Does it map to a recognised reference or national code?</td></tr>
+            </tbody></table></div>
+          </div>
+          <div class="table-block">
+            <h3>What a record needs before publication</h3>
+            <div class="responsive-table"><table class="compact"><thead><tr><th>Rule</th><th>Condition</th></tr></thead><tbody>
+              <tr><td>Selected scope</td><td>Approved as Common Core, National Extension or case study.</td></tr>
+              <tr><td>Decision relevance</td><td>Named decision/scenario and intended users.</td></tr>
+              <tr><td>Definition</td><td>Canonical definition, population, unit, period and aggregation.</td></tr>
+              <tr><td>Source traceability</td><td>Named source and authority, or an explicit "to be confirmed".</td></tr>
+              <tr><td>Governance</td><td>Owner, validator, access, data status, permitted and prohibited use.</td></tr>
+              <tr><td>Quality</td><td>Quality, comparability, gaps and assessment date.</td></tr>
+              <tr><td>Validation label</td><td>Illustrative, partner-reviewed, nationally validated or retired.</td></tr>
+              <tr><td>Public safety</td><td>No raw values, identifiers, credentials, small-cell outputs or restricted security details.</td></tr>
+            </tbody></table></div>
+          </div>
+        </div>
+        <div class="table-block">
+          <h3>Governance levels recorded in every record</h3>
+          <p>Each record states where the source is controlled, who validates it, where the evidence may support a decision, who publishes the metadata and who approves access. A record can therefore appear under more than one governance level without implying that authority moves between levels. The governance-level filter in the catalogue below uses these fields.</p>
+          <div class="responsive-table"><table class="compact"><thead><tr><th>Field</th><th>Allowed values</th><th>Purpose</th></tr></thead><tbody>
+            <tr><td>Source level</td><td>EU; consortium; national; regional; municipal; provider; school; classroom</td><td>Where the source is generated or operationally controlled.</td></tr>
+            <tr><td>Validation level</td><td>consortium; national; regional; provider</td><td>Level authorised to confirm the record description.</td></tr>
+            <tr><td>Decision-use level</td><td>EU; national; regional; municipal; provider; school; classroom</td><td>Level at which the evidence may support a named decision.</td></tr>
+            <tr><td>Publication level</td><td>consortium; national; regional; provider</td><td>Level responsible for publishing the metadata.</td></tr>
+            <tr><td>Access-approval level</td><td>national; regional; municipal; provider; school; data owner</td><td>Level or role that authorises access to the underlying information.</td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+
+      <section class="index-browser">
+        <div class="page-width">
+          <div class="section-heading"><p class="section-number">04</p><p class="kicker">Catalogue</p><h2>Browse example records</h2><p>Fourteen records: the ten proposed Common Core concepts and four National Extensions. Every record fills the complete metadata structure, but none is nationally validated yet: unknown national facts are marked as pending rather than invented. Attendance is the worked example: easy to recognise, but hard to compare safely.</p></div>
+          <div class="index-tools" role="search">
+            <label class="search-field"><span>Search records</span><span class="input-wrap"><span class="ico" data-icon="search" aria-hidden="true"></span><input id="recordSearch" type="search" placeholder="Search concept, country or source"></span></label>
+            <label><span>Domain</span><select id="domainFilter"><option value="">All domains</option></select></label>
+            <label><span>Country</span><select id="countryFilter"><option value="">All countries</option></select></label>
+            <label><span>Scope</span><select id="scopeFilter"><option value="">All records</option></select></label>
+            <label><span>Governance level</span><select id="levelFilter"><option value="">All levels</option></select></label>
+          </div>
+          <p class="result-count" id="resultCount"></p>
+          <div class="index-layout">
+            <div class="record-list" id="recordList" aria-label="Data Index records"></div>
+            <aside class="record-detail" id="recordDetail" aria-live="polite"></aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-width content-section">
+        <div class="section-heading narrow"><p class="section-number">05</p><p class="kicker">AI suitability</p><h2>AI classes for Index records</h2><p>AI suitability is classified separately from technical format and FAIR quality. Records are AI0 or AI1 by default; each record gets the lowest class its evidence supports, and any higher class needs a separate written approval that does not follow from publication.</p></div>
+        <div class="ai-table" id="indexAiList"></div>
+        <div class="prohibited-block"><h3><span class="ico" data-icon="ban" aria-hidden="true"></span>Not allowed in Model 1.0</h3><ul><li>Individual dropout, discipline, admission, grading, SEN or teacher-performance risk scores.</li><li>Emotion recognition, biometric categorisation, inferred sensitive traits or re-identification.</li><li>Training on personal education data just because a source is machine-readable.</li><li>Human review that cannot competently reject or override an output.</li></ul></div>
+      </section>
+
+      <section class="page-width safeguard-checks">
+        <div class="section-heading narrow"><p class="section-number">06</p><p class="kicker">Validation steps</p><h2>How a record is validated</h2><p>The outcome can be positive, conditional or negative. A rejected description keeps its audit trail so the same assumption is not repeated later.</p></div>
+        <ol class="validation-steps"><li><strong>Meaning:</strong> confirm definition, population, unit, denominator, period and aggregation.</li><li><strong>Source:</strong> confirm exact source, authority, update cycle, format and realistic access route.</li><li><strong>Governance:</strong> confirm owner, steward, validator, lawful authority, compatibility, retention, security and disclosure control.</li><li><strong>Quality:</strong> confirm completeness, timeliness, consistency, accuracy, missingness and exclusions.</li><li><strong>Comparability:</strong> confirm whether comparison is valid, adjusted or inappropriate.</li><li><strong>Decision use:</strong> confirm the decision link and interpretation boundary.</li><li><strong>AI class:</strong> assign conservatively and record prohibited uses.</li><li><strong>Record:</strong> validator, organisation, date, evidence and next review date.</li></ol>
+        <div class="note-row">
+          <div><h3><span class="ico" data-icon="network" aria-hidden="true"></span>Who checks what</h3><p>Questions on educational meaning or framework alignment go to IURC; questions on source authority, access and national operation stay with the national organisation. IURC checks consistency before the maintainer publishes.</p></div>
+          <div><h3><span class="ico" data-icon="refresh" aria-hidden="true"></span>When a record is reviewed</h3><p>On the source's update cycle, and whenever a source is replaced, a definition or code changes, the authority or access conditions change, or a new use is proposed.</p></div>
+          <div><h3><span class="ico" data-icon="archive" aria-hidden="true"></span>Retiring a record</h3><p>Retired records are not deleted. They point to any replacement and explain why they are no longer suitable, so earlier exports and citations still make sense.</p></div>
+        </div>
+        <details class="table-details">
+          <summary><span class="ico" data-icon="pencil" aria-hidden="true"></span>Record-level national validation form (20 items)</summary>
+          <p>Completed separately for each record and country. It records factual confirmation, not a general opinion on the report. Empty items stay pending and do not count as approval.</p>
+          <div class="responsive-table"><table class="compact"><thead><tr><th>Validation item</th><th>Partner entry</th></tr></thead><tbody>
+            <tr><td>Record ID and country</td><td>—</td></tr>
+            <tr><td>Validator, role and organisation</td><td>—</td></tr>
+            <tr><td>Official national term</td><td>—</td></tr>
+            <tr><td>Authoritative definition and evidence reference</td><td>—</td></tr>
+            <tr><td>Source system and responsible authority</td><td>—</td></tr>
+            <tr><td>Population, unit, numerator and denominator</td><td>—</td></tr>
+            <tr><td>Reference period, exclusions and aggregation</td><td>—</td></tr>
+            <tr><td>Availability, format and update cycle</td><td>—</td></tr>
+            <tr><td>Owner, steward and access-approval authority</td><td>—</td></tr>
+            <tr><td>Access class and personal-data status</td><td>—</td></tr>
+            <tr><td>Permitted and prohibited uses</td><td>—</td></tr>
+            <tr><td>Quality, missingness and known limitations</td><td>—</td></tr>
+            <tr><td>Comparability decision</td><td>Validated / adjusted / concept only / national only / not assessed</td></tr>
+            <tr><td>Governance levels confirmed</td><td>Source / validation / decision use / publication / access approval</td></tr>
+            <tr><td>AI suitability and prohibited AI uses</td><td>—</td></tr>
+            <tr><td>Validation outcome</td><td>Validated / validated with conditions / rejected / unable to confirm</td></tr>
+            <tr><td>Conditions and required corrections</td><td>—</td></tr>
+            <tr><td>Validation date and evidence attachments</td><td>—</td></tr>
+            <tr><td>Next review date or trigger</td><td>—</td></tr>
+            <tr><td>Index maintainer completion record</td><td>—</td></tr>
+          </tbody></table></div>
+        </details>
+      </section>
+      <section class="page-width next-step-panel"><div><p class="kicker">Next</p><h2>See the evidence used in practice</h2></div><a class="button primary" href="#scenarios" data-tab-link="scenarios">Next: Decision Scenarios<span class="ico" data-icon="arrow" aria-hidden="true"></span></a></section>
+    </section>
+
+    <!-- ============================ SCENARIOS ============================ -->
+    <section class="tab-page" id="scenarios" data-tab-page aria-labelledby="scenarios-title" hidden>
+      <div class="intro-wrap">
+        <header class="page-intro page-width">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#home" data-tab-link="home"><span class="ico" data-icon="home" aria-hidden="true"></span>Home</a><span aria-hidden="true">/</span><span>Decision Scenarios</span></nav>
+          <span class="ico intro-ico" data-icon="signpost" aria-hidden="true"></span>
+          <p class="kicker">Applying the Model</p>
+          <h1 id="scenarios-title">Five decision scenarios</h1>
+          <p>The scenarios use the same structure across Greece, Cyprus, Romania and Finland, although national systems and access routes differ. They are not instructions to collect every listed measure, and no indicator is a complete explanation of learner or staff behaviour.</p>
+        </header>
+      </div>
+      <section class="page-width scenario-section">
+        <div class="scenario-nav" id="scenarioNav" role="tablist" aria-label="Decision scenarios"></div>
+        <article class="scenario-detail" id="scenarioDetail" aria-live="polite"></article>
+      </section>
+      <section class="section-band light"><div class="page-width decision-pattern"><div><span>1</span><span class="ico tile" data-icon="target" aria-hidden="true"></span><h3>Decision</h3><p>Name the question and accountable owner.</p></div><div><span>2</span><span class="ico tile" data-icon="database" aria-hidden="true"></span><h3>Evidence</h3><p>Select the minimum necessary concepts.</p></div><div><span>3</span><span class="ico tile" data-icon="zap" aria-hidden="true"></span><h3>Action</h3><p>Choose a feasible and proportionate response.</p></div><div><span>4</span><span class="ico tile" data-icon="trend" aria-hidden="true"></span><h3>Outcomes</h3><p>Set measures and a review date.</p></div><div><span>5</span><span class="ico tile" data-icon="shield" aria-hidden="true"></span><h3>Safeguard</h3><p>State what must not be inferred or automated.</p></div></div></section>
+      <section class="page-width next-step-panel"><div><p class="kicker">Next</p><h2>Roles, privacy checks and AI rules</h2></div><a class="button primary" href="#governance" data-tab-link="governance">Next: Governance &amp; Safeguards<span class="ico" data-icon="arrow" aria-hidden="true"></span></a></section>
+    </section>
+
+    <!-- ============================ GOVERNANCE ============================ -->
+    <section class="tab-page" id="governance" data-tab-page aria-labelledby="governance-title" hidden>
+      <div class="intro-wrap">
+        <header class="page-intro page-width">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#home" data-tab-link="home"><span class="ico" data-icon="home" aria-hidden="true"></span>Home</a><span aria-hidden="true">/</span><span>Governance &amp; Safeguards</span></nav>
+          <span class="ico intro-ico" data-icon="shield" aria-hidden="true"></span>
+          <p class="kicker">Responsibility, privacy and AI</p>
+          <h1 id="governance-title">Governance and safeguards</h1>
+          <p>EDUDATA separates authority over a decision from authority over the underlying data. Several roles may sit in the same organisation, but each must be explicit so that running a system is not confused with the authority to interpret, publish or act.</p>
+        </header>
+      </div>
+
+      <section class="page-width content-section">
+        <div class="section-heading narrow"><p class="section-number">01</p><p class="kicker">Governance roles</p><h2>Who is responsible for what</h2><p>Example: a school wants to cut disruption from unreliable learner devices. The school leader owns the repair or investment decision; the data steward checks how "functional device" is defined; the technical custodian confirms repair status but does not decide who gets priority.</p></div>
+        <div class="role-list" id="roleList"></div>
+        <div class="table-block">
+          <h3>How data moves through a governed process</h3>
+          <p>The flow is not always linear: a quality problem can send the process back to the source, and a governance concern can stop it. Listing a concept in the Index does not transfer records to EDUDATA or approve a new use.</p>
+          <div class="decision-pattern flow"><div><span>1</span><span class="ico tile" data-icon="database" aria-hidden="true"></span><h3>Source</h3><p>Data stay in an authorised system, inventory, assessment or proportionate survey.</p><p class="ctrl">No transfer is implied by Index publication.</p></div><div><span>2</span><span class="ico tile" data-icon="badge" aria-hidden="true"></span><h3>Validation</h3><p>Authority and steward check definition, coverage, quality and update cycle.</p><p class="ctrl">Weaknesses remain visible.</p></div><div><span>3</span><span class="ico tile" data-icon="filter" aria-hidden="true"></span><h3>Transformation</h3><p>Only approved aggregates or protected extracts are created for the purpose.</p><p class="ctrl">Suppression and access rules apply.</p></div><div><span>4</span><span class="ico tile" data-icon="eye" aria-hidden="true"></span><h3>Interpretation</h3><p>Responsible users combine evidence with educational context.</p><p class="ctrl">No automatic decision.</p></div><div><span>5</span><span class="ico tile" data-icon="refresh" aria-hidden="true"></span><h3>Action and review</h3><p>Decision owner records action, outcomes and revisions.</p><p class="ctrl">Metadata and change history are updated.</p></div></div>
+        </div>
+        <div class="note-row">
+          <div><h3><span class="ico" data-icon="network" aria-hidden="true"></span>Handovers</h3><p>Ministries, municipalities, providers and schools often each hold part of the route. At every handover, the receiver should know the purpose, permitted detail, source limits and who owns the next decision. A central indicator is not an instruction.</p></div>
+          <div><h3><span class="ico" data-icon="alert" aria-hidden="true"></span>Pause and escalation</h3><p>A steward can pause when a definition changes without a crosswalk; the DPO can escalate new linkage or monitoring. Record the reason and who will resolve it.</p></div>
+          <div><h3><span class="ico" data-icon="ban" aria-hidden="true"></span>Refusal</h3><p>A school leader may refuse a ranking that is not educationally justified, even if it is available. Pauses and refusals show the model is working, not failing.</p></div>
+        </div>
+        <div class="table-block">
+          <h3>Governance levels and their authority</h3>
+          <p>The organisation that defines a common concept is not necessarily the one that confirms a national source, approves access or makes a school decision. EDUDATA therefore keeps each governance level's authority separate.</p>
+          <div class="responsive-table"><table class="compact"><thead><tr><th>Level</th><th>Typical authority</th><th>Explicit boundary</th></tr></thead><tbody>
+            <tr><td>Consortium / WP3</td><td>Common Model, schema, scientific consistency and public metadata release process.</td><td>Does not validate national legal authority or open national systems.</td></tr>
+            <tr><td>National</td><td>National definition, source authority, access conditions, validation and national comparability.</td><td>Does not replace the educational decision owner.</td></tr>
+            <tr><td>Regional / municipal</td><td>Regional services, infrastructure, resources and locally mandated administration.</td><td>Applies only where the national system assigns this responsibility.</td></tr>
+            <tr><td>School / provider</td><td>Educational question, contextual interpretation, proportionate action and follow-up.</td><td>Does not redefine national concepts or authorise unrelated processing.</td></tr>
+            <tr><td>Data owner / controller</td><td>Purpose, means, lawful authority and access to the underlying processing.</td><td>Metadata publication does not transfer this authority.</td></tr>
+            <tr><td>Technical processor / custodian</td><td>Approved system operation, security, transformation and technical implementation.</td><td>Technical capability is not decision or validation authority.</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="table-block">
+          <h3>Multilevel responsibility matrix</h3>
+          <p>A = accountable, R = responsible, C = consulted, I = informed. This is a proposed allocation for partner validation, not a claim that national mandates are identical. Each partner confirms the responsible organisation, any level that does not apply and the escalation route; until then the assignment stays pending. National law, institutional mandates and documented consortium decisions take precedence.</p>
+          <div class="responsive-table"><table class="raci-matrix"><thead><tr><th>Activity</th><th>Consortium / WP3</th><th>National</th><th>Regional / municipal</th><th>School / provider</th><th>Data owner / controller</th><th>Technical / Index</th></tr></thead><tbody>
+            <tr><td>Maintain common Model and schema</td><td>A/R</td><td>C</td><td>I</td><td>C</td><td>C</td><td>R</td></tr>
+            <tr><td>Select proposed Common Core concepts</td><td>A/R</td><td>C</td><td>C</td><td>C</td><td>I</td><td>I</td></tr>
+            <tr><td>Confirm national definition and source</td><td>C</td><td>A/R</td><td>C</td><td>I</td><td>C</td><td>I</td></tr>
+            <tr><td>Confirm national legal / access conditions</td><td>I</td><td>R</td><td>C</td><td>I</td><td>A/R</td><td>C</td></tr>
+            <tr><td>Maintain source data quality</td><td>I</td><td>A/C</td><td>R/C</td><td>R/C</td><td>A</td><td>R</td></tr>
+            <tr><td>Validate national Index record</td><td>C</td><td>A/R</td><td>C</td><td>I</td><td>C</td><td>I</td></tr>
+            <tr><td>Define school decision and action</td><td>I</td><td>I</td><td>C</td><td>A/R</td><td>I</td><td>I</td></tr>
+            <tr><td>Interpret evidence in context</td><td>I</td><td>C</td><td>C</td><td>A/R</td><td>I</td><td>I</td></tr>
+            <tr><td>Publish public metadata</td><td>A</td><td>C</td><td>I</td><td>I</td><td>C</td><td>R</td></tr>
+            <tr><td>Approve access to underlying data</td><td>I</td><td>C</td><td>C</td><td>I</td><td>A/R</td><td>C</td></tr>
+            <tr><td>Approve higher-risk AI use</td><td>C</td><td>A/C</td><td>C</td><td>C</td><td>A</td><td>R/C</td></tr>
+            <tr><td>Manage incident or complaint</td><td>I</td><td>A/C</td><td>C</td><td>R/C</td><td>A/R</td><td>R</td></tr>
+            <tr><td>Approve material record change</td><td>A</td><td>A/R</td><td>C</td><td>C</td><td>C</td><td>R</td></tr>
+            <tr><td>Retire or supersede a record</td><td>A</td><td>A/R</td><td>I</td><td>I</td><td>C</td><td>R</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="table-block">
+          <h3>Escalation routes</h3>
+          <p>When responsibilities overlap or a problem appears, the issue moves from its first owner to a named escalation point, and the evidence is kept.</p>
+          <div class="responsive-table"><table class="compact"><thead><tr><th>Trigger</th><th>First owner</th><th>Escalate to</th><th>Evidence kept</th></tr></thead><tbody>
+            <tr><td>Definition or crosswalk disagreement</td><td>Data steward</td><td>National validator and IURC scientific lead</td><td>Issue, alternatives, decision and effective date.</td></tr>
+            <tr><td>Unclear source authority or access</td><td>Proposed national validator</td><td>Data owner / controller and relevant national authority</td><td>Authority reference and access decision.</td></tr>
+            <tr><td>High-risk personal-data processing</td><td>Decision owner / data owner</td><td>DPO or legal function before use</td><td>Screening, advice, DPIA decision and conditions.</td></tr>
+            <tr><td>Quality failure or material missingness</td><td>Data steward</td><td>Decision owner and validator</td><td>Assessment, affected decisions and remediation.</td></tr>
+            <tr><td>New AI2–AI4 use</td><td>Decision owner</td><td>Data owner, DPO / legal and designated approval body</td><td>Purpose, model, data, safeguards and approval.</td></tr>
+            <tr><td>Incident, complaint or rights request</td><td>Operational owner</td><td>Controller, security / DPO and competent authority where required</td><td>Incident record, response and corrective action.</td></tr>
+            <tr><td>Material change to public metadata</td><td>Index maintainer</td><td>National validator and IURC</td><td>Change request, evidence and release record.</td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+
+      <section class="section-band light">
+        <div class="page-width figure-section">
+          <div class="figure-copy"><p class="section-number">02</p><p class="kicker">Privacy and proportionality</p><h2>Privacy and proportionality</h2><p>Minimisation starts before a source is chosen. For ordinary planning, authorised aggregates are often enough. New linkage, systematic monitoring, special-category information or person-level profiling needs a separate necessity review and may need DPO or legal escalation.</p><p>Aggregate data are not automatically anonymous: small groups or rare combinations can still identify people, so disclosure risk is checked before publication.</p></div>
+          <figure class="report-figure"><img src="assets/diagrams/d31_privacy.png" alt="EDUDATA privacy and proportionality decision path."><figcaption>Privacy and proportionality decision path. The checks required before moving from aggregate evidence to more detailed or higher-risk processing.</figcaption></figure>
+        </div>
+        <div class="page-width table-block">
+          <h3>What to record before going beyond aggregates</h3>
+          <div class="responsive-table"><table><thead><tr><th>Question</th><th>Evidence to keep</th></tr></thead><tbody>
+            <tr><td>What is the purpose?</td><td>Decision, users, expected action and necessity.</td></tr>
+            <tr><td>What information is needed?</td><td>Concepts, population, granularity and justification.</td></tr>
+            <tr><td>Who is responsible?</td><td>Owner/controller, processor, steward, validator, decision owner and DPO contact.</td></tr>
+            <tr><td>What authorises processing?</td><td>Article 6 basis or mandate, and Article 9 condition where relevant.</td></tr>
+            <tr><td>How long and where?</td><td>Retention, storage, transfers and deletion/review route.</td></tr>
+            <tr><td>Who can access it?</td><td>Role-based permissions, authentication, logging and output controls.</td></tr>
+            <tr><td>What risks remain?</td><td>DPIA screen, safeguards, incident route, rights information and challenge process.</td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page-width content-section">
+        <div class="section-heading narrow"><p class="section-number">03</p><p class="kicker">Responsible AI</p><h2>How AI-supported uses are treated</h2><p>AI literacy, buying a tool and using a dataset are separate decisions. A school can teach AI literacy without deploying any AI system. Machine-readable metadata does not make the underlying data suitable for training, profiling or automated decisions. Treatment must stay consistent with the EU AI Act.</p></div>
+        <div class="ai-table" id="aiClassList"></div>
+        <div class="prohibited-block"><h3><span class="ico" data-icon="ban" aria-hidden="true"></span>Needs specialist DPO / legal review first</h3><ul><li>Individual profiling.</li><li>Linking sensitive sources.</li><li>Systematic monitoring.</li><li>Large-scale special-category data.</li><li>Cross-border transfers.</li><li>AI that affects individual people.</li></ul></div>
+        <div class="note-row">
+          <div><h3><span class="ico" data-icon="checkCircle" aria-hidden="true"></span>Routine use</h3><p>An established purpose, an authorised source and an aggregate output already part of planning. Routine does not mean uncontrolled: definition, quality, access and disclosure rules still apply.</p></div>
+          <div><h3><span class="ico" data-icon="alert" aria-hidden="true"></span>When to escalate</h3><p>When the purpose changes, sources are linked, monitoring is introduced, special-category data or new person-level classifications are used, or AI may affect access, assessment or opportunity. Not proceeding stays an option.</p></div>
+          <div><h3><span class="ico" data-icon="userCheck" aria-hidden="true"></span>Procurement and oversight</h3><p>Document purpose, data, hosting, retention, subcontractors, security, accessibility and exit terms. Name the human reviewer and confirm their authority to override or stop the tool, and keep monitoring after deployment.</p></div>
+        </div>
+      </section>
+
+      <section class="page-width safeguard-checks">
+        <div class="section-heading narrow"><p class="section-number">04</p><p class="kicker">Before proceeding</p><h2>Checklist before higher-risk or AI-supported use</h2></div>
+        <ol><li><strong>Purpose:</strong> specific decision, owner, users, feasible action and review date are recorded.</li><li><strong>Minimisation:</strong> only necessary concepts and the lowest useful granularity are used.</li><li><strong>Authority:</strong> lawful basis, special-category condition and compatibility are documented.</li><li><strong>Roles:</strong> controller, processor, steward, validator, decision owner and oversight are named.</li><li><strong>Security:</strong> access, encryption, logs, incidents and output controls are proportionate.</li><li><strong>Rights and transparency:</strong> information, correction and contestability routes are available.</li><li><strong>DPIA:</strong> high-risk screening is complete and residual high risk is escalated.</li><li><strong>AI classification:</strong> prohibited/high-risk screens and meaningful human oversight are documented.</li><li><strong>Bias and accessibility:</strong> coverage, discrimination, usability and accessibility are tested.</li><li><strong>Exit and review:</strong> retention, deletion, supplier exit, outcome review and change control are defined.</li></ol>
+      </section>
+      <section class="page-width next-step-panel"><div><p class="kicker">Next</p><h2>Reports and next steps</h2></div><a class="button primary" href="#resources" data-tab-link="resources">Next: Resources<span class="ico" data-icon="arrow" aria-hidden="true"></span></a></section>
+    </section>
+
+    <!-- ============================ RESOURCES ============================ -->
+    <section class="tab-page" id="resources" data-tab-page aria-labelledby="resources-title" hidden>
+      <div class="intro-wrap">
+        <header class="page-intro page-width">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#home" data-tab-link="home"><span class="ico" data-icon="home" aria-hidden="true"></span>Home</a><span aria-hidden="true">/</span><span>Resources</span></nav>
+          <span class="ico intro-ico" data-icon="file" aria-hidden="true"></span>
+          <p class="kicker">Reports and delivery status</p>
+          <h1 id="resources-title">Reports and next steps</h1>
+          <p>The website is a structured presentation layer. The reports remain the complete reference for the Model, catalogue schema, contractual coverage, annexes and citations.</p>
+        </header>
+      </div>
+
+      <section class="page-width report-downloads">
+        <article class="report-row"><div class="report-code"><span class="ico doc-ico" data-icon="file" aria-hidden="true"></span>D3.1</div><div><p class="kicker">Version 0.9 · Pre-final English validation copy · 29 November 2026</p><h2>EDUDATA Model 1.0</h2><p>Purpose, principles, design foundations, multilevel governance and data flow, decision cycle, evidence model, comparability, privacy and AI, scenarios, implementation, and Annexes A–H, including the multilevel governance matrix, consultation evidence, approval readiness and the Common Core country evidence matrix.</p></div><div class="download-links"><a href="downloads/EDUDATA_D3.1_EDUDATA_Model_1.0_English_Pre-final_v0.9.pdf"><span class="ico" data-icon="download" aria-hidden="true"></span>Download PDF</a><a href="downloads/EDUDATA_D3.1_EDUDATA_Model_1.0_English_Pre-final_v0.9.docx"><span class="ico" data-icon="download" aria-hidden="true"></span>Download DOCX</a></div></article>
+        <article class="report-row"><div class="report-code"><span class="ico doc-ico" data-icon="file" aria-hidden="true"></span>D3.2</div><div><p class="kicker">Version 0.9 · Pre-final English validation copy · 29 November 2026</p><h2>Digital Education Data Index</h2><p>Metadata schema with governance-level fields, admission and publication rules, Model 1.0 data scope, fourteen complete pre-validation records, governance, quality and AI classes, interactive Index specification, validation and maintenance, and Annexes A–E, including the record-level national validation form.</p></div><div class="download-links"><a href="downloads/EDUDATA_D3.2_Digital_Education_Data_Index_English_Pre-final_v0.9.pdf"><span class="ico" data-icon="download" aria-hidden="true"></span>Download PDF</a><a href="downloads/EDUDATA_D3.2_Digital_Education_Data_Index_English_Pre-final_v0.9.docx"><span class="ico" data-icon="download" aria-hidden="true"></span>Download DOCX</a></div></article>
+        <p class="rule-note report-status-note"><span class="ico" data-icon="info" aria-hidden="true"></span><span><strong>Status of these reports:</strong> complete English masters prepared for structured partner and national validation. No consortium sign-off or national record validation is claimed yet. Proposed governance assignments, country evidence and record-level confirmations stay visibly pending until authorised evidence is supplied.</span></p>
+      </section>
+
+      <section class="section-band light"><div class="page-width"><div class="section-heading narrow"><p class="section-number">01</p><p class="kicker">Delivery path</p><h2>Roadmap to publication</h2><p>The pre-final English reports (Version 0.9) are the source for the rest of the contractual package. After partner validation and formal approval they become the approved English master. Definitions stay controlled during translation so all language versions match, and partner silence is not treated as approval.</p></div><ol class="implementation-list" id="implementationList"></ol></div></section>
+
+      <section class="page-width content-section">
+        <div class="section-heading narrow"><p class="section-number">02</p><p class="kicker">Approval and readiness</p><h2>Where each part stands</h2><p>"Prepared" means that IURC has produced the English validation material. It does not mean that the responsible partner or governance body has approved it.</p></div>
+        <div class="responsive-table"><table class="compact"><thead><tr><th>Item</th><th>Who confirms it</th><th>Current state</th><th>Evidence needed to close</th></tr></thead><tbody>
+          <tr><td>English conceptual structure</td><td>IURC / WP3 review process</td><td><span class="status-badge is-conditional">Prepared for consultation</span></td><td>Resolved partner review log.</td></tr>
+          <tr><td>Proposed Common Core</td><td>Consortium plus authorised national input</td><td><span class="status-badge is-conditional">Pending</span></td><td>Country evidence matrix and recorded consortium decision.</td></tr>
+          <tr><td>National Extensions</td><td>Relevant national partner</td><td><span class="status-badge is-conditional">Pending</span></td><td>National validation form and evidence references.</td></tr>
+          <tr><td>Multilevel governance matrix</td><td>Consortium and relevant national roles</td><td><span class="status-badge is-conditional">Proposed; pending confirmation</span></td><td>Named assignments, exceptions and escalation routes.</td></tr>
+          <tr><td>D3.2 metadata schema</td><td>IURC and technical implementer review</td><td><span class="status-badge is-conditional">Prepared for consultation</span></td><td>Schema review and issue log.</td></tr>
+          <tr><td>Individual Index records</td><td>Authorised national validator</td><td><span class="status-badge is-conditional">Not submitted / pending</span></td><td>Completed record-level validation forms.</td></tr>
+          <tr><td>English master release</td><td>Authorised project governance body</td><td><span class="status-badge is-conditional">Not initiated</span></td><td>Formal decision after consultation issues are resolved.</td></tr>
+        </tbody></table></div>
+
+        <div class="table-block">
+          <h3>Consultation and contribution evidence</h3>
+          <p>Partner documents, consultation events and formal approval are kept apart. Only evidence present in the project package is recorded as received; missing meeting records or participant confirmations are not assumed.</p>
+          <div class="responsive-table"><table class="compact"><thead><tr><th>ID</th><th>Country / level</th><th>Evidence or consultation</th><th>Current status</th><th>How it is used</th></tr></thead><tbody>
+            <tr><td>CON-001</td><td>Four countries</td><td>D2.1 Comparative Mapping Report and national mappings</td><td>Available as project documentary evidence.</td><td>Supports concept-level scope and country questions; does not validate exact records.</td></tr>
+            <tr><td>CON-002</td><td>Greece</td><td>IEP consolidated WP3 feedback</td><td>Available.</td><td>Integrated into Core / Extension rationale and validation questions.</td></tr>
+            <tr><td>CON-003</td><td>Cyprus</td><td>WP3 partner feedback template</td><td>Available.</td><td>Integrated as thematic input; exact source fields remain pending.</td></tr>
+            <tr><td>CON-004</td><td>Finland</td><td>WP3 partner feedback template</td><td>Available.</td><td>Integrated as thematic input; local source and access fields remain pending.</td></tr>
+            <tr><td>CON-005</td><td>Romania</td><td>Record-level WP3 feedback</td><td>Not yet received.</td><td>All Romanian record fields remain pending national confirmation.</td></tr>
+            <tr><td>CON-006</td><td>Consortium</td><td>WP3 brainstorming and ideation session records</td><td>Minutes, attendance and decision records not yet supplied.</td><td>To be attached when available.</td></tr>
+            <tr><td>CON-007</td><td>National</td><td>Country consultations with 3–4 participants per country</td><td>Consultation records not yet supplied.</td><td>Participant, date, method, comments and disposition remain pending.</td></tr>
+            <tr><td>CON-008</td><td>EU level</td><td>Advisory-committee consultation</td><td>Consultation record not yet supplied.</td><td>Participant, date, comments and disposition remain pending.</td></tr>
+          </tbody></table></div>
+        </div>
+
+        <details class="table-details">
+          <summary><span class="ico" data-icon="pencil" aria-hidden="true"></span>What every consultation log entry records</summary>
+          <div class="responsive-table"><table class="compact"><thead><tr><th>Field</th><th>Required content</th></tr></thead><tbody>
+            <tr><td>Consultation ID</td><td>Persistent identifier.</td></tr>
+            <tr><td>Partner / organisation and role</td><td>Organisation plus participant name or authorised role.</td></tr>
+            <tr><td>Date and method</td><td>Meeting, workshop, written feedback or validation form.</td></tr>
+            <tr><td>Material reviewed</td><td>Exact section, matrix, concept or Index record.</td></tr>
+            <tr><td>Input received</td><td>Concise factual summary with evidence reference.</td></tr>
+            <tr><td>Disposition</td><td>Accepted, partially accepted, rejected or pending, with reason.</td></tr>
+            <tr><td>Change implemented</td><td>Exact report section, record field or no-change decision.</td></tr>
+            <tr><td>Status</td><td>Open, resolved or superseded.</td></tr>
+          </tbody></table></div>
+        </details>
+
+        <div class="prohibited-block pending-block"><h3><span class="ico" data-icon="clock" aria-hidden="true"></span>Still to be supplied by the partners</h3><ul><li>Named national validators and organisations.</li><li>Exact national source systems and authorities, where not yet supplied.</li><li>Country-specific calculation and access conditions.</li><li>Completed country consultation records.</li><li>Approved multilevel role assignments.</li><li>Consortium approval and formal sign-off.</li></ul></div>
+      </section>
+
+    </section>
+
+    <!-- ============================ PARTNERS ============================ -->
+    <section class="tab-page" id="partners" data-tab-page aria-labelledby="partners-title" hidden>
+      <div class="intro-wrap">
+        <header class="page-intro page-width">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#home" data-tab-link="home"><span class="ico" data-icon="home" aria-hidden="true"></span>Home</a><span aria-hidden="true">/</span><span>Partners</span></nav>
+          <span class="ico intro-ico" data-icon="users" aria-hidden="true"></span>
+          <p class="kicker">The EDUDATA consortium</p>
+          <h1 id="partners-title">Project partners</h1>
+          <p>EDUDATA brings together eleven organisations from Greece, Cyprus, Romania and Finland, together with a European network based in Belgium: universities, national education bodies, a regional school authority, research and innovation centres, and a school.</p>
+        </header>
+      </div>
+
+      <section class="page-width partners-section">
+        <div class="partner-filter" role="group" aria-label="Show partners by country" id="partnerFilter"></div>
+        <div id="partnerGroups"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-partners">
+      <div class="page-width">
+        <p class="footer-partners-title">Project partners</p>
+        <ul class="partner-logos" aria-label="Project partners (links open in a new tab)">
+          <li class="sq"><a href="https://ionio.gr/" target="_blank" rel="noopener noreferrer"><img src="assets/partners/iurc.png" alt="Ionian University Research Center" loading="lazy"></a></li>
+          <li class="wide"><a href="https://www.iep.edu.gr/" target="_blank" rel="noopener noreferrer"><img src="assets/partners/iep.png" alt="Institute of Educational Policy" loading="lazy"></a></li>
+          <li class="wide"><a href="https://cardet360.com/" target="_blank" rel="noopener noreferrer"><img src="assets/partners/cardet360.svg" alt="CARDET360" loading="lazy"></a></li>
+          <li class="sq"><a href="https://www.pi.ac.cy" target="_blank" rel="noopener noreferrer"><img src="assets/partners/cpi.png" alt="Cyprus Pedagogical Institute" loading="lazy"></a></li>
+          <li class=""><a href="https://www.innovade.eu/" target="_blank" rel="noopener noreferrer"><img src="assets/partners/innovade.png" alt="INNOVADE" loading="lazy"></a></li>
+          <li class="sq"><a href="https://www.upit.ro" target="_blank" rel="noopener noreferrer"><img src="assets/partners/unstpb-pitesti.png" alt="National University of Science and Technology POLITEHNICA Bucharest — Pitești University Centre" loading="lazy"></a></li>
+          <li class="sq"><a href="https://isjarges.ro/" target="_blank" rel="noopener noreferrer"><img src="assets/partners/isj-arges.png" alt="Argeș County School Inspectorate" loading="lazy"></a></li>
+          <li class="wide"><a href="https://www.jyu.fi/en" target="_blank" rel="noopener noreferrer"><img src="assets/partners/jyu.svg" alt="University of Jyväskylä" loading="lazy"></a></li>
+          <li class=""><a href="https://peda.net/konnevesi/ly0" target="_blank" rel="noopener noreferrer"><img src="assets/partners/lapunmaki.png" alt="Lapunmäen yhtenäiskoulu" loading="lazy"></a></li>
+          <li class="wide"><a href="https://all-digital.org/" target="_blank" rel="noopener noreferrer"><img src="assets/partners/all-digital.png" alt="ALL DIGITAL" loading="lazy"></a></li>
+        </ul>
+        <div class="eu-funding"><img src="assets/brand/eu-cofunded.png" alt="Co-funded by the European Union" width="712" height="149" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="page-width footer-grid"></div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script src="diagrams.js"></script>
+</body>
+</html>
