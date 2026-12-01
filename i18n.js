@@ -24,6 +24,24 @@
     'scenario.question':'Decision','scenario.evidence':'Minimum evidence','scenario.action':'Action',
     'scenario.outcomes':'Outcomes','scenario.safeguard':'Safeguard',
     'impl.evidence':'Evidence:',
+    'guide.chooseLevel':'Select the governance level','guide.chooseFamily':'Select what you want to decide',
+    'guide.levelFirst':'Select a governance level first.','guide.pending':'Your scenario-level combination will appear here.',
+    'guide.generated':'Generated combination','guide.pathText':'The same {n} stages apply to every combination. Move through them in order or select a stage.',
+    'guide.stagesLabel':'Six stages for {id}','guide.stageOf':'Stage {i} of {n}','guide.practice':'Minimum practice:',
+    'guide.state.current':'Current stage','guide.state.done':'Completed','guide.state.todo':'Not yet visited',
+    'guide.prev':'Previous','guide.next':'Next: {name}','guide.change':'Change selection','guide.restart':'Restart',
+    'guide.announce':'{id}, stage {i} of {n}: {name}',
+    'guide.purposeFor':'Purpose at {level}','guide.data':'Indicative required data','guide.framework':'Framework',
+    'guide.records':'Data Index records linked to {id}','guide.noRecords':'No Data Index record is linked to this combination yet.',
+    'guide.worked':'Worked example (D3.2)','guide.openRecord':'Open record {id} in the Data Index',
+    'guide.sources':'Indicative sources','guide.aggregation':'Aggregation','guide.coordination':'Proposed coordination',
+    'guide.safeguards':'Safeguards',
+    'guide.safeguardsCommon':'Safeguards remain common across all combinations so that educational purpose, lawfulness, minimisation, quality, comparability, privacy and human oversight are not lost when the scale of the decision changes.',
+    'guide.result':'Result','guide.followUp':'Follow-up','guide.level':'Governance level','guide.family':'Scenario','guide.combination':'Combination',
+    'guide.summary':'All sixteen combinations as text','guide.summaryFamilies':'Four scenario families','guide.summaryLevels':'Four governance levels',
+    'guide.summaryCommon':'Six common stages','guide.summaryIds':'Sixteen combination identifiers','guide.governanceAll':'Governance (all combinations):',
+    'guide.col.id':'ID','guide.col.purpose':'Purpose','guide.col.stage':'Stage',
+    'guide.openCombo':'Open {id}: {family}, {level}',
     'domain.Students':'Students','domain.Performance':'Performance','domain.Teachers':'Teachers',
     'domain.Infrastructure':'Infrastructure','domain.Cross-domain':'Cross-domain',
     'country.Common':'Common','country.Greece':'Greece','country.Cyprus':'Cyprus','country.Romania':'Romania',
@@ -120,7 +138,7 @@
   /* ---------------------------------------------------------------- page text */
   const SKIP=['script','style','svg','noscript','[data-i18n-skip]','.lang-switch','.draft-notice','.lang-note',
     '#principleList','#coreRows','#coreEvidenceRows','#extensionList','#fieldGroupList','#roleList','#aiClassList','#indexAiList',
-    '#partnerGroups','#partnerFilter','#implementationList','#scenarioNav','#scenarioDetail','#recordList',
+    '#partnerGroups','#partnerFilter','#implementationList','#scenarioNav','#scenarioDetail','#guideRoot','#guideSummary','#recordList',
     '#recordDetail','#resultCount','.dg-hint','.dg-pop','.dg-viewer','.dg-spot'].join(',');
   const TEXT_BLOCK=new Set(['H1','H2','H3','H4','H5','H6','P','LI','TD','TH','DT','DD','FIGCAPTION','CAPTION','LEGEND','OPTION','SUMMARY']);
   const INLINE=new Set(['SPAN','A','STRONG','EM','B','I','SMALL','CODE','LABEL','BUTTON','ABBR','SUP','SUB','MARK']);

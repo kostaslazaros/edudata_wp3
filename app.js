@@ -81,7 +81,6 @@
   const roleIcons=['userCheck','key','book','badge','chart','server','scale','tag'];
   const aiIcons=['book','chart','userCheck','alert','ban'];
   const implementationIcons=['pencil','badge','translate','rocket','refresh'];
-  const scenarioIcons={'SC-01':'users','SC-02':'server','SC-03':'graduation','SC-04':'access','SC-05':'sparkles'};
   const gateIcons=['target','filter','scale','users','lock','userCheck','alert','bot','access','archive'];
 
   /* ------------------------------------------------------------------ Routing (unchanged behaviour) */
@@ -239,44 +238,183 @@
     moveSubtabIndicator();
   }));
 
-  /* ------------------------------------------------------------------ Scenarios */
-  const scenarioNav=$('#scenarioNav');
-  const scenarioDetail=$('#scenarioDetail');
-  let scenarioId=data.scenarios[0].id;
+  /* ------------------------------------------------------------------ Decision guide (Decision Scenarios tab)
+     Level -> scenario family -> generated combination (e.g. DII-REG) -> six fixed stages.
+     Content comes only from data.guide (D3.1 v0.10 Tables 5, 12-29); nothing is generated beyond joining
+     the approved family and level texts. No data are sent or stored. */
   function replay(el,cls='swap'){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
-  function showScenario(id,{animate=true}={}){
-    const list=D().scenarios;
-    const item=list.find(s=>s.id===id)||list[0];
-    scenarioId=item.id;
-    $$('#scenarioNav button').forEach(button=>{
-      const active=button.dataset.id===item.id;
-      button.setAttribute('aria-selected',String(active));
-      button.tabIndex=active?0:-1;
+  const guideRoot=$('#guideRoot');
+  const guideSummary=$('#guideSummary');
+  const levelIcons={SCH:'school',REG:'pin',NAT:'landmark',EU:'globe'};
+  const familyIcons={TPD:'graduation',DII:'server',DIN:'access',AIT:'bot'};
+  const stageIcons=['target','database','search','userCheck','shield','badge'];
+  const guide={level:null,family:null,stage:0,reached:0};
+  const G=()=>D().guide;
+  const comboId=(f,l)=>`${f}-${l}`;
+  const findLevel=id=>G().levels.find(x=>x.id===id);
+  const findFamily=id=>G().families.find(x=>x.id===id);
+  const linkedRecords=id=>D().records.filter(r=>r.scenarios.includes(id));
+
+  function guideStageBody(i,fam,lev,id){
+    const g=G();
+    const list=items=>`<ul class="guide-list">${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    const block=(label,html,cls='')=>`<div class="guide-block ${cls}"><h4>${esc(label)}</h4>${html}</div>`;
+    switch(g.stages[i].id){
+      case 'purpose': return block(t('guide.purposeFor',{level:lev.name}),`<p class="guide-lead">${esc(lev.purpose)}</p>`);
+      case 'data': {
+        const recs=linkedRecords(id);
+        const ex=g.workedExample&&g.workedExample.families.includes(fam.id)?D().records.find(r=>r.id===g.workedExample.record):null;
+        return block(t('guide.data'),list(fam.data))+
+          block(t('guide.framework'),`<p>${esc(fam.framework)}</p>`)+
+          block(t('guide.records',{id}),recs.length?`<ul class="guide-records">${recs.map(r=>`<li><a href="#index-record-${esc(r.id)}"><span class="record-id">${esc(r.id)}</span>${esc(r.concept)}</a></li>`).join('')}</ul><p class="guide-note">${ico('info')}${esc(g.recordNote)}</p>`:`<p>${esc(t('guide.noRecords'))}</p>`)+
+          (ex?block(t('guide.worked'),`<p>${esc(g.workedExample.text)}</p><p>${esc(g.workedExample.levelNote)}</p><p><a href="#index-record-${esc(ex.id)}">${esc(t('guide.openRecord',{id:ex.id}))}</a></p>`,'guide-example'):'');
+      }
+      case 'sources': return `<p class="guide-callout">${ico('alert')}<span>${esc(g.sourcesNote)}</span></p>`+
+          block(t('guide.sources'),list(fam.sources))+
+          block(t('guide.aggregation'),`<p>${esc(lev.aggregation)}</p>`,lev.id==='SCH'?'':'guide-emph');
+      case 'governance': return block(t('guide.coordination'),`<p class="guide-lead">${esc(lev.coordination)}</p>`)+
+          `<p class="guide-callout">${ico('alert')}<span>${esc(g.confirm)}</span></p>`;
+      case 'safeguards': return block(t('guide.safeguards'),`<ul class="guide-list guide-checks">${g.safeguards.map(x=>`<li>${ico('shieldCheck')}<span>${esc(x)}</span></li>`).join('')}</ul>`)+
+          `<p class="guide-note">${ico('info')}${esc(t('guide.safeguardsCommon'))}</p>`;
+      case 'decision': return block(t('guide.result'),`<p class="guide-lead">${esc(fam.result)}</p>`)+
+          block(t('guide.followUp'),`<p>${esc(g.followUp)}</p>`)+
+          `<p class="guide-authority">${ico('landmark')}<strong>${esc(g.finalAuthority)}</strong></p>`+
+          `<dl class="guide-recap"><div><dt>${esc(t('guide.level'))}</dt><dd>${esc(lev.name)} (${esc(lev.id)})</dd></div><div><dt>${esc(t('guide.family'))}</dt><dd>${esc(fam.name)} (${esc(fam.id)})</dd></div><div><dt>${esc(t('guide.combination'))}</dt><dd>${esc(id)}</dd></div></dl>`;
+    }
+    return '';
+  }
+
+  function renderGuide({focus=null,announce=false}={}){
+    if(!guideRoot) return;
+    const g=G();
+    const lev=findLevel(guide.level), fam=findFamily(guide.family);
+    const id=lev&&fam?comboId(fam.id,lev.id):'';
+    const option=(group,item,icons,checked,disabled)=>`<label class="guide-option">
+        <input type="radio" name="guide-${group}" value="${esc(item.id)}"${checked?' checked':''}${disabled?' disabled':''}>
+        <span class="guide-option-box">${ico(icons[item.id]||'signpost','guide-option-ico')}<span><b>${esc(item.name)}</b><small>${esc(item.id)}</small></span></span></label>`;
+    const choose=`<div class="guide-tree">
+      <fieldset class="guide-choice${lev?' is-done':''}">
+        <legend><span class="guide-no" aria-hidden="true">${lev?svg('checkCircle'):'1'}</span>${esc(t('guide.chooseLevel'))}</legend>
+        <div class="guide-options">${g.levels.map(l=>option('level',l,levelIcons,l.id===guide.level,false)).join('')}</div>
+      </fieldset>
+      <fieldset class="guide-choice${fam?' is-done':''}"${lev?'':' disabled'}>
+        <legend><span class="guide-no" aria-hidden="true">${fam?svg('checkCircle'):'2'}</span>${esc(t('guide.chooseFamily'))}</legend>
+        ${lev?'':`<p class="guide-hint">${esc(t('guide.levelFirst'))}</p>`}
+        <div class="guide-options">${g.families.map(f=>option('family',f,familyIcons,f.id===guide.family,!lev)).join('')}</div>
+      </fieldset>
+      <div class="guide-branch${id?' is-ready':''}" role="status">${id?`
+        <p class="guide-branch-label">${esc(t('guide.generated'))}</p>
+        <p class="guide-path"><span>${ico(levelIcons[lev.id])}${esc(lev.name)}</span><span class="guide-arrow" aria-hidden="true">${svg('arrow')}</span><span>${ico(familyIcons[fam.id])}${esc(fam.name)}</span><span class="guide-arrow" aria-hidden="true">${svg('arrow')}</span><strong class="guide-id">${esc(id)}</strong></p>
+        <p class="guide-branch-text">${esc(t('guide.pathText',{n:g.stages.length}))}</p>`
+        :`<p class="guide-branch-empty">${ico('signpost')}${esc(t('guide.pending'))}</p>`}</div>
+    </div>`;
+    let journey='';
+    if(id){
+      const s=guide.stage, n=g.stages.length, stage=g.stages[s];
+      const state=i=>i===s?'current':(i<=guide.reached?'done':'todo');
+      const steps=g.stages.map((st,i)=>`<li class="is-${state(i)}"><button type="button" data-stage="${i}"${i===s?' aria-current="step"':''}>
+          <span class="guide-dot" aria-hidden="true">${state(i)==='done'?svg('checkCircle'):i+1}</span>
+          <span class="guide-step-name">${esc(st.name)}</span>
+          <span class="guide-step-state">${esc(t('guide.state.'+state(i)))}</span></button></li>`).join('');
+      journey=`<div class="guide-journey">
+        <nav class="guide-stepper" aria-label="${esc(t('guide.stagesLabel',{id}))}"><ol>${steps}</ol></nav>
+        <section class="guide-stage" aria-labelledby="guide-stage-title">
+          <p class="guide-stage-meta"><span class="guide-id">${esc(id)}</span>${esc(t('guide.stageOf',{i:s+1,n}))}</p>
+          <h3 id="guide-stage-title" tabindex="-1">${ico(stageIcons[s]||'signpost','guide-stage-ico')}${esc(stage.name)}</h3>
+          <p class="guide-practice"><strong>${esc(t('guide.practice'))}</strong> ${esc(stage.practice)}</p>
+          <div class="guide-stage-body">${guideStageBody(s,fam,lev,id)}</div>
+          <div class="guide-controls">
+            <button type="button" class="button secondary" data-guide="prev"${s===0?' disabled':''}><span class="ico guide-back" aria-hidden="true">${svg('arrow')}</span>${esc(t('guide.prev'))}</button>
+            ${s<n-1?`<button type="button" class="button primary" data-guide="next">${esc(t('guide.next',{name:g.stages[s+1].name}))}${ico('arrow')}</button>`:''}
+            <span class="guide-controls-aside">
+              <button type="button" class="guide-link" data-guide="change">${ico('pencil')}${esc(t('guide.change'))}</button>
+              <button type="button" class="guide-link" data-guide="restart">${ico('refresh')}${esc(t('guide.restart'))}</button>
+            </span>
+          </div>
+          <p class="visually-hidden" aria-live="polite">${announce?esc(t('guide.announce',{id,i:s+1,n,name:stage.name})):''}</p>
+        </section>
+      </div>`;
+    }
+    guideRoot.innerHTML=choose+journey;
+    if(focus) (typeof focus==='string'?$(focus,guideRoot):focus)?.focus({preventScroll:false});
+  }
+
+  function setGuideStage(i,focus){
+    const n=G().stages.length;
+    guide.stage=Math.max(0,Math.min(n-1,i));
+    guide.reached=Math.max(guide.reached,guide.stage);
+    renderGuide({focus,announce:true});
+    if(guideRoot.querySelector('.guide-stage-body')) replay($('.guide-stage',guideRoot));
+  }
+  function setGuideCombination(level,family){
+    const changed=level!==guide.level||family!==guide.family;
+    guide.level=level;guide.family=family;
+    if(changed){guide.stage=0;guide.reached=0;}
+  }
+
+  if(guideRoot){
+    guideRoot.addEventListener('change',event=>{
+      const input=event.target.closest('input[type=radio]');if(!input)return;
+      if(input.name==='guide-level') setGuideCombination(input.value,guide.family);
+      else setGuideCombination(guide.level,input.value);
+      renderGuide({focus:`input[name="${input.name}"][value="${CSS.escape(input.value)}"]`});
     });
-    scenarioDetail.innerHTML=`
-      <div class="scenario-head">${ico(scenarioIcons[item.id]||'signpost','scenario-ico')}<span>${esc(item.id)}</span></div>
-      <h2>${esc(item.title)}</h2>
-      <p class="scenario-intro">${esc(item.intro)}</p>
-      <div class="detail-row"><strong>${ico('target')}${esc(t('scenario.question'))}</strong><p>${esc(item.question)}</p></div>
-      <div class="detail-row"><strong>${ico('database')}${esc(t('scenario.evidence'))}</strong><p>${esc(item.evidence)}</p></div>
-      <div class="detail-row"><strong>${ico('zap')}${esc(t('scenario.action'))}</strong><p>${esc(item.action)}</p></div>
-      <div class="detail-row"><strong>${ico('trend')}${esc(t('scenario.outcomes'))}</strong><p>${esc(item.outcomes)}</p></div>
-      <div class="detail-row boundary"><strong>${ico('shield')}${esc(t('scenario.safeguard'))}</strong><p>${esc(item.safeguard)}</p></div>`;
-    if(animate) replay(scenarioDetail);
+    guideRoot.addEventListener('click',event=>{
+      const step=event.target.closest('[data-stage]');
+      if(step){setGuideStage(Number(step.dataset.stage),`[data-stage="${step.dataset.stage}"]`);return;}
+      const action=event.target.closest('[data-guide]');if(!action)return;
+      const n=G().stages.length;
+      if(action.dataset.guide==='prev') setGuideStage(guide.stage-1,guide.stage-1>0?'[data-guide="prev"]':'[data-guide="next"]');
+      else if(action.dataset.guide==='next') setGuideStage(guide.stage+1,guide.stage+1<n-1?'[data-guide="next"]':'#guide-stage-title');
+      else if(action.dataset.guide==='change'){
+        const target=$('input[name="guide-level"]:checked',guideRoot)||$('input[name="guide-level"]',guideRoot);
+        target.closest('.guide-tree').scrollIntoView({block:'start',behavior:reducedMotion.matches?'auto':'smooth'});
+        target.focus({preventScroll:true});
+      }else if(action.dataset.guide==='restart'){
+        guide.level=guide.family=null;guide.stage=guide.reached=0;
+        renderGuide({focus:'input[name="guide-level"]'});
+        $('.guide-tree',guideRoot).scrollIntoView({block:'start',behavior:reducedMotion.matches?'auto':'smooth'});
+      }
+    });
   }
-  function renderScenarioNav(){
-    scenarioNav.innerHTML=D().scenarios.map(item=>`<button type="button" role="tab" data-id="${esc(item.id)}" aria-selected="${item.id===scenarioId}" tabindex="${item.id===scenarioId?0:-1}">${ico(scenarioIcons[item.id]||'signpost','nav-ico')}<span><b>${esc(item.id)}</b>${esc(item.title)}</span></button>`).join('');
+
+  /* Non-interactive textual fallback: the same content as D3.1 Tables 12, 13 and 5 */
+  function renderGuideSummary(){
+    if(!guideSummary) return;
+    const g=G();
+    const table=(head,rows)=>`<div class="responsive-table"><table><thead><tr>${head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    guideSummary.innerHTML=`<summary>${ico('file')}${esc(t('guide.summary'))}</summary>
+      <p>${esc(g.combinationRule)}</p>
+      <h3>${esc(t('guide.summaryFamilies'))}</h3>
+      ${table([t('guide.col.id'),t('guide.family'),t('guide.data'),t('guide.sources'),t('guide.framework'),t('guide.result')],
+        g.families.map(f=>[esc(f.id),esc(f.name),esc(f.data.join('; ')),`${esc(g.sourcesNote)} ${esc(f.sources.join('; '))}`,esc(f.framework),esc(f.result)]))}
+      <h3>${esc(t('guide.summaryLevels'))}</h3>
+      ${table([t('guide.col.id'),t('guide.level'),t('guide.col.purpose'),t('guide.coordination'),t('guide.aggregation')],
+        g.levels.map(l=>[esc(l.id),esc(l.name),esc(l.purpose),esc(l.coordination),esc(l.aggregation)]))}
+      <h3>${esc(t('guide.summaryCommon'))}</h3>
+      ${table([t('guide.col.stage'),t('guide.practice')],g.stages.map((s,i)=>[`${i+1}. ${esc(s.name)}`,esc(s.practice)]))}
+      <p><strong>${esc(t('guide.governanceAll'))}</strong> ${esc(g.confirm)}</p>
+      <p><strong>${esc(t('guide.safeguards'))}:</strong> ${esc(g.safeguards.join('; '))}.</p>
+      <p><strong>${esc(t('guide.followUp'))}:</strong> ${esc(g.followUp)} ${esc(g.finalAuthority)}</p>
+      <h3>${esc(t('guide.summaryIds'))}</h3>
+      <ul class="guide-id-list">${g.families.map(f=>`<li><span>${esc(f.name)}</span>${g.levels.map(l=>{const id=comboId(f.id,l.id);return `<a href="#scenarios-guide-${id}" aria-label="${esc(t('guide.openCombo',{id,family:f.name,level:l.name}))}">${id}</a>`;}).join('')}</li>`).join('')}</ul>`;
   }
-  renderScenarioNav();
-  scenarioNav.addEventListener('click',event=>{const button=event.target.closest('button[data-id]');if(button)showScenario(button.dataset.id)});
-  scenarioNav.addEventListener('keydown',event=>{
-    if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(event.key))return;
-    event.preventDefault();
-    const buttons=$$('button',scenarioNav);const current=buttons.indexOf(document.activeElement);
-    const direction=['ArrowDown','ArrowRight'].includes(event.key)?1:-1;
-    const next=buttons[(current+direction+buttons.length)%buttons.length];next.focus();showScenario(next.dataset.id);
-  });
-  showScenario(scenarioId);
+
+  /* Deep link: #scenarios-guide-DII-REG opens the guide with that combination preselected */
+  function applyGuideHash(){
+    const m=/^#scenarios-guide-([A-Z]+)-([A-Z]+)$/.exec(location.hash);
+    if(!m||!findFamily(m[1])||!findLevel(m[2])) return;
+    setGuideCombination(m[2],m[1]); // keeps the current stage if this combination is already open (e.g. browser Back)
+    renderGuide();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      $('#scenarios-guide')?.scrollIntoView({block:'start'});
+      $('#guide-stage-title')?.focus({preventScroll:true});
+    }));
+  }
+  renderGuide();
+  renderGuideSummary();
+  applyGuideHash();
+  window.addEventListener('hashchange',applyGuideHash);
 
   /* ------------------------------------------------------------------ Data Index browser */
   const domainFilter=$('#domainFilter');
@@ -334,7 +472,7 @@
         <div><dt>${ico(domainIcons[record.domain]||'layers')}${esc(t('record.domain'))}</dt><dd>${esc(lbl('domain',record.domain))}</dd></div>
         <div><dt>${ico('database')}${esc(t('record.source'))}</dt><dd>${esc(record.source)}</dd></div>
         <div><dt>${ico('info')}${esc(t('record.availability'))}</dt><dd>${esc(record.availability)}</dd></div>
-        <div><dt>${ico('link')}${esc(t('record.scenarios'))}</dt><dd>${record.scenarios.map(esc).join(', ')}</dd></div>
+        <div><dt>${ico('link')}${esc(t('record.scenarios'))}</dt><dd class="scenario-links">${record.scenarios.map(id=>`<a href="#scenarios-guide-${esc(id)}">${esc(id)}</a>`).join(', ')}</dd></div>
         <div><dt>${ico('sparkles')}${esc(t('record.ai'))}</dt><dd>${esc(record.ai)}</dd></div>
         <div><dt>${ico('lock')}${esc(t('record.governance'))}</dt><dd>${esc(record.governance)}</dd></div>
         <div><dt>${ico('eye')}${esc(t('record.note'))}</dt><dd>${esc(record.note)}</dd></div>
@@ -367,10 +505,24 @@
   $('#recordList').addEventListener('click',event=>{const button=event.target.closest('[data-record]');if(!button)return;selectedId=button.dataset.record;renderRecords();$(`[data-record="${CSS.escape(selectedId)}"]`)?.focus()});
   renderRecords();
 
+  /* Deep link from the decision guide: #index-record-<ID> selects that record (filters are cleared only if they hide it) */
+  function applyRecordHash(){
+    const m=/^#index-record-(EDU-[A-Z0-9-]+)$/.exec(location.hash);
+    if(!m||!data.records.some(r=>r.id===m[1])) return;
+    if(!filteredRecords().some(r=>r.id===m[1])){$('#recordSearch').value='';[domainFilter,countryFilter,scopeFilter,levelFilter].forEach(el=>{if(el)el.value='';});}
+    selectedId=m[1];renderRecords();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      $('#recordDetail')?.scrollIntoView({block:'start'});
+      $(`[data-record="${CSS.escape(selectedId)}"]`)?.focus({preventScroll:true});
+    }));
+  }
+  applyRecordHash();
+  window.addEventListener('hashchange',applyRecordHash);
+
   /* ------------------------------------------------------------------ Language change: re-render everything data-driven */
   I18N.onChange(()=>{
     renderStatic();
-    renderScenarioNav();showScenario(scenarioId,{animate:false});
+    renderGuide();renderGuideSummary();
     renderFilters();
     lastRenderedId=selectedId;renderRecords();
     hydrateIcons();
