@@ -151,7 +151,41 @@
     "guide.col.id": "Tunnus",
     "guide.col.purpose": "Tarkoitus",
     "guide.col.stage": "Vaihe",
-    "guide.openCombo": "Avaa {id}: {family}, {level}"
+    "guide.openCombo": "Avaa {id}: {family}, {level}",
+    "guide.routeLegend": "Mitä haluat tehdä?",
+    "guide.routeChange": "Takaisin reitin valintaan",
+    "guide.workedLabel": "Esimerkit",
+    "guide.c.start": "Aloita kuusi vaihetta",
+    "guide.c.local": "Käyttäjän määrittämä päätös",
+    "guide.c.untitled": "Nimetön päätös",
+    "guide.c.levelMissing": "Tiedonhallinnan tasoa ei ole valittu",
+    "guide.c.stagesLabel": "Päätöksesi kuusi vaihetta",
+    "guide.c.announce": "Päätöksesi, vaihe {i}/{n}: {name}",
+    "guide.c.changeLevel": "Muuta tiedonhallinnan tasoa",
+    "guide.c.restartConfirm": "Aloitetaanko alusta ja poistetaanko kaikki tähän päätökseen kirjaamasi tiedot? Toimintoa ei voi perua.",
+    "guide.c.notRecorded": "Ei kirjattu",
+    "guide.c.choose": "Valitse tila",
+    "guide.c.source": "Lähde {n}",
+    "guide.c.addSource": "Lisää lähde",
+    "guide.c.removeSource": "Poista lähde {n}",
+    "guide.c.noSources": "Lähdettä ei ole vielä kirjattu.",
+    "guide.c.search": "Hae Tietoindeksistä",
+    "guide.c.searchHint": "Kirjoita käsite, tunnus tai hakusana. Mitään ei ehdoteta automaattisesti.",
+    "guide.c.noResults": "Hakua vastaavaa tietuetta ei löytynyt. Jos sopivaa tietuetta ei ole, kirjaa alle näyttöaukko.",
+    "guide.c.addShort": "Lisää tähän päätökseen",
+    "guide.c.add": "Lisää {id} tähän päätökseen",
+    "guide.c.added": "Lisätty",
+    "guide.c.remove": "Poista {id}",
+    "guide.c.selected": "Valitut tietueet",
+    "guide.c.noneSelected": "Tietoindeksin tietuetta ei ole valittu.",
+    "guide.c.openIndex": "Avaa {id} Tietoindeksissä",
+    "guide.c.statusFor": "Tila: {name}",
+    "guide.c.reason": "{field}: {state}",
+    "guide.c.because": "Perusteet:",
+    "guide.c.gapRecorded": "Näyttöaukko kirjattu",
+    "guide.c.noSourceRecorded": "Lähdettä tai Tietoindeksin tietuetta ei ole kirjattu",
+    "guide.c.readyReason": "Kaikki oppaan tarkistamat kohdat on kirjattu ja merkitty vahvistetuiksi.",
+    "guide.c.print": "Tulosta / tallenna PDF-tiedostona"
   },
   "html": {
     "h1jele5i": "Siirry sisältöön",
@@ -727,11 +761,9 @@
     "h1aubbrz": "Olennainen muutos julkisiin metatietoihin",
     "hxyvdk5": "Kansallinen validoija ja IURC",
     "hmf5v3g": "Muutospyyntö, näyttö ja julkaisutiedot.",
-    "h1l9yy3f": "Versio 0.9 · Englanninkielinen validointiversio ennen lopullista versiota · 29. marraskuuta 2026",
     "h1ho36yy": "Tarkoitus, periaatteet, suunnittelun perusta, monitasoinen tiedonhallinta ja tietovirrat, päätöksentekosykli, näyttömalli, vertailtavuus, tietosuoja ja tekoäly, skenaariot, toimeenpano sekä liitteet A–H, mukaan lukien monitasoinen tiedonhallinnan matriisi, kuulemisia koskeva näyttö, hyväksyntävalmius ja yhteisen ytimen maakohtainen näyttömatriisi.",
     "h19cx09j": "Metatietoskeema tiedonhallinnan tasojen kenttineen, sisäänotto- ja julkaisusäännöt, mallin 1.0 tietosisältö, neljätoista täydellistä validointia edeltävää tietuetta, tiedonhallinta, laatu ja tekoälyluokat, interaktiivisen indeksin määrittely, validointi ja ylläpito sekä liitteet A–E, mukaan lukien tietuekohtainen kansallinen validointilomake.",
     "hs8q5o9": "<span><strong>Raporttien tila:</strong> valmiit englanninkieliset perusversiot, jotka on laadittu kumppanien ja kansallisten tahojen jäsenneltyä validointia varten. Konsortio ei ole vielä hyväksynyt niitä, eikä yhtäkään tietuetta ole vielä validoitu kansallisesti. Ehdotetut tiedonhallinnan vastuut, maakohtainen näyttö ja tietuekohtaiset vahvistukset näkyvät keskeneräisinä, kunnes valtuutettu näyttö on toimitettu.</span>",
-    "hwix1hl": "Englanninkieliset raportit ennen lopullista versiota (versio 0.9) ovat lähtökohta sopimuksen mukaisen kokonaisuuden muille osille. Kumppanien validoinnin ja virallisen hyväksynnän jälkeen niistä tulee hyväksytty englanninkielinen perusversio. Määritelmiä hallitaan käännösvaiheessa, jotta kaikki kieliversiot vastaavat toisiaan. Kumppanin vaikenemista ei pidetä hyväksyntänä.",
     "h1lfpl2z": "Hyväksyntä ja valmius",
     "h13wktw7": "Missä vaiheessa kukin osa on",
     "hfcth6g": "”Valmisteltu” tarkoittaa, että IURC on laatinut englanninkielisen validointiaineiston. Se ei tarkoita, että vastuussa oleva kumppani tai hallintoelin olisi hyväksynyt sen.",
@@ -827,16 +859,19 @@
     "h1867cvb": "Hyväksytty monitasoinen roolien jako.",
     "h1qkt0c8": "Konsortion hyväksyntä ja virallinen vahvistus.",
     "h1v10yir": "Vuorovaikutteinen päätösopas",
-    "h17vsdz2": "Valitse tiedonhallinnan taso ja päätösskenaario ja etene sitten kuuden kiinteän vaiheen läpi: Tarkoitus, Tiedot, Lähteet, Tiedonhallinta, Suojatoimet ja Päätös. Eteneminen on ohjattu ammatillinen prosessi, ei automaattinen päätös eikä chatbotin vastaus.",
-    "hp8xxt4": "Neljä skenaariota × neljä tasoa · kuusi vaihetta",
-    "hw6wxcj": "Valitse taso ja päätös",
-    "h1cpb81d": "Kuusitoista yhdistelmää muodostuu neljästä skenaarioryhmästä × neljästä tiedonhallinnan tasosta. Ne ovat havainnollisia esimerkkejä, eivät kuuttatoista erillistä tiedonhallintamallia. Sisältö perustuu D3.1:n versioon 0.10, joka on englanninkielinen validointia edeltävä kopio.",
     "h1pm2a1n": "Lue ennen oppaan käyttöä",
     "h1m2de6w": "Lähteet ovat suuntaa antavia. Tämä verkkosivusto ei vahvista käyttöoikeuksia.",
     "hw68c6z": "Koulutason yläpuolella tarvitaan asianmukaisesti koostettuja tietoja.",
     "h13ogv28": "Vastuut, käyttöoikeudet ja vastuu tietojen validoinnista on vahvistettava.",
     "h1cwiy3h": "Lopullisen päätöksen tekee toimivaltainen viranomainen. Opas ei tuota automaattista hallinnollista päätöstä.",
-    "hm10wqg": "Verkkosivusto ei ole yhteydessä kansallisiin tietojärjestelmiin eikä kerää tai käsittele henkilötietoja. Skenaarioiden sisällön kansallinen validointi on kesken."
+    "hm10wqg": "Verkkosivusto ei ole yhteydessä kansallisiin tietojärjestelmiin eikä kerää tai käsittele henkilötietoja. Skenaarioiden sisällön kansallinen validointi on kesken.",
+    "hfweznj": "Tutustu esimerkkiin tai määritä jokin muu koulutuksen tietoja koskeva päätös. Kummassakin reitissä valitset ensin tiedonhallinnan tason ja etenet sitten kuuden kiinteän vaiheen läpi: Tarkoitus, Tiedot, Lähteet, Tiedonhallinta, Suojatoimet ja Päätös. Eteneminen on ohjattu ammatillinen prosessi, ei automaattinen päätös eikä chatbotin vastaus.",
+    "h1961fef": "Kaksi aloitusreittiä · kuusi vaihetta",
+    "h1ks84tb": "Valitse, miten aloitat",
+    "hxlwptr": "Neljän skenaarioryhmän × neljän tiedonhallinnan tason kuusitoista yhdistelmää ovat tarkistettuja esimerkkejä. Ne havainnollistavat yleistä menetelmää eivätkä rajaa päätöksiä, joita menetelmällä voidaan tarkastella. Sisältö perustuu D3.1:n versioon 0.11, joka on englanninkielinen validointia edeltävä kopio.",
+    "h1forgxy": "Kun määrität muun päätöksen, käytä vain yleisiä kuvauksia. Merkintäsi säilyvät vain tässä selaimen välilehdessä, eikä niitä tallenneta tai lähetetä minnekään.",
+    "ht8rml": "Versio 0.11 · Englanninkielinen validointiversio ennen lopullista versiota · 1. joulukuuta 2026",
+    "hutqgp2": "Englanninkieliset raportit ennen lopullista versiota (versio 0.11) ovat lähtökohta sopimuksen mukaisen kokonaisuuden muille osille. Kumppanien validoinnin ja virallisen hyväksynnän jälkeen niistä tulee hyväksytty englanninkielinen perusversio. Määritelmiä hallitaan käännösvaiheessa, jotta kaikki kieliversiot vastaavat toisiaan. Kumppanin vaikenemista ei pidetä hyväksyntänä."
   },
   "attr": {
     "h12abj4a": "EDUDATA-etusivu",
@@ -1968,6 +2003,291 @@
       "workedExample": {
         "text": "Oppijoiden käytettävissä olevien toimivien laitteiden saatavuus säilytetään täydellisenä esimerkkinä, koska se tukee suoraan vuorovaikutteisen prototyypin skenaarioita, jotka koskevat investointeja digitaaliseen infrastruktuuriin ja digitaalista osallisuutta kaikilla neljällä tiedonhallinnan tasolla.",
         "levelNote": "Sama laitteiden saatavuutta koskeva tietue voi tukea koulun korjauspäätöstä, alueellista koordinointia, kansallista investointisuunnittelua tai eurooppalaista vertailua vain, jos koostaminen, määritelmä ja laatu sopivat kyseiselle tasolle."
+      },
+      "custom": {
+        "routes": {
+          "example": {
+            "name": "Tutustu esimerkkiin",
+            "text": "Käytä jotakin tarkistetuista EDUDATA-esimerkeistä nähdäksesi, miten kuusivaiheista menetelmää sovelletaan koulu-, alue-, kansallisella tai eurooppalaisella tasolla."
+          },
+          "custom": {
+            "name": "Määritä muu päätös",
+            "text": "Sovella samaa kuusivaiheista menetelmää johonkin toiseen koulutuksen tietoja koskevaan kysymykseen, jota esimerkit eivät kata."
+          }
+        },
+        "workedRule": "Kuusitoista yhdistelmää ovat esimerkkejä, jotka muodostuvat neljästä skenaarioryhmästä × neljästä tiedonhallinnan tasosta. Ne havainnollistavat yleistä menetelmää eivätkä rajaa päätöksiä, joita menetelmällä voidaan tarkastella.",
+        "boundary": "Käyttäjän määrittämä päätös on yleisen EDUDATA-menetelmän paikallinen sovellus. Se ei ole hyväksytty skenaario, sitä ei lisätä viralliseen skenaariokirjastoon, sitä ei ole validoitu kansallisesti, se ei ole hyväksytty lähdekartoitus eikä se ole hallinnollinen päätös tai oikeudellinen tai vaatimustenmukaisuutta koskeva hyväksyntä.",
+        "privacy": "Käytä vain yleisiä kuvauksia ja metatietoja. Älä kirjaa oppijoiden tai opettajien nimiä, henkilötunnisteita, erityisiin henkilötietoryhmiin kuuluvia tietoja, tunnistetietoja, tietoturvaan liittyviä toiminnallisia tietoja tai oppijoita tai opettajia koskevia raakatietoja.",
+        "memory": "Merkintäsi säilyvät vain tässä selaimen välilehdessä. Niitä ei tallenneta tai lähetetä minnekään, ja ne häviävät, kun sivu suljetaan tai ladataan uudelleen. Säilytä Päätöskirjaus valitsemalla Tulosta / tallenna PDF-tiedostona.",
+        "definitionTitle": "Määritä päätös",
+        "definitionText": "Kuvaa koulutusta koskeva päätös, valitse tiedonhallinnan taso ja nimeä päätöksestä vastaava taho. Opas avaa tyhjän kuusivaiheisen päätöskirjauksen; se ei keksi skenaarion sisältöä eikä lopputulosta.",
+        "fields": {
+          "title": {
+            "label": "Päätöksen nimi",
+            "hint": "Lyhyt yleinen nimi päätökselle."
+          },
+          "question": {
+            "label": "Mistä on päätettävä?",
+            "hint": "Muotoile päätöskysymys."
+          },
+          "problem": {
+            "label": "Mihin koulutukselliseen ongelmaan tai tarpeeseen päätös vastaa?"
+          },
+          "level": {
+            "label": "Tiedonhallinnan taso"
+          },
+          "owner": {
+            "label": "Kenen odotetaan vastaavan päätöksestä?",
+            "hint": "Rooli tai toimija, ei henkilön nimi."
+          },
+          "action": {
+            "label": "Mikä koulutuksellinen tai poliittinen toimenpide päätöksestä voisi seurata?"
+          },
+          "users": {
+            "label": "Tuloksen aiotut käyttäjät",
+            "hint": "Rooleja tai ryhmiä, esimerkiksi koulun johtoryhmä tai alueellinen suunnitteluyksikkö."
+          },
+          "concepts": {
+            "label": "Tarvittavat vähimmäistietokäsitteet",
+            "hint": "Luettele vain käsitteet, joita päätös todella edellyttää."
+          },
+          "population": {
+            "label": "Kohdejoukko"
+          },
+          "unit": {
+            "label": "Havaintoyksikkö",
+            "hint": "Esimerkiksi koulu, opetusryhmä, alue tai maa."
+          },
+          "granularity": {
+            "label": "Tarvittava tarkkuustaso"
+          },
+          "period": {
+            "label": "Viiteajanjakso"
+          },
+          "aggregated": {
+            "label": "Riittävätkö koostetut tiedot?"
+          },
+          "framework": {
+            "label": "Asiaan liittyvä koulutuksellinen tai poliittinen viitekehys"
+          },
+          "gapDetails": {
+            "label": "Kuvaa näyttöaukko",
+            "hint": "Mikä käsite puuttuu Indeksistä ja mitä tarvittaisiin."
+          },
+          "controller": {
+            "label": "Tietojen omistaja tai rekisterinpitäjä"
+          },
+          "steward": {
+            "label": "Tietovastaava"
+          },
+          "validator": {
+            "label": "Lähteen validoija"
+          },
+          "authorised": {
+            "label": "Valtuutetut käyttäjät"
+          },
+          "authority": {
+            "label": "Lopullisesta päätöksestä vastaava toimivaltainen viranomainen"
+          },
+          "approval": {
+            "label": "Tarvittava hyväksyntä tai eskalointireitti"
+          },
+          "indicators": {
+            "label": "Seurantaindikaattorit"
+          },
+          "reviewDate": {
+            "label": "Arviointipäivä"
+          },
+          "conditions": {
+            "label": "Avoimet ehdot",
+            "hint": "Kaikki, mikä on vielä vahvistettava ennen kuin toimivaltainen viranomainen voi käsitellä asian."
+          }
+        },
+        "stages": {
+          "purpose": {
+            "guidance": "Päätöksellä tulee olla selkeä koulutuksellinen tarkoitus ja realistinen toimenpide, joka voisi seurata.",
+            "missing": "Päätöskysymystä ja päätöksestä vastaavaa tahoa ei ole vielä määritetty. Kirjaa ne; opas ei täytä niitä puolestasi."
+          },
+          "data": {
+            "principle": "Käytä vain sitä vähimmäistietoa, joka on tarpeen kuvattua päätöstä varten.",
+            "note": "Opas ei suosittele tietoaineistoja. Jokainen luettelemasi käsite on oma merkintäsi, ei vahvistettu tosiasia."
+          },
+          "sources": {
+            "warning": "Lähteen mainitseminen ei vahvista käyttöoikeuksia eikä anna lupaa sen käyttöön.",
+            "sourceFields": {
+              "name": "Lähteen nimi",
+              "type": "Lähteen tyyppi",
+              "organisation": "Vastuuorganisaatio tai -viranomainen",
+              "access": "Onko pääsy vahvistettu?",
+              "availability": "Saatavuuden tila",
+              "update": "Päivitystiheys",
+              "quality": "Tunnetut laatuun liittyvät rajoitukset",
+              "comparability": "Tunnetut vertailtavuuteen liittyvät rajoitukset"
+            },
+            "indexTitle": "Tietoindeksin tietueet (metatietohaku)",
+            "indexText": "Hae Tietoindeksistä ja valitse tietueet, jotka voivat olla merkityksellisiä. Kyse on vain metatietohausta, ei pääsystä taustalla oleviin tietoihin.",
+            "indexNotes": [
+              "Esimerkkien linkitykset ovat havainnollistavia, eivät kattavia.",
+              "Tietueen valitseminen ei vahvista pääsyä eikä anna lupaa tietojen käsittelyyn.",
+              "Tietue voi tukea muuta päätöstä vasta, kun sen merkityksellisyys ja ehdot on tarkistettu kyseisen päätöksen kannalta."
+            ],
+            "relevance": "Onko merkityksellisyys ja ehdot tarkistettu tämän päätöksen kannalta?",
+            "gap": "Tarvittavalle käsitteelle ei ole sopivaa Tietoindeksin tietuetta",
+            "gapNote": "Kirjaa näyttöaukko sen sijaan, että korvaisit sen asiaan liittymättömällä lähteellä."
+          },
+          "governance": {
+            "warning": "Verkkosivusto ei määritä oikeudellista tai hallinnollista toimivaltaa. Toimivaltaisen organisaation on vahvistettava vastuut ja käyttöoikeudet.",
+            "hint": "Nimeä rooleja tai toimijoita, ei yksittäisiä henkilöitä."
+          },
+          "safeguards": {
+            "items": [
+              {
+                "name": "Selkeä koulutuksellinen tarkoitus"
+              },
+              {
+                "name": "Lainmukaisuus ja tietojen minimointi"
+              },
+              {
+                "name": "Asianmukainen koostaminen"
+              },
+              {
+                "name": "Tietojen laatu"
+              },
+              {
+                "name": "Vertailtavuus"
+              },
+              {
+                "name": "Yksityisyyden suoja"
+              },
+              {
+                "name": "Saavutettavuus ja osallisuus"
+              },
+              {
+                "name": "Oikeudenmukainen tulkinta"
+              },
+              {
+                "name": "Läpinäkyvyys"
+              },
+              {
+                "name": "Ihmisen valvonta"
+              },
+              {
+                "name": "Perusteettoman profiloinnin tai paremmuusjärjestykseen asettamisen estäminen"
+              }
+            ],
+            "notesLabel": "Huomautukset tai avoimet ehdot",
+            "triggersLegend": "Liittyykö asiaan jokin seuraavista?",
+            "triggers": [
+              {
+                "name": "Henkilötiedot"
+              },
+              {
+                "name": "Arkaluonteiset tai erityisiin ryhmiin kuuluvat tiedot"
+              },
+              {
+                "name": "Tietoaineistojen yhdistäminen"
+              },
+              {
+                "name": "Järjestelmällinen seuranta"
+              },
+              {
+                "name": "Tekoälyn tukemat suositukset"
+              },
+              {
+                "name": "Yksittäisiin ihmisiin vaikuttavat päätökset"
+              }
+            ],
+            "escalation": "Tietosuojaa, oikeudellisia kysymyksiä, etiikkaa tai tekoälyä koskeva asiantuntija-arvio voi olla tarpeen.",
+            "separate": "Tämä tarkistuslista ei korvaa EDUDATAn yksityisyyttä ja oikeasuhtaisuutta koskevaa päätöspolkua eikä mitään oikeudellista hyväksyntää.",
+            "separateLink": "Avaa yksityisyyttä ja oikeasuhtaisuutta koskeva päätöspolku"
+          },
+          "decision": {
+            "recordTitle": "Päätöskirjaus",
+            "recordText": "Muodostettu vain edellä kirjaamistasi tiedoista. Kirjaamattomat kohdat näytetään sellaisinaan.",
+            "readinessTitle": "Päätöskirjauksen valmius",
+            "readinessNote": "Nämä tilat kuvaavat Päätöskirjauksen kattavuutta ja valmiutta. Ne eivät korvaa toimivaltaisen viranomaisen lopullista päätöstä."
+          }
+        },
+        "options": {
+          "source": [
+            {
+              "name": "Vahvistettu"
+            },
+            {
+              "name": "Vahvistettava"
+            },
+            {
+              "name": "Ei saatavilla"
+            },
+            {
+              "name": "Ei tiedossa"
+            }
+          ],
+          "role": [
+            {
+              "name": "Vahvistettu"
+            },
+            {
+              "name": "Vahvistettava"
+            },
+            {
+              "name": "Ei tiedossa"
+            }
+          ],
+          "safeguard": [
+            {
+              "name": "Suojatoimi vahvistettu"
+            },
+            {
+              "name": "Vaatii toimia"
+            },
+            {
+              "name": "Tila ei tiedossa"
+            }
+          ],
+          "aggregated": [
+            {
+              "name": "Kyllä"
+            },
+            {
+              "name": "Ei"
+            },
+            {
+              "name": "Ei tiedossa"
+            }
+          ]
+        },
+        "statuses": {
+          "ready": "Valmis toimivaltaisen viranomaisen käsiteltäväksi",
+          "evidence": "Lisänäyttöä tarvitaan",
+          "source": "Lähteet on validoitava",
+          "governance": "Tiedonhallinnan vastuut on selkeytettävä",
+          "aggregation": "Turvallisempi koostaminen tai tietojen minimointi tarpeen",
+          "specialist": "Asiantuntija-arvio voi olla tarpeen",
+          "scope": "Päätöksen rajausta on tarkistettava"
+        },
+        "record": {
+          "title": "Päätöksen nimi",
+          "question": "Päätöskysymys",
+          "purpose": "Koulutuksellinen tarkoitus",
+          "level": "Tiedonhallinnan taso",
+          "owner": "Päätöksen omistaja",
+          "concepts": "Vähimmäistietokäsitteet",
+          "sources": "Mahdolliset lähteet",
+          "access": "Lähteiden saatavuuden tila",
+          "records": "Merkitykselliset Tietoindeksin tietueet",
+          "roles": "Tiedonhallinnan roolit",
+          "confirmed": "Vahvistetut suojatoimet",
+          "unresolved": "Avoimet suojatoimet",
+          "limitations": "Laatuun tai vertailtavuuteen liittyvät rajoitukset",
+          "action": "Ehdotettu toimenpide",
+          "indicators": "Seurantaindikaattorit",
+          "reviewDate": "Arviointipäivä",
+          "conditions": "Avoimet ehdot",
+          "authority": "Lopullisesta päätöksestä vastaava toimivaltainen viranomainen",
+          "gaps": "Näyttöaukot",
+          "specialist": "Asiantuntija-arvio"
+        }
       }
     }
   }

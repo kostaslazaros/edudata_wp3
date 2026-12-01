@@ -42,6 +42,23 @@
     'guide.summaryCommon':'Six common stages','guide.summaryIds':'Sixteen combination identifiers','guide.governanceAll':'Governance (all combinations):',
     'guide.col.id':'ID','guide.col.purpose':'Purpose','guide.col.stage':'Stage',
     'guide.openCombo':'Open {id}: {family}, {level}',
+    'guide.routeLegend':'What would you like to do?','guide.routeChange':'Back to route choice','guide.workedLabel':'Worked examples',
+    'guide.c.start':'Start the six stages','guide.c.local':'User-defined decision','guide.c.untitled':'Untitled decision',
+    'guide.c.levelMissing':'Governance level not selected','guide.c.stagesLabel':'Six stages for your decision',
+    'guide.c.announce':'Your decision, stage {i} of {n}: {name}','guide.c.changeLevel':'Change governance level',
+    'guide.c.restartConfirm':'Restart and clear everything you have entered for this decision? This cannot be undone.',
+    'guide.c.notRecorded':'Not recorded','guide.c.choose':'Select a status',
+    'guide.c.source':'Source {n}','guide.c.addSource':'Add a source','guide.c.removeSource':'Remove source {n}',
+    'guide.c.noSources':'No source recorded yet.','guide.c.search':'Search the Data Index',
+    'guide.c.searchHint':'Type a concept, identifier or keyword. Nothing is suggested automatically.',
+    'guide.c.noResults':'No matching record. If no suitable record exists, record an evidence gap below.',
+    'guide.c.addShort':'Add to this decision','guide.c.add':'Add {id} to this decision','guide.c.added':'Added',
+    'guide.c.remove':'Remove {id}','guide.c.selected':'Selected records','guide.c.noneSelected':'No Data Index record selected.',
+    'guide.c.openIndex':'Open {id} in the Data Index','guide.c.statusFor':'Status: {name}',
+    'guide.c.reason':'{field}: {state}','guide.c.because':'Because of:',
+    'guide.c.gapRecorded':'Evidence gap recorded','guide.c.noSourceRecorded':'No source or Data Index record recorded',
+    'guide.c.readyReason':'All entries checked by the guide are recorded and marked as confirmed.',
+    'guide.c.print':'Print / save as PDF',
     'domain.Students':'Students','domain.Performance':'Performance','domain.Teachers':'Teachers',
     'domain.Infrastructure':'Infrastructure','domain.Cross-domain':'Cross-domain',
     'country.Common':'Common','country.Greece':'Greece','country.Cyprus':'Cyprus','country.Romania':'Romania',
@@ -96,7 +113,16 @@
     /* decision guide: nested spec (ids such as SCH, DII or record codes stay untranslated) */
     guide:{levels:['name','purpose','coordination','aggregation'],families:['name','data','sources','framework','result'],
       stages:['name','practice'],sourcesNote:'all',confirm:'all',safeguards:'all',followUp:'all',finalAuthority:'all',
-      combinationRule:'all',recordNote:'all',workedExample:['text','levelNote']}
+      combinationRule:'all',recordNote:'all',workedExample:['text','levelNote'],
+      custom:{routes:['name','text'],workedRule:'all',boundary:'all',privacy:'all',memory:'all',definitionTitle:'all',definitionText:'all',
+        fields:['label','hint'],
+        stages:{purpose:['guidance','missing'],data:['principle','note'],
+          sources:['warning','sourceFields','indexTitle','indexText','indexNotes','relevance','gap','gapNote'],
+          governance:['warning','hint'],
+          safeguards:{items:['name'],notesLabel:'all',triggersLegend:'all',triggers:['name'],escalation:'all',separate:'all',separateLink:'all'},
+          decision:['recordTitle','recordText','readinessTitle','readinessNote']},
+        options:{source:['name'],role:['name'],safeguard:['name'],aggregated:['name']},
+        statuses:'all',record:'all'}}
   };
 
   const clone=v=>JSON.parse(JSON.stringify(v));

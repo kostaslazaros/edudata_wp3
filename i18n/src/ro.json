@@ -152,7 +152,41 @@
     "guide.col.id": "Cod",
     "guide.col.purpose": "Scop",
     "guide.col.stage": "Etapă",
-    "guide.openCombo": "Deschideți {id}: {family}, {level}"
+    "guide.openCombo": "Deschideți {id}: {family}, {level}",
+    "guide.routeLegend": "Ce doriți să faceți?",
+    "guide.routeChange": "Înapoi la alegerea rutei",
+    "guide.workedLabel": "Exemple detaliate",
+    "guide.c.start": "Începeți cele șase etape",
+    "guide.c.local": "Decizie definită de utilizator",
+    "guide.c.untitled": "Decizie fără titlu",
+    "guide.c.levelMissing": "Nivelul de guvernanță nu a fost selectat",
+    "guide.c.stagesLabel": "Șase etape pentru decizia dumneavoastră",
+    "guide.c.announce": "Decizia dumneavoastră, etapa {i} din {n}: {name}",
+    "guide.c.changeLevel": "Modificați nivelul de guvernanță",
+    "guide.c.restartConfirm": "Reluați și ștergeți tot ce ați introdus pentru această decizie? Acțiunea nu poate fi anulată.",
+    "guide.c.notRecorded": "Neconsemnat",
+    "guide.c.choose": "Selectați un statut",
+    "guide.c.source": "Sursa {n}",
+    "guide.c.addSource": "Adăugați o sursă",
+    "guide.c.removeSource": "Eliminați sursa {n}",
+    "guide.c.noSources": "Nicio sursă consemnată încă.",
+    "guide.c.search": "Căutați în Indexul de date",
+    "guide.c.searchHint": "Introduceți un concept, un cod sau un cuvânt-cheie. Nu se sugerează nimic automat.",
+    "guide.c.noResults": "Nicio înregistrare corespunzătoare. Dacă nu există o înregistrare adecvată, consemnați mai jos o lacună de dovezi.",
+    "guide.c.addShort": "Adăugați la această decizie",
+    "guide.c.add": "Adăugați {id} la această decizie",
+    "guide.c.added": "Adăugată",
+    "guide.c.remove": "Eliminați {id}",
+    "guide.c.selected": "Înregistrări selectate",
+    "guide.c.noneSelected": "Nu a fost selectată nicio înregistrare din Indexul de date.",
+    "guide.c.openIndex": "Deschideți {id} în Indexul de date",
+    "guide.c.statusFor": "Statut: {name}",
+    "guide.c.reason": "{field}: {state}",
+    "guide.c.because": "Din cauza următoarelor:",
+    "guide.c.gapRecorded": "Lacună de dovezi consemnată",
+    "guide.c.noSourceRecorded": "Nicio sursă și nicio înregistrare din Indexul de date consemnată",
+    "guide.c.readyReason": "Toate informațiile verificate de ghid sunt consemnate și marcate ca fiind confirmate.",
+    "guide.c.print": "Tipărire / salvare ca PDF"
   },
   "html": {
     "h1jele5i": "Salt la conținut",
@@ -728,11 +762,9 @@
     "h1aubbrz": "Modificare semnificativă a metadatelor publice",
     "hxyvdk5": "Validatorul național și IURC",
     "hmf5v3g": "Cererea de modificare, dovezile și consemnarea publicării.",
-    "h1l9yy3f": "Versiunea 0.9 · Copie în limba engleză pre-finală pentru validare · 29 noiembrie 2026",
     "h1ho36yy": "Scopul, principiile, fundamentele de proiectare, guvernanța pe mai multe niveluri și fluxul de date, ciclul decizional, modelul de dovezi, comparabilitatea, confidențialitatea și IA, scenariile, implementarea și Anexele A–H, inclusiv matricea de guvernanță pe mai multe niveluri, dovezile consultării, stadiul pregătirii pentru aprobare și matricea dovezilor pe țări pentru Nucleul comun.",
     "h19cx09j": "Schema de metadate cu câmpuri pentru nivelurile de guvernanță, regulile de admitere și publicare, sfera datelor din Modelul 1.0, paisprezece înregistrări complete înainte de validare, guvernanța, calitatea și clasele IA, specificația Indexului interactiv, validarea și mentenanța, precum și Anexele A–E, inclusiv formularul de validare națională la nivel de înregistrare.",
     "hs8q5o9": "<span><strong>Statutul acestor rapoarte:</strong> versiuni master complete în limba engleză, pregătite pentru validarea structurată de către parteneri și la nivel național. Nu se pretinde încă nicio aprobare finală a consorțiului sau validare națională a înregistrărilor. Atribuirile propuse în materie de guvernanță, dovezile pe țări și confirmările la nivel de înregistrare rămân vizibil în așteptare până la furnizarea unor dovezi autorizate.</span>",
-    "hwix1hl": "Rapoartele pre-finale în limba engleză (Versiunea 0.9) constituie sursa pentru restul pachetului contractual. După validarea de către parteneri și aprobarea formală, acestea devin versiunea master aprobată în limba engleză. Definițiile rămân controlate în timpul traducerii, astfel încât toate versiunile lingvistice să corespundă, iar lipsa unui răspuns din partea partenerilor nu este considerată aprobare.",
     "h1lfpl2z": "Aprobare și stadiul pregătirii",
     "h13wktw7": "Stadiul fiecărei componente",
     "hfcth6g": "„Pregătit” înseamnă că IURC a elaborat materialul de validare în limba engleză. Nu înseamnă că partenerul responsabil sau organismul de guvernanță l-a aprobat.",
@@ -828,16 +860,19 @@
     "h1867cvb": "Atribuirile de roluri pe mai multe niveluri aprobate.",
     "h1qkt0c8": "Aprobarea consorțiului și avizarea formală finală.",
     "h1v10yir": "Ghid decizional interactiv",
-    "h17vsdz2": "Selectați un nivel de guvernanță și un scenariu decizional, apoi parcurgeți șase etape fixe: Scop, Date, Surse, Guvernanță, Garanții și Decizie. Succesiunea este un proces profesional ghidat, nu o decizie automată sau un răspuns al unui chatbot.",
-    "hp8xxt4": "Patru scenarii × patru niveluri · șase etape",
-    "hw6wxcj": "Alegeți un nivel și o decizie",
-    "h1cpb81d": "Cele șaisprezece combinații rezultă din patru familii de scenarii × patru niveluri de guvernanță. Ele sunt exemple explicite, nu șaisprezece modele de guvernanță distincte. Conținutul urmează D3.1 Versiunea 0.10, o copie de validare pre-finală în limba engleză.",
     "h1pm2a1n": "Citiți înainte de a utiliza ghidul",
     "h1m2de6w": "Sursele sunt orientative. Drepturile de acces nu sunt confirmate de acest site.",
     "hw68c6z": "Peste nivelul școlii sunt necesare date agregate adecvate.",
     "h13ogv28": "Responsabilitățile, drepturile de acces și responsabilitatea pentru validarea datelor trebuie confirmate.",
     "h1cwiy3h": "Decizia finală aparține autorității competente. Ghidul nu produce o decizie instituțională automată.",
-    "hm10wqg": "Site-ul nu se conectează la sistemele informatice naționale și nu colectează și nu prelucrează date cu caracter personal. Validarea națională a conținutului scenariilor este în curs."
+    "hm10wqg": "Site-ul nu se conectează la sistemele informatice naționale și nu colectează și nu prelucrează date cu caracter personal. Validarea națională a conținutului scenariilor este în curs.",
+    "hfweznj": "Explorați un exemplu detaliat sau definiți o altă decizie privind datele educaționale. În ambele rute identificați nivelul de guvernanță și apoi parcurgeți șase etape fixe: Scop, Date, Surse, Guvernanță, Garanții și Decizie. Succesiunea este un proces profesional ghidat, nu o decizie automată sau un răspuns al unui chatbot.",
+    "h1961fef": "Două rute de acces · șase etape",
+    "h1ks84tb": "Alegeți cum începeți",
+    "hxlwptr": "Cele șaisprezece combinații dintre patru familii de scenarii × patru niveluri de guvernanță sunt exemple detaliate revizuite. Ele demonstrează metoda generală și nu limitează deciziile care pot fi examinate prin aceasta. Conținutul urmează D3.1 Versiunea 0.11, o copie de validare pre-finală în limba engleză.",
+    "h1forgxy": "Când definiți o altă decizie, folosiți doar descrieri generice. Informațiile introduse rămân în această filă a browserului și nu sunt salvate sau transmise nicăieri.",
+    "ht8rml": "Versiunea 0.11 · Copie în limba engleză pre-finală pentru validare · 1 decembrie 2026",
+    "hutqgp2": "Rapoartele pre-finale în limba engleză (Versiunea 0.11) constituie sursa pentru restul pachetului contractual. După validarea de către parteneri și aprobarea formală, acestea devin versiunea master aprobată în limba engleză. Definițiile rămân controlate în timpul traducerii, astfel încât toate versiunile lingvistice să corespundă, iar lipsa unui răspuns din partea partenerilor nu este considerată aprobare."
   },
   "attr": {
     "h12abj4a": "Pagina principală EDUDATA",
@@ -1969,6 +2004,291 @@
       "workedExample": {
         "text": "Disponibilitatea dispozitivelor funcționale accesibile elevilor este păstrată ca exemplu detaliat complet, deoarece susține direct scenariile prototipului interactiv privind investițiile în infrastructura digitală și incluziunea digitală la toate cele patru niveluri de guvernanță.",
         "levelNote": "Aceeași înregistrare privind disponibilitatea dispozitivelor poate susține o decizie de reparație la nivelul școlii, coordonarea regională, planificarea investițiilor naționale sau comparația europeană numai atunci când agregarea, definiția și calitatea sunt adecvate nivelului respectiv."
+      },
+      "custom": {
+        "routes": {
+          "example": {
+            "name": "Explorați un exemplu detaliat",
+            "text": "Folosiți unul dintre exemplele EDUDATA revizuite pentru a vedea cum se aplică metoda în șase etape la nivel școlar, regional, național sau european."
+          },
+          "custom": {
+            "name": "Definiți o altă decizie",
+            "text": "Aplicați aceeași metodă în șase etape unei alte întrebări privind datele educaționale, care nu este reprezentată de exemplele detaliate."
+          }
+        },
+        "workedRule": "Cele șaisprezece combinații sunt exemple detaliate rezultate din patru familii de scenarii × patru niveluri de guvernanță. Ele demonstrează metoda generală și nu limitează deciziile care pot fi examinate prin aceasta.",
+        "boundary": "O decizie definită de utilizator este o aplicare locală a metodei generale EDUDATA. Nu este un scenariu aprobat, nu este adăugată în biblioteca oficială de scenarii, nu este validată la nivel național, nu reprezintă o corespondență aprobată a surselor și nu constituie o decizie instituțională sau o aprobare juridică ori de conformitate.",
+        "privacy": "Folosiți doar descrieri generice și metadate. Nu introduceți nume de elevi sau de cadre didactice, identificatori personali, categorii speciale de date cu caracter personal, date de autentificare, informații de securitate operațională sau înregistrări brute despre elevi ori cadre didactice.",
+        "memory": "Informațiile introduse rămân doar în această filă a browserului. Nu sunt salvate sau transmise nicăieri și se pierd la închiderea sau reîncărcarea paginii. Folosiți Tipărire / salvare ca PDF pentru a păstra Fișa deciziei.",
+        "definitionTitle": "Definiți decizia",
+        "definitionText": "Descrieți decizia educațională, selectați nivelul de guvernanță și identificați responsabilul deciziei. Ghidul deschide o fișă de decizie în șase etape necompletată; nu inventează conținut de scenariu și nici un rezultat.",
+        "fields": {
+          "title": {
+            "label": "Titlul deciziei",
+            "hint": "Un nume generic scurt pentru decizie."
+          },
+          "question": {
+            "label": "Ce trebuie decis?",
+            "hint": "Formulați întrebarea decizională."
+          },
+          "problem": {
+            "label": "Ce problemă sau nevoie educațională este abordată?"
+          },
+          "level": {
+            "label": "Nivel de guvernanță"
+          },
+          "owner": {
+            "label": "Cine ar urma să fie responsabilul deciziei?",
+            "hint": "Un rol sau un organism, nu numele unei persoane."
+          },
+          "action": {
+            "label": "Ce acțiune educațională sau de politică ar putea rezulta din decizie?"
+          },
+          "users": {
+            "label": "Utilizatorii vizați ai rezultatului",
+            "hint": "Roluri sau grupuri, de exemplu echipa de conducere a școlii sau o unitate regională de planificare."
+          },
+          "concepts": {
+            "label": "Conceptele minime de date necesare",
+            "hint": "Enumerați doar conceptele de care decizia are cu adevărat nevoie."
+          },
+          "population": {
+            "label": "Populația relevantă"
+          },
+          "unit": {
+            "label": "Unitatea de observare",
+            "hint": "De exemplu școală, grupă de clasă, regiune sau țară."
+          },
+          "granularity": {
+            "label": "Nivelul necesar de detaliu sau de granularitate"
+          },
+          "period": {
+            "label": "Perioada de referință"
+          },
+          "aggregated": {
+            "label": "Sunt suficiente informațiile agregate?"
+          },
+          "framework": {
+            "label": "Cadrul educațional sau de politică relevant"
+          },
+          "gapDetails": {
+            "label": "Descrieți lacuna de dovezi",
+            "hint": "Ce concept lipsește din Index și ce ar fi necesar."
+          },
+          "controller": {
+            "label": "Proprietarul datelor sau operatorul"
+          },
+          "steward": {
+            "label": "Administratorul de date (data steward)"
+          },
+          "validator": {
+            "label": "Validatorul sursei"
+          },
+          "authorised": {
+            "label": "Utilizatori autorizați"
+          },
+          "authority": {
+            "label": "Autoritatea competentă pentru decizia finală"
+          },
+          "approval": {
+            "label": "Aprobarea necesară sau calea de escaladare"
+          },
+          "indicators": {
+            "label": "Indicatori de monitorizare"
+          },
+          "reviewDate": {
+            "label": "Data revizuirii"
+          },
+          "conditions": {
+            "label": "Condiții nerezolvate",
+            "hint": "Tot ce trebuie încă confirmat înainte ca autoritatea competentă să poată examina cazul."
+          }
+        },
+        "stages": {
+          "purpose": {
+            "guidance": "O decizie trebuie să aibă un scop educațional clar și o acțiune realistă care ar putea urma.",
+            "missing": "Întrebarea decizională și responsabilul deciziei nu au fost încă definite. Vă rugăm să le consemnați; ghidul nu le completează."
+          },
+          "data": {
+            "principle": "Folosiți doar informațiile minime necesare pentru decizia formulată.",
+            "note": "Ghidul nu recomandă seturi de date. Orice concept pe care îl enumerați este propria dumneavoastră înregistrare, nu un fapt confirmat."
+          },
+          "sources": {
+            "warning": "Menționarea unei surse nu confirmă drepturile de acces și nu autorizează utilizarea acesteia.",
+            "sourceFields": {
+              "name": "Denumirea sursei",
+              "type": "Tipul sursei",
+              "organisation": "Organizația sau autoritatea responsabilă",
+              "access": "Accesul este confirmat?",
+              "availability": "Statutul disponibilității",
+              "update": "Frecvența actualizării",
+              "quality": "Limitări de calitate cunoscute",
+              "comparability": "Limitări de comparabilitate cunoscute"
+            },
+            "indexTitle": "Înregistrări din Indexul de date (căutare de metadate)",
+            "indexText": "Căutați în Indexul de date și selectați înregistrările care pot fi relevante. Este doar o căutare de metadate, nu un acces la datele de bază.",
+            "indexNotes": [
+              "Legăturile din exemplele detaliate sunt ilustrative, nu exhaustive.",
+              "Selectarea unei înregistrări nu confirmă accesul și nu autorizează prelucrarea.",
+              "O înregistrare poate susține o altă decizie numai după ce relevanța și condițiile sale au fost verificate pentru decizia respectivă."
+            ],
+            "relevance": "Relevanța și condițiile au fost verificate pentru această decizie?",
+            "gap": "Nu există o înregistrare adecvată în Indexul de date pentru un concept necesar",
+            "gapNote": "Consemnați lacuna de dovezi în loc să o înlocuiți cu o sursă fără legătură."
+          },
+          "governance": {
+            "warning": "Site-ul nu stabilește autoritatea juridică sau instituțională. Responsabilitățile și drepturile de acces trebuie confirmate de organizația competentă.",
+            "hint": "Indicați roluri sau organisme, nu persoane individuale."
+          },
+          "safeguards": {
+            "items": [
+              {
+                "name": "Scop educațional clar"
+              },
+              {
+                "name": "Legalitate și minimizarea datelor"
+              },
+              {
+                "name": "Agregare adecvată"
+              },
+              {
+                "name": "Calitatea datelor"
+              },
+              {
+                "name": "Comparabilitate"
+              },
+              {
+                "name": "Protecția vieții private"
+              },
+              {
+                "name": "Accesibilitate și incluziune"
+              },
+              {
+                "name": "Interpretare echitabilă"
+              },
+              {
+                "name": "Transparență"
+              },
+              {
+                "name": "Supraveghere umană"
+              },
+              {
+                "name": "Prevenirea profilării sau clasificării nejustificate"
+              }
+            ],
+            "notesLabel": "Note sau condiții nerezolvate",
+            "triggersLegend": "Implică acest caz vreunul dintre următoarele?",
+            "triggers": [
+              {
+                "name": "Date cu caracter personal"
+              },
+              {
+                "name": "Date sensibile sau categorii speciale de date"
+              },
+              {
+                "name": "Corelarea seturilor de date"
+              },
+              {
+                "name": "Monitorizare sistematică"
+              },
+              {
+                "name": "Recomandări sprijinite de IA"
+              },
+              {
+                "name": "Decizii care afectează persoane individuale"
+              }
+            ],
+            "escalation": "Poate fi necesară o analiză de specialitate privind protecția datelor, aspectele juridice, etica sau IA.",
+            "separate": "Această listă de verificare nu înlocuiește traseul decizional EDUDATA privind protecția vieții private și proporționalitatea și nici vreo aprobare juridică.",
+            "separateLink": "Deschideți traseul decizional privind protecția vieții private și proporționalitatea"
+          },
+          "decision": {
+            "recordTitle": "Fișa deciziei",
+            "recordText": "Generată numai pe baza informațiilor introduse mai sus. Informațiile neconsemnate sunt afișate ca atare.",
+            "readinessTitle": "Gradul de pregătire al Fișei deciziei",
+            "readinessNote": "Aceste statusuri descriu completitudinea și gradul de pregătire al Fișei deciziei. Ele nu înlocuiesc decizia finală a autorității competente."
+          }
+        },
+        "options": {
+          "source": [
+            {
+              "name": "Confirmat"
+            },
+            {
+              "name": "De confirmat"
+            },
+            {
+              "name": "Indisponibil"
+            },
+            {
+              "name": "Necunoscut"
+            }
+          ],
+          "role": [
+            {
+              "name": "Confirmat"
+            },
+            {
+              "name": "De confirmat"
+            },
+            {
+              "name": "Necunoscut"
+            }
+          ],
+          "safeguard": [
+            {
+              "name": "Garanție confirmată"
+            },
+            {
+              "name": "Necesită acțiune"
+            },
+            {
+              "name": "Statut necunoscut"
+            }
+          ],
+          "aggregated": [
+            {
+              "name": "Da"
+            },
+            {
+              "name": "Nu"
+            },
+            {
+              "name": "Necunoscut"
+            }
+          ]
+        },
+        "statuses": {
+          "ready": "Pregătit pentru examinare de către autoritatea competentă",
+          "evidence": "Sunt necesare dovezi suplimentare",
+          "source": "Este necesară validarea surselor",
+          "governance": "Responsabilitățile de guvernanță trebuie clarificate",
+          "aggregation": "Este necesară o agregare mai sigură sau minimizarea datelor",
+          "specialist": "Poate fi necesară o analiză de specialitate",
+          "scope": "Sfera deciziei trebuie revizuită"
+        },
+        "record": {
+          "title": "Titlul deciziei",
+          "question": "Întrebarea decizională",
+          "purpose": "Scopul educațional",
+          "level": "Nivel de guvernanță",
+          "owner": "Responsabilul deciziei",
+          "concepts": "Concepte minime de date",
+          "sources": "Surse posibile",
+          "access": "Statutul accesului la surse",
+          "records": "Înregistrări relevante din Indexul de date",
+          "roles": "Roluri de guvernanță",
+          "confirmed": "Garanții confirmate",
+          "unresolved": "Garanții nerezolvate",
+          "limitations": "Limitări de calitate sau de comparabilitate",
+          "action": "Acțiunea sau intervenția propusă",
+          "indicators": "Indicatori de monitorizare",
+          "reviewDate": "Data revizuirii",
+          "conditions": "Condiții nerezolvate",
+          "authority": "Autoritatea competentă pentru decizia finală",
+          "gaps": "Lacune de dovezi",
+          "specialist": "Analiză de specialitate"
+        }
       }
     }
   }

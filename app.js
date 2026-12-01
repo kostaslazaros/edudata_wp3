@@ -248,7 +248,8 @@
   const levelIcons={SCH:'school',REG:'pin',NAT:'landmark',EU:'globe'};
   const familyIcons={TPD:'graduation',DII:'server',DIN:'access',AIT:'bot'};
   const stageIcons=['target','database','search','userCheck','shield','badge'];
-  const guide={level:null,family:null,stage:0,reached:0};
+  /* route: null (entry screen) | 'example' (sixteen worked examples) | 'custom' (Define another decision) */
+  const guide={route:null,level:null,family:null,stage:0,reached:0};
   const G=()=>D().guide;
   const comboId=(f,l)=>`${f}-${l}`;
   const findLevel=id=>G().levels.find(x=>x.id===id);
@@ -284,8 +285,27 @@
     return '';
   }
 
+  /* Entry screen (D3.1 v0.11 Table 5A): two routes into the same six-stage method */
+  function renderRouteChoice(){
+    const c=G().custom;
+    const card=(id,icon)=>`<label class="guide-option guide-route">
+        <input type="radio" name="guide-route" value="${id}"${guide.route===id?' checked':''}>
+        <span class="guide-option-box">${ico(icon,'guide-option-ico')}<span><b>${esc(c.routes[id].name)}</b><span class="guide-route-text">${esc(c.routes[id].text)}</span></span></span></label>`;
+    return `<fieldset class="guide-choice guide-routes${guide.route?' is-done':''}" id="guide-routes">
+      <legend><span class="guide-no" aria-hidden="true">${guide.route?svg('checkCircle'):'?'}</span>${esc(t('guide.routeLegend'))}</legend>
+      <div class="guide-options">${card('example','book')}${card('custom','pencil')}</div>
+    </fieldset>`;
+  }
+
   function renderGuide({focus=null,announce=false}={}){
     if(!guideRoot) return;
+    const body=guide.route==='example'?renderExample(announce):guide.route==='custom'?renderCustom(announce):'';
+    guideRoot.innerHTML=renderRouteChoice()+body;
+    if(focus) (typeof focus==='string'?$(focus,guideRoot):focus)?.focus({preventScroll:false});
+  }
+
+  /* Route A: the sixteen worked examples (approved content, unchanged) */
+  function renderExample(announce){
     const g=G();
     const lev=findLevel(guide.level), fam=findFamily(guide.family);
     const id=lev&&fam?comboId(fam.id,lev.id):'';
@@ -293,6 +313,7 @@
         <input type="radio" name="guide-${group}" value="${esc(item.id)}"${checked?' checked':''}${disabled?' disabled':''}>
         <span class="guide-option-box">${ico(icons[item.id]||'signpost','guide-option-ico')}<span><b>${esc(item.name)}</b><small>${esc(item.id)}</small></span></span></label>`;
     const choose=`<div class="guide-tree">
+      <div class="guide-tree-head"><p class="guide-branch-label">${esc(t('guide.workedLabel'))}</p><p class="guide-branch-text">${esc(g.custom.workedRule)}</p></div>
       <fieldset class="guide-choice${lev?' is-done':''}">
         <legend><span class="guide-no" aria-hidden="true">${lev?svg('checkCircle'):'1'}</span>${esc(t('guide.chooseLevel'))}</legend>
         <div class="guide-options">${g.levels.map(l=>option('level',l,levelIcons,l.id===guide.level,false)).join('')}</div>
@@ -329,14 +350,14 @@
             <span class="guide-controls-aside">
               <button type="button" class="guide-link" data-guide="change">${ico('pencil')}${esc(t('guide.change'))}</button>
               <button type="button" class="guide-link" data-guide="restart">${ico('refresh')}${esc(t('guide.restart'))}</button>
+              <button type="button" class="guide-link" data-guide="routes">${ico('signpost')}${esc(t('guide.routeChange'))}</button>
             </span>
           </div>
           <p class="visually-hidden" aria-live="polite">${announce?esc(t('guide.announce',{id,i:s+1,n,name:stage.name})):''}</p>
         </section>
       </div>`;
     }
-    guideRoot.innerHTML=choose+journey;
-    if(focus) (typeof focus==='string'?$(focus,guideRoot):focus)?.focus({preventScroll:false});
+    return choose+journey;
   }
 
   function setGuideStage(i,focus){
@@ -352,14 +373,315 @@
     if(changed){guide.stage=0;guide.reached=0;}
   }
 
+  /* ------------------------------------------------------------------ Route B: "Define another decision"
+     D3.1 v0.11 Section 4.2 (Table 5B) and D3.2 v0.11 Table 2A. The form is rendered from data.guide.custom.
+     Everything shown comes from the user's own entries: no content, dataset or outcome is suggested or inferred.
+     The case lives only in this page's memory (no storage, no transmission); Print / save as PDF keeps the record. */
+  const blankCustom=()=>({started:false,stage:0,reached:0,v:{},sources:[],records:[],rel:{},sg:{},sgNotes:{},trig:{},gap:false,query:''});
+  let custom=blankCustom();
+  const C=()=>G().custom;
+  const filled=x=>String(x==null?'':x).trim()!=='';
+  const optName=(set,id)=>((C().options[set]||[]).find(o=>o.id===id)||{}).name||t('guide.c.notRecorded');
+  const customHasEntries=()=>Object.values(custom.v).some(filled)||custom.sources.some(s=>Object.values(s).some(filled))||
+    custom.records.length>0||Object.keys(custom.sg).length>0||Object.values(custom.sgNotes).some(filled)||Object.values(custom.trig).some(Boolean)||custom.gap;
+
+  /* One form control, described by data.guide.custom.fields[key] */
+  function customField(key){
+    const f=C().fields[key], id=`cf-${key}`, val=custom.v[key]||'';
+    const hint=f.hint?`<small class="guide-field-hint" id="${id}-hint">${esc(f.hint)}</small>`:'';
+    const desc=f.hint?` aria-describedby="${id}-hint"`:'';
+    if(f.type==='level'||f.type==='choice'){
+      const items=f.type==='level'?G().levels:C().options[f.options];
+      return `<fieldset class="guide-field guide-field-radios"><legend>${esc(f.label)}</legend>${hint}
+        <div class="guide-pills">${items.map(o=>`<label class="guide-pill"><input type="radio" name="${id}" value="${esc(o.id)}" data-c="v:${key}"${val===o.id?' checked':''}><span>${esc(o.name)}</span></label>`).join('')}</div></fieldset>`;
+    }
+    const control=f.type==='area'?`<textarea id="${id}" rows="3" data-c="v:${key}"${desc}>${esc(val)}</textarea>`
+      :`<input id="${id}" type="${f.type==='date'?'date':'text'}" value="${esc(val)}" data-c="v:${key}"${desc} autocomplete="off">`;
+    return `<div class="guide-field"><label for="${id}">${esc(f.label)}</label>${hint}${control}</div>`;
+  }
+  const statusSelect=(id,set,value,label,dataKey)=>`<div class="guide-field guide-field-status"><label for="${id}">${esc(label)}</label>
+    <select id="${id}" data-c="${dataKey}"><option value="">${esc(t('guide.c.choose'))}</option>${C().options[set].map(o=>`<option value="${o.id}"${value===o.id?' selected':''}>${esc(o.name)}</option>`).join('')}</select></div>`;
+
+  /* Data Index lookup: metadata only, user-selected, never automatic */
+  function customResults(){
+    const q=custom.query.trim().toLowerCase();
+    if(!q) return '';
+    const meta=D().recordMeta||{};
+    const hits=D().records.filter(r=>[r.id,r.concept,r.definition,(meta[r.id]||{}).definition,lbl('domain',r.domain)].join(' ').toLowerCase().includes(q));
+    if(!hits.length) return `<p class="guide-note">${ico('info')}${esc(t('guide.c.noResults'))}</p>`;
+    return `<ul class="guide-results">${hits.map(r=>{const on=custom.records.includes(r.id);return `<li><span><span class="record-id">${esc(r.id)}</span> ${esc(r.concept)}</span>
+      <button type="button" class="guide-link" data-cact="addRecord" data-id="${esc(r.id)}"${on?' disabled':''} aria-label="${esc(on?t('guide.c.added'):t('guide.c.add',{id:r.id}))}">${ico(on?'checkCircle':'link')}${esc(on?t('guide.c.added'):t('guide.c.addShort'))}</button></li>`;}).join('')}</ul>`;
+  }
+  function customRecordCard(id){
+    const r=D().records.find(x=>x.id===id); if(!r) return '';
+    const m=(D().recordMeta||{})[id]||{};
+    const rows=[['definition',r.definition||m.definition],['source',`${r.source} · ${t('meta.authorityValue')}`],['availability',r.availability],
+      ['access',[m.access,m.personal].filter(Boolean).join(' ')],['quality',m.quality],['comparability',m.comparability],
+      ['permitted',m.permitted],['prohibited',m.prohibited],['interpretation',m.interpretation]].filter(([,x])=>filled(x));
+    const sid=`cf-rel-${id}`;
+    return `<li class="guide-selected">
+      <p class="validation-banner">${ico('alert')}${esc(t('meta.banner'))}</p>
+      <p class="guide-selected-head"><span class="record-id">${esc(r.id)}</span><strong>${esc(r.concept)}</strong></p>
+      <dl class="guide-meta"><div><dt>${esc(t('meta.validation'))}</dt><dd>${esc(t('meta.validationValue'))}</dd></div>${rows.map(([k,x])=>`<div><dt>${esc(t('meta.'+k))}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>
+      ${statusSelect(sid,'role',custom.rel[id]||'',C().stages.sources.relevance,`rel:${id}`)}
+      <p class="guide-selected-actions"><a href="#index-record-${esc(r.id)}">${esc(t('guide.c.openIndex',{id:r.id}))}</a>
+        <button type="button" class="guide-link" data-cact="removeRecord" data-id="${esc(r.id)}">${ico('x')}${esc(t('guide.c.remove',{id:r.id}))}</button></p>
+    </li>`;
+  }
+
+  function customStageBody(stageId){
+    const c=C(), st=c.stages[stageId];
+    const fields=keys=>keys.map(customField).join('');
+    const block=(label,html,cls='')=>`<div class="guide-block ${cls}">${label?`<h4>${esc(label)}</h4>`:''}${html}</div>`;
+    switch(stageId){
+      case 'purpose': {
+        const ok=filled(custom.v.question)&&filled(custom.v.owner);
+        return `<p class="guide-note">${ico('info')}${esc(st.guidance)}</p>
+          <p class="guide-alert" id="cf-missing" role="alert"${ok?' hidden':''}>${ico('alert')}<span>${esc(st.missing)}</span></p>
+          <div class="guide-form">${fields(st.fields)}</div>`;
+      }
+      case 'data': return `<p class="guide-callout">${ico('alert')}<span>${esc(st.principle)}</span></p>
+          <p class="guide-note">${ico('info')}${esc(st.note)}</p><div class="guide-form">${fields(st.fields)}</div>`;
+      case 'sources': {
+        const sf=st.sourceFields;
+        const rows=custom.sources.map((s,i)=>`<fieldset class="guide-source"><legend>${esc(t('guide.c.source',{n:i+1}))}</legend>
+          <div class="guide-form guide-form-2">${['name','type','organisation'].map(k=>`<div class="guide-field"><label for="cf-src-${i}-${k}">${esc(sf[k])}</label><input id="cf-src-${i}-${k}" type="text" value="${esc(s[k]||'')}" data-c="src:${i}:${k}" autocomplete="off"></div>`).join('')}
+          ${['access','availability'].map(k=>statusSelect(`cf-src-${i}-${k}`,'source',s[k]||'',sf[k],`src:${i}:${k}`)).join('')}
+          ${['update','quality','comparability'].map(k=>`<div class="guide-field"><label for="cf-src-${i}-${k}">${esc(sf[k])}</label><input id="cf-src-${i}-${k}" type="text" value="${esc(s[k]||'')}" data-c="src:${i}:${k}" autocomplete="off"></div>`).join('')}</div>
+          <button type="button" class="guide-link" data-cact="removeSource" data-i="${i}">${ico('x')}${esc(t('guide.c.removeSource',{n:i+1}))}</button></fieldset>`).join('');
+        return `<p class="guide-callout">${ico('alert')}<span>${esc(st.warning)}</span></p>
+          ${block(t('guide.sources'),(rows||`<p>${esc(t('guide.c.noSources'))}</p>`)+`<button type="button" class="button secondary guide-add" data-cact="addSource">${ico('database')}${esc(t('guide.c.addSource'))}</button>`)}
+          ${block(st.indexTitle,`<p>${esc(st.indexText)}</p>
+            <ul class="guide-list">${st.indexNotes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+            <div class="guide-field guide-search"><label for="cf-search">${esc(t('guide.c.search'))}</label><small class="guide-field-hint" id="cf-search-hint">${esc(t('guide.c.searchHint'))}</small>
+              <input id="cf-search" type="search" value="${esc(custom.query)}" data-c="query" aria-describedby="cf-search-hint" aria-controls="cf-results" autocomplete="off"></div>
+            <div id="cf-results" aria-live="polite">${customResults()}</div>
+            <h5 class="guide-subhead">${esc(t('guide.c.selected'))}</h5>
+            ${custom.records.length?`<ul class="guide-selected-list">${custom.records.map(customRecordCard).join('')}</ul>`:`<p>${esc(t('guide.c.noneSelected'))}</p>`}`)}
+          ${block('',`<label class="guide-check"><input type="checkbox" data-c="gap"${custom.gap?' checked':''}><span>${esc(st.gap)}</span></label>
+            <p class="guide-note">${ico('info')}${esc(st.gapNote)}</p>
+            <div id="cf-gap"${custom.gap?'':' hidden'}>${customField('gapDetails')}</div>`)}`;
+      }
+      case 'governance': return `<p class="guide-callout">${ico('alert')}<span>${esc(st.warning)}</span></p>
+          <p class="guide-note">${ico('info')}${esc(st.hint)}</p>
+          <div class="guide-roles">${st.fields.map(k=>`<div class="guide-role">${customField(k)}${statusSelect(`cf-${k}-st`,'role',custom.v[k+'St']||'',t('guide.c.statusFor',{name:c.fields[k].label}),`v:${k}St`)}</div>`).join('')}</div>`;
+      case 'safeguards': {
+        const any=Object.values(custom.trig).some(Boolean);
+        return `<ul class="guide-sg-list">${st.items.map(it=>`<li><fieldset class="guide-sg"><legend>${ico('shieldCheck')}<span>${esc(it.name)}</span></legend>
+            <div class="guide-pills">${c.options.safeguard.map(o=>`<label class="guide-pill"><input type="radio" name="cf-sg-${it.id}" value="${o.id}" data-c="sg:${it.id}"${custom.sg[it.id]===o.id?' checked':''}><span>${esc(o.name)}</span></label>`).join('')}</div>
+            <div class="guide-field"><label for="cf-sgn-${it.id}">${esc(st.notesLabel)}</label><input id="cf-sgn-${it.id}" type="text" value="${esc(custom.sgNotes[it.id]||'')}" data-c="sgn:${it.id}" autocomplete="off"></div>
+          </fieldset></li>`).join('')}</ul>
+          <fieldset class="guide-field guide-triggers"><legend>${esc(st.triggersLegend)}</legend>
+            ${st.triggers.map(tr=>`<label class="guide-check"><input type="checkbox" data-c="trig:${tr.id}"${custom.trig[tr.id]?' checked':''}><span>${esc(tr.name)}</span></label>`).join('')}</fieldset>
+          <p class="guide-callout" id="cf-escalation" role="status"${any?'':' hidden'}>${ico('alert')}<span>${esc(st.escalation)}</span></p>
+          <p class="guide-note">${ico('info')}<span>${esc(st.separate)} <a href="#governance">${esc(st.separateLink)}</a></span></p>`;
+      }
+      case 'decision': return `<div class="guide-form">${fields(st.fields)}</div>
+          <div class="guide-record" id="cf-record">${customRecord()}</div>`;
+    }
+    return '';
+  }
+
+  /* Neutral readiness statuses: completeness checks of the user's own entries, each with the entries that triggered it.
+     They describe the Decision Record, never the decision itself. */
+  function customReadiness(){
+    const c=C(), v=custom.v, F=k=>c.fields[k].label, nr=t('guide.c.notRecorded');
+    const why=(label,state)=>t('guide.c.reason',{field:label,state});
+    const RL=k=>k==='owner'?c.record.owner:F(k);
+    const out={scope:[],evidence:[],source:[],governance:[],aggregation:[],specialist:[]};
+    ['question','problem','level','owner','action'].forEach(k=>{if(!filled(v[k])) out.scope.push(why(F(k),nr));});
+    if(!filled(v.concepts)) out.evidence.push(why(F('concepts'),nr));
+    if(custom.gap) out.evidence.push(why(c.record.gaps,filled(v.gapDetails)?v.gapDetails:t('guide.c.gapRecorded')));
+    const sf=c.stages.sources.sourceFields;
+    const named=custom.sources.filter(s=>Object.values(s).some(filled));
+    if(!named.length&&!custom.records.length) out.source.push(t('guide.c.noSourceRecorded'));
+    named.forEach((s,i)=>{const nm=filled(s.name)?s.name:t('guide.c.source',{n:i+1});
+      ['access','availability'].forEach(k=>{const lab=`${nm} — ${sf[k]}`;
+        if(s[k]==='na') out.evidence.push(why(lab,optName('source','na')));
+        else if(s[k]!=='confirmed') out.source.push(why(lab,optName('source',s[k])));});});
+    custom.records.forEach(id=>{if(custom.rel[id]!=='confirmed') out.source.push(why(`${id} — ${c.stages.sources.relevance}`,optName('role',custom.rel[id])));});
+    c.stages.governance.fields.forEach(k=>{
+      if(!filled(v[k])) out.governance.push(why(RL(k),nr));
+      else if(v[k+'St']!=='confirmed') out.governance.push(why(RL(k),optName('role',v[k+'St'])));});
+    if(v.aggregated!=='yes') out.aggregation.push(why(F('aggregated'),optName('aggregated',v.aggregated)));
+    c.stages.safeguards.items.forEach(it=>{const s=custom.sg[it.id]; if(s==='confirmed') return;
+      out[['minimisation','aggregation','privacy'].includes(it.id)?'aggregation':'evidence'].push(why(it.name,optName('safeguard',s)));});
+    c.stages.safeguards.triggers.forEach(tr=>{if(custom.trig[tr.id]) out.specialist.push(tr.name);});
+    const order=['scope','evidence','source','governance','aggregation','specialist'];
+    const list=order.filter(k=>out[k].length).map(k=>({code:k,reasons:out[k]}));
+    return list.length?list:[{code:'ready',reasons:[t('guide.c.readyReason')]}];
+  }
+
+  /* Decision Record: built only from what was entered */
+  function customRecord(){
+    const c=C(), g=G(), v=custom.v, R=c.record, st=c.stages, nr=`<span class="guide-nr">${esc(t('guide.c.notRecorded'))}</span>`;
+    const txt=x=>filled(x)?`<span class="guide-pre">${esc(x)}</span>`:nr;
+    const ul=items=>items.length?`<ul class="guide-list">${items.map(x=>`<li>${x}</li>`).join('')}</ul>`:nr;
+    const lev=findLevel(v.level);
+    const named=custom.sources.filter(s=>Object.values(s).some(filled));
+    const srcName=(s,i)=>esc(filled(s.name)?s.name:t('guide.c.source',{n:i+1}));
+    const sf=st.sources.sourceFields;
+    const confirmed=st.safeguards.items.filter(it=>custom.sg[it.id]==='confirmed');
+    const unresolved=st.safeguards.items.filter(it=>custom.sg[it.id]!=='confirmed');
+    const trig=st.safeguards.triggers.filter(tr=>custom.trig[tr.id]);
+    const limits=named.flatMap((s,i)=>[['quality',s.quality],['comparability',s.comparability]].filter(([,x])=>filled(x)).map(([k,x])=>`${srcName(s,i)} — ${esc(sf[k])}: ${esc(x)}`));
+    const rows=[
+      [R.title,txt(v.title)],[R.question,txt(v.question)],[R.purpose,txt(v.problem)],[R.level,lev?esc(lev.name):nr],[R.owner,txt(v.owner)],
+      [R.concepts,txt(v.concepts)],
+      [R.sources,ul(named.map((s,i)=>[srcName(s,i),s.type,s.organisation].filter(filled).map((x,j)=>j?esc(x):x).join(' · ')))],
+      [R.access,ul(named.map((s,i)=>`${srcName(s,i)}: ${esc(sf.access)} — ${esc(optName('source',s.access))}; ${esc(sf.availability)} — ${esc(optName('source',s.availability))}`))],
+      [R.records,ul(custom.records.map(id=>{const r=D().records.find(x=>x.id===id);return `<span class="record-id">${esc(id)}</span> ${esc(r?r.concept:'')} — ${esc(st.sources.relevance)} ${esc(optName('role',custom.rel[id]))}`;}))],
+      [R.gaps,custom.gap?txt(v.gapDetails||t('guide.c.gapRecorded')):nr],
+      [R.roles,ul(st.governance.fields.map(k=>`${esc(k==='owner'?R.owner:c.fields[k].label)}: ${filled(v[k])?esc(v[k]):nr} (${esc(optName('role',v[k+'St']))})`))],
+      [R.confirmed,ul(confirmed.map(it=>esc(it.name)+(filled(custom.sgNotes[it.id])?` — ${esc(custom.sgNotes[it.id])}`:'')))],
+      [R.unresolved,ul(unresolved.map(it=>`${esc(it.name)}: ${esc(optName('safeguard',custom.sg[it.id]))}${filled(custom.sgNotes[it.id])?` — ${esc(custom.sgNotes[it.id])}`:''}`))],
+      [R.limitations,ul(limits)],
+      [R.specialist,trig.length?`${esc(trig.map(x=>x.name).join('; '))}. ${esc(st.safeguards.escalation)}`:nr],
+      [R.action,txt(v.action)],[R.indicators,txt(v.indicators)],[R.reviewDate,txt(v.reviewDate)],[R.conditions,txt(v.conditions)],
+      [R.authority,txt(v.authority)]
+    ];
+    const ready=customReadiness();
+    return `<h4 class="guide-record-title">${ico('file')}${esc(st.decision.recordTitle)}</h4>
+      <p class="guide-note">${ico('info')}${esc(st.decision.recordText)}</p>
+      <dl class="guide-record-list">${rows.map(([k,x])=>`<div><dt>${esc(k)}</dt><dd>${x}</dd></div>`).join('')}</dl>
+      <div class="guide-readiness"><h4>${esc(st.decision.readinessTitle)}</h4>
+        <ul>${ready.map(s=>`<li class="guide-status is-${s.code}"><p class="guide-status-name">${ico(s.code==='ready'?'checkCircle':s.code==='specialist'?'shield':'alert')}<strong>${esc(c.statuses[s.code])}</strong></p>
+          <p class="guide-status-why">${esc(t('guide.c.because'))}</p><ul class="guide-list">${s.reasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ul>
+        <p class="guide-note">${ico('info')}${esc(st.decision.readinessNote)}</p></div>
+      <p class="guide-authority">${ico('landmark')}<strong>${esc(g.finalAuthority)}</strong></p>
+      <p class="guide-record-boundary">${esc(c.boundary)}</p>
+      <p class="guide-print-row"><button type="button" class="button primary" data-cact="print">${ico('file')}${esc(t('guide.c.print'))}</button></p>`;
+  }
+
+  function renderCustom(announce){
+    const c=C(), g=G(), stages=g.stages, lev=findLevel(custom.v.level);
+    if(!custom.started){
+      return `<div class="guide-tree guide-define guide-custom">
+        <div class="guide-tree-head"><p class="guide-branch-label">${esc(c.routes.custom.name)}</p><h3 class="guide-define-title">${esc(c.definitionTitle)}</h3><p>${esc(c.definitionText)}</p></div>
+        <p class="guide-callout">${ico('lock')}<span>${esc(c.privacy)}</span></p>
+        <div class="guide-form">${c.definition.map(customField).join('')}</div>
+        <p class="guide-note">${ico('info')}${esc(c.memory)}</p>
+        <p class="guide-note">${ico('info')}${esc(c.boundary)}</p>
+        <p><button type="button" class="button primary" data-cact="start">${esc(t('guide.c.start'))}${ico('arrow')}</button></p>
+      </div>`;
+    }
+    const s=custom.stage, n=stages.length, stage=stages[s];
+    const state=i=>i===s?'current':(i<=custom.reached?'done':'todo');
+    const title=filled(custom.v.title)?custom.v.title:t('guide.c.untitled');
+    const steps=stages.map((x,i)=>`<li class="is-${state(i)}"><button type="button" data-stage="${i}"${i===s?' aria-current="step"':''}>
+        <span class="guide-dot" aria-hidden="true">${state(i)==='done'?svg('checkCircle'):i+1}</span>
+        <span class="guide-step-name">${esc(x.name)}</span>
+        <span class="guide-step-state">${esc(t('guide.state.'+state(i)))}</span></button></li>`).join('');
+    return `<div class="guide-tree guide-custom">
+        <div class="guide-branch is-ready" role="status">
+          <p class="guide-branch-label">${esc(t('guide.c.local'))}</p>
+          <p class="guide-path"><span>${ico(lev?levelIcons[lev.id]:'signpost')}${esc(lev?lev.name:t('guide.c.levelMissing'))}</span><span class="guide-arrow" aria-hidden="true">${svg('arrow')}</span><span id="cf-branch-title">${esc(title)}</span></p>
+          <p class="guide-branch-text">${esc(c.boundary)}</p>
+        </div>
+        <p class="guide-note">${ico('lock')}<span>${esc(c.privacy)} ${esc(c.memory)}</span></p>
+      </div>
+      <div class="guide-journey">
+        <nav class="guide-stepper" aria-label="${esc(t('guide.c.stagesLabel'))}"><ol>${steps}</ol></nav>
+        <section class="guide-stage guide-custom" aria-labelledby="guide-stage-title">
+          <p class="guide-stage-meta"><span class="guide-id">${esc(t('guide.c.local'))}</span>${esc(t('guide.stageOf',{i:s+1,n}))}</p>
+          <h3 id="guide-stage-title" tabindex="-1">${ico(stageIcons[s]||'signpost','guide-stage-ico')}${esc(stage.name)}</h3>
+          <div class="guide-stage-body">${customStageBody(stage.id)}</div>
+          <div class="guide-controls">
+            <button type="button" class="button secondary" data-guide="prev"${s===0?' disabled':''}><span class="ico guide-back" aria-hidden="true">${svg('arrow')}</span>${esc(t('guide.prev'))}</button>
+            ${s<n-1?`<button type="button" class="button primary" data-guide="next">${esc(t('guide.next',{name:stages[s+1].name}))}${ico('arrow')}</button>`:''}
+            <span class="guide-controls-aside">
+              <button type="button" class="guide-link" data-guide="change">${ico('pencil')}${esc(t('guide.c.changeLevel'))}</button>
+              <button type="button" class="guide-link" data-guide="restart">${ico('refresh')}${esc(t('guide.restart'))}</button>
+              <button type="button" class="guide-link" data-guide="routes">${ico('signpost')}${esc(t('guide.routeChange'))}</button>
+            </span>
+          </div>
+          <p class="visually-hidden" aria-live="polite">${announce?esc(t('guide.c.announce',{i:s+1,n,name:stage.name})):''}</p>
+        </section>
+      </div>`;
+  }
+
+  function setCustomStage(i,focus){
+    const n=G().stages.length;
+    custom.stage=Math.max(0,Math.min(n-1,i));
+    custom.reached=Math.max(custom.reached,custom.stage);
+    renderGuide({focus,announce:true});
+    if(guideRoot.querySelector('.guide-stage-body')) replay($('.guide-stage',guideRoot));
+  }
+  /* Store one entry and refresh only the parts that depend on it (no full re-render, so focus and caret stay put) */
+  function setCustomValue(el){
+    const [kind,a,b]=el.dataset.c.split(':');
+    if(el.type==='radio'&&!el.checked) return;
+    const val=el.type==='checkbox'?el.checked:el.value;
+    if(kind==='v') custom.v[a]=val;
+    else if(kind==='src') custom.sources[Number(a)][b]=val;
+    else if(kind==='rel') custom.rel[a]=val;
+    else if(kind==='sg') custom.sg[a]=val;
+    else if(kind==='sgn') custom.sgNotes[a]=val;
+    else if(kind==='trig') custom.trig[a]=val;
+    else if(kind==='gap') custom.gap=val;
+    else if(kind==='query'){custom.query=val;const r=$('#cf-results',guideRoot);if(r)r.innerHTML=customResults();return;}
+    const missing=$('#cf-missing',guideRoot); if(missing) missing.hidden=filled(custom.v.question)&&filled(custom.v.owner);
+    const esc2=$('#cf-escalation',guideRoot); if(esc2) esc2.hidden=!Object.values(custom.trig).some(Boolean);
+    const gap=$('#cf-gap',guideRoot); if(gap) gap.hidden=!custom.gap;
+    const ttl=$('#cf-branch-title',guideRoot); if(ttl) ttl.textContent=filled(custom.v.title)?custom.v.title:t('guide.c.untitled');
+    const rec=$('#cf-record',guideRoot); if(rec) rec.innerHTML=customRecord();
+  }
+  function customClick(event){
+    const step=event.target.closest('[data-stage]');
+    if(step){setCustomStage(Number(step.dataset.stage),`[data-stage="${step.dataset.stage}"]`);return;}
+    const g=event.target.closest('[data-guide]'), a=event.target.closest('[data-cact]');
+    const n=G().stages.length;
+    if(g){
+      const act=g.dataset.guide;
+      if(act==='prev') setCustomStage(custom.stage-1,custom.stage-1>0?'[data-guide="prev"]':'[data-guide="next"]');
+      else if(act==='next') setCustomStage(custom.stage+1,custom.stage+1<n-1?'[data-guide="next"]':'#guide-stage-title');
+      else if(act==='change'){
+        setCustomStage(0);
+        const target=$('input[name="cf-level"]:checked',guideRoot)||$('input[name="cf-level"]',guideRoot);
+        target?.closest('fieldset').scrollIntoView({block:'center',behavior:reducedMotion.matches?'auto':'smooth'});
+        target?.focus({preventScroll:true});
+      }else if(act==='restart'){
+        if(customHasEntries()&&!window.confirm(t('guide.c.restartConfirm'))) return;
+        custom=blankCustom();
+        renderGuide({focus:'#cf-title'});
+        $('.guide-tree',guideRoot).scrollIntoView({block:'start',behavior:reducedMotion.matches?'auto':'smooth'});
+      }
+      return;
+    }
+    if(!a) return;
+    const act=a.dataset.cact;
+    if(act==='start'){custom.started=true;custom.stage=custom.reached=0;renderGuide({focus:'#guide-stage-title',announce:true});}
+    else if(act==='addSource'){custom.sources.push({});renderGuide({focus:`#cf-src-${custom.sources.length-1}-name`});}
+    else if(act==='removeSource'){custom.sources.splice(Number(a.dataset.i),1);renderGuide({focus:'[data-cact="addSource"]'});}
+    else if(act==='addRecord'){if(!custom.records.includes(a.dataset.id))custom.records.push(a.dataset.id);renderGuide({focus:`#cf-rel-${CSS.escape(a.dataset.id)}`});}
+    else if(act==='removeRecord'){custom.records=custom.records.filter(x=>x!==a.dataset.id);delete custom.rel[a.dataset.id];renderGuide({focus:'#cf-search'});}
+    else if(act==='print'){
+      document.body.classList.add('guide-printing');
+      window.addEventListener('afterprint',()=>document.body.classList.remove('guide-printing'),{once:true});
+      window.print();
+    }
+  }
+
   if(guideRoot){
+    const onCustomInput=event=>{const el=event.target.closest('[data-c]');if(el&&guide.route==='custom')setCustomValue(el);};
+    guideRoot.addEventListener('input',onCustomInput);
     guideRoot.addEventListener('change',event=>{
-      const input=event.target.closest('input[type=radio]');if(!input)return;
+      const input=event.target.closest('input[type=radio]');
+      if(input&&input.name==='guide-route'){guide.route=input.value;renderGuide({focus:`input[name="guide-route"][value="${input.value}"]`});return;}
+      if(event.target.closest('[data-c]')){onCustomInput(event);return;}
+      if(!input)return;
       if(input.name==='guide-level') setGuideCombination(input.value,guide.family);
       else setGuideCombination(guide.level,input.value);
       renderGuide({focus:`input[name="${input.name}"][value="${CSS.escape(input.value)}"]`});
     });
     guideRoot.addEventListener('click',event=>{
+      if(event.target.closest('[data-guide="routes"]')){
+        const fs=$('#guide-routes',guideRoot);
+        fs.scrollIntoView({block:'start',behavior:reducedMotion.matches?'auto':'smooth'});
+        ($('input[name="guide-route"]:checked',fs)||$('input[name="guide-route"]',fs)).focus({preventScroll:true});
+        return;
+      }
+      if(guide.route==='custom'){customClick(event);return;}
       const step=event.target.closest('[data-stage]');
       if(step){setGuideStage(Number(step.dataset.stage),`[data-stage="${step.dataset.stage}"]`);return;}
       const action=event.target.closest('[data-guide]');if(!action)return;
@@ -404,6 +726,7 @@
   function applyGuideHash(){
     const m=/^#scenarios-guide-([A-Z]+)-([A-Z]+)$/.exec(location.hash);
     if(!m||!findFamily(m[1])||!findLevel(m[2])) return;
+    guide.route='example';
     setGuideCombination(m[2],m[1]); // keeps the current stage if this combination is already open (e.g. browser Back)
     renderGuide();
     requestAnimationFrame(()=>requestAnimationFrame(()=>{

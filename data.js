@@ -73,7 +73,121 @@ window.EDUDATA = {
     recordNote:'Linking a record to a scenario does not confirm access or authorise use of the underlying data.',
     workedExample:{record:'EDU-CORE-INF-001', families:['DII','DIN'],
       text:'Learner-accessible functional device availability is retained as the complete worked example because it directly supports the interactive prototype scenarios for investment in digital infrastructure and digital inclusion at all four governance levels.',
-      levelNote:'The same device-availability record may support a school repair decision, regional coordination, national investment planning or European comparison only when the aggregation, definition and quality are suitable for that level.'}
+      levelNote:'The same device-availability record may support a school repair decision, regional coordination, national investment planning or European comparison only when the aggregation, definition and quality are suitable for that level.'},
+    /* General route "Define another decision" (D3.1 v0.11 Section 4.1 Table 5A, Section 4.2 Table 5B; D3.2 v0.11 Section 1, Table 2A).
+       A structured schema: app.js renders the form from it. Field ids and option codes are not translated.
+       The user supplies every entry; nothing is suggested, inferred or decided. Entries stay in page memory only. */
+    custom: {
+      routes: {
+        example: {name:'Explore a worked example', text:'Use one of the reviewed EDUDATA examples to see how the six-stage method can be applied at school, regional, national or European level.'},
+        custom: {name:'Define another decision', text:'Apply the same six-stage method to another educational-data question that is not represented by the worked examples.'}
+      },
+      workedRule:'The sixteen combinations are worked examples produced by four scenario families × four governance levels. They demonstrate the general method and do not limit the decisions that may be examined through it.',
+      boundary:'A user-defined decision is a local application of the general EDUDATA method. It is not an approved scenario, is not added to the official scenario library, is not nationally validated, is not an approved source mapping, and is not an institutional decision or a legal or compliance approval.',
+      privacy:'Use generic descriptions and metadata only. Do not enter learner or teacher names, personal identifiers, special-category personal data, credentials, operational security information or raw learner or teacher records.',
+      memory:'Your entries stay in this browser tab only. They are not saved or sent anywhere and are lost when the page is closed or reloaded. Use Print / save as PDF to keep the Decision Record.',
+      definitionTitle:'Define the decision',
+      definitionText:'Describe the educational decision, select the governance level and identify the responsible decision owner. The guide starts an unfilled six-stage decision record; it does not invent scenario content or an outcome.',
+      /* field types: text, area, level (governance-level radios), choice (radio group using an option set), date */
+      fields: {
+        title:{label:'Decision title', hint:'A short generic name for the decision.'},
+        question:{type:'area', label:'What needs to be decided?', hint:'State the decision question.'},
+        problem:{type:'area', label:'What educational problem or need is being addressed?'},
+        level:{type:'level', label:'Governance level'},
+        owner:{label:'Who is expected to own the decision?', hint:'A role or body, not a person’s name.'},
+        action:{type:'area', label:'What educational or policy action could result from the decision?'},
+        users:{label:'Intended users of the result', hint:'Roles or groups, for example school leadership team or regional planning unit.'},
+        concepts:{type:'area', label:'Minimum data concepts required', hint:'List only the concepts the decision actually needs.'},
+        population:{label:'Relevant population'},
+        unit:{label:'Observation unit', hint:'For example school, class group, region or country.'},
+        granularity:{label:'Necessary level of detail or granularity'},
+        period:{label:'Reference period'},
+        aggregated:{type:'choice', options:'aggregated', label:'Is aggregated information sufficient?'},
+        framework:{label:'Relevant educational or policy framework'},
+        gapDetails:{type:'area', label:'Describe the evidence gap', hint:'Which concept is missing from the Index and what would be needed.'},
+        controller:{label:'Data owner or controller'},
+        steward:{label:'Data steward'},
+        validator:{label:'Source validator'},
+        authorised:{label:'Authorised users'},
+        authority:{label:'Competent final authority'},
+        approval:{type:'area', label:'Required approval or escalation route'},
+        indicators:{type:'area', label:'Monitoring indicators'},
+        reviewDate:{type:'date', label:'Review date'},
+        conditions:{type:'area', label:'Unresolved conditions', hint:'Anything that must still be confirmed before the competent authority can consider the case.'}
+      },
+      definition:['title','question','problem','level','owner','action'],
+      stages: {
+        purpose:{fields:['question','problem','users','level','owner','action'],
+          guidance:'A decision should have a clear educational purpose and a realistic action that could follow.',
+          missing:'The decision question and the decision owner have not been defined yet. Please record them; the guide does not fill them in.'},
+        data:{fields:['concepts','population','unit','granularity','period','aggregated','framework'],
+          principle:'Use only the minimum information necessary for the stated decision.',
+          note:'The guide does not recommend datasets. Any concept you list is your own entry, not a confirmed fact.'},
+        sources:{warning:'Listing a source does not confirm access rights or authorise its use.',
+          sourceFields:{name:'Source name', type:'Source type', organisation:'Responsible organisation or authority', access:'Access confirmed?', availability:'Availability status', update:'Update frequency', quality:'Known quality limitations', comparability:'Known comparability limitations'},
+          indexTitle:'Data Index records (metadata lookup)',
+          indexText:'Search the Data Index and select records that may be relevant. This is a metadata lookup only, not access to underlying data.',
+          indexNotes:['Worked-example links are illustrative, not exhaustive.','Selecting a record does not confirm access and does not authorise processing.','A record may support another decision only after its relevance and conditions have been checked for that decision.'],
+          relevance:'Relevance and conditions checked for this decision?',
+          gap:'No suitable Data Index record exists for a required concept',
+          gapNote:'Record the evidence gap rather than substituting an unrelated source.'},
+        governance:{fields:['controller','steward','validator','authorised','owner','authority','approval'],
+          warning:'The website does not determine legal or institutional authority. Responsibilities and access rights must be confirmed by the competent organisation.',
+          hint:'Name roles or bodies, not individual people.'},
+        safeguards:{items:[
+            {id:'purpose', name:'Clear educational purpose'},
+            {id:'minimisation', name:'Lawfulness and data minimisation'},
+            {id:'aggregation', name:'Appropriate aggregation'},
+            {id:'quality', name:'Data quality'},
+            {id:'comparability', name:'Comparability'},
+            {id:'privacy', name:'Privacy protection'},
+            {id:'accessibility', name:'Accessibility and inclusion'},
+            {id:'fairness', name:'Fair interpretation'},
+            {id:'transparency', name:'Transparency'},
+            {id:'oversight', name:'Human oversight'},
+            {id:'profiling', name:'Prevention of unsupported profiling or ranking'}],
+          notesLabel:'Notes or unresolved conditions',
+          triggersLegend:'Does the case involve any of the following?',
+          triggers:[
+            {id:'personal', name:'Personal data'},
+            {id:'sensitive', name:'Sensitive or special-category data'},
+            {id:'linkage', name:'Linking datasets'},
+            {id:'monitoring', name:'Systematic monitoring'},
+            {id:'ai', name:'AI-supported recommendations'},
+            {id:'affecting', name:'Decisions that affect individual people'}],
+          escalation:'Specialist privacy, legal, ethics or AI review may be required.',
+          separate:'This checklist does not replace the EDUDATA privacy and proportionality decision path or any legal approval.',
+          separateLink:'Open the privacy and proportionality decision path'},
+        decision:{fields:['action','indicators','reviewDate','conditions'],
+          recordTitle:'Decision Record',
+          recordText:'Generated only from the information entered above. Entries that were not recorded are shown as such.',
+          readinessTitle:'Readiness of the Decision Record',
+          readinessNote:'These statuses describe the completeness and readiness of the Decision Record. They do not replace the final decision of the competent authority.'}
+      },
+      options: {
+        source:[{id:'confirmed', name:'Confirmed'},{id:'tbc', name:'To be confirmed'},{id:'na', name:'Not available'},{id:'unknown', name:'Unknown'}],
+        role:[{id:'confirmed', name:'Confirmed'},{id:'tbc', name:'To be confirmed'},{id:'unknown', name:'Unknown'}],
+        safeguard:[{id:'confirmed', name:'Safeguard confirmed'},{id:'action', name:'Requires action'},{id:'unknown', name:'Status unknown'}],
+        aggregated:[{id:'yes', name:'Yes'},{id:'no', name:'No'},{id:'unknown', name:'Unknown'}]
+      },
+      /* Neutral readiness statuses (completeness checks only, see app.js customReadiness) */
+      statuses: {
+        ready:'Ready for consideration by the competent authority',
+        evidence:'Additional evidence required',
+        source:'Source validation required',
+        governance:'Governance responsibilities must be clarified',
+        aggregation:'Safer aggregation or data minimisation required',
+        specialist:'Specialist review may be required',
+        scope:'Decision scope should be revised'
+      },
+      record: {
+        title:'Decision title', question:'Decision question', purpose:'Educational purpose', level:'Governance level', owner:'Decision owner',
+        concepts:'Minimum data concepts', sources:'Possible sources', access:'Source-access status', records:'Relevant Data Index records',
+        roles:'Governance roles', confirmed:'Confirmed safeguards', unresolved:'Unresolved safeguards', limitations:'Quality or comparability limitations',
+        action:'Proposed action or intervention', indicators:'Monitoring indicators', reviewDate:'Review date', conditions:'Unresolved conditions',
+        authority:'Competent final authority', gaps:'Evidence gaps', specialist:'Specialist review'
+      }
+    }
   },
   partners: [
     {

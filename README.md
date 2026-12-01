@@ -12,6 +12,11 @@ The original folder is untouched.
   14 complete pre-validation Index records with validation banner and full metadata (D3.2 §6, Annex B; `recordMeta` in `data.js`,
   translated in all languages); governance-level fields and filter (D3.2 Table 15A); record-level validation form (D3.2 Annex C).
 - Same 7 tabs, routing, scenario keyboard navigation and Data Index filters.
+- Decision guide (Decision Scenarios tab, D3.1 v0.11 §4.1–4.2, D3.2 v0.11 Table 2A): two entry routes into the same six stages.
+  *Explore a worked example* is the unchanged sixteen-combination guide; *Define another decision* is a form-based six-stage
+  record built only from the user's entries (schema in `data.js` → `guide.custom`). It ends in a Decision Record with neutral
+  readiness statuses, never a yes/no answer. Entries stay in page memory only (no storage, no transmission); the record can be
+  kept with Print / save as PDF. Test: `node tools/guide_test.mjs [chrome-path] [baseline.json]` with the local server running.
 
 ## What changed (presentation only)
 - EDUDATA brand: stacked logo (`assets/brand/`), palette navy `#062432`, dark teal `#188275`, teal `#2daa9e`, coral `#e87e69`, sand `#eacd6e`;
