@@ -92,7 +92,11 @@
     partners:['role','summary','body'],
     records:['concept','definition','source','availability','ai','governance','note'],
     roles:'all', fieldGroups:'all', indexAiClasses:'all', aiClasses:'all', implementation:'all', diagrams:'all',
-    recordMeta:['definition','framework','population','unit','aggregation','period','collection','update','format','access','personal','quality','comparability','permitted','prohibited','interpretation','governance']
+    recordMeta:['definition','framework','population','unit','aggregation','period','collection','update','format','access','personal','quality','comparability','permitted','prohibited','interpretation','governance'],
+    /* decision guide: nested spec (ids such as SCH, DII or record codes stay untranslated) */
+    guide:{levels:['name','purpose','coordination','aggregation'],families:['name','data','sources','framework','result'],
+      stages:['name','practice'],sourcesNote:'all',confirm:'all',safeguards:'all',followUp:'all',finalAuthority:'all',
+      combinationRule:'all',recordNote:'all',workedExample:['text','levelNote']}
   };
 
   const clone=v=>JSON.parse(JSON.stringify(v));
@@ -107,13 +111,15 @@
   }
   function subset(){
     const out={};
-    for(const [key,spec] of Object.entries(DATA_FIELDS)){
-      if(!(key in BASE)) continue;
-      const v=BASE[key];
-      if(spec==='all'){out[key]=clone(v);continue;}
-      const pick=item=>{const o={};spec.forEach(f=>{if(item[f]!==undefined&&item[f]!=='')o[f]=clone(item[f]);});return o;};
-      out[key]=Array.isArray(v)?v.map(pick):Object.fromEntries(Object.entries(v).map(([k,item])=>[k,pick(item)]));
-    }
+    const take=(v,spec)=>{
+      if(spec==='all') return clone(v);
+      if(Array.isArray(spec)){
+        const pick=item=>{const o={};spec.forEach(f=>{if(item[f]!==undefined&&item[f]!=='')o[f]=clone(item[f]);});return o;};
+        return Array.isArray(v)?v.map(pick):(v&&spec.some(f=>f in v))?pick(v):Object.fromEntries(Object.entries(v).map(([k,item])=>[k,pick(item)]));
+      }
+      const o={};for(const [k,sub] of Object.entries(spec)) if(k in v) o[k]=take(v[k],sub);return o;
+    };
+    for(const [key,spec] of Object.entries(DATA_FIELDS)) if(key in BASE) out[key]=take(BASE[key],spec);
     return out;
   }
 

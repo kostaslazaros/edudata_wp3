@@ -734,7 +734,6 @@
     "h12b9f7b": "EDUDATA Model 1.0",
     "h1ho36yy": "Purpose, principles, design foundations, multilevel governance and data flow, decision cycle, evidence model, comparability, privacy and AI, scenarios, implementation, and Annexes A–H, including the multilevel governance matrix, consultation evidence, approval readiness and the Common Core country evidence matrix.",
     "hrt7m6j": "Download PDF",
-    "hmd82it": "Download DOCX",
     "hsqkbcv": "Digital Education Data Index",
     "h19cx09j": "Metadata schema with governance-level fields, admission and publication rules, Model 1.0 data scope, fourteen complete pre-validation records, governance, quality and AI classes, interactive Index specification, validation and maintenance, and Annexes A–E, including the record-level national validation form.",
     "hs8q5o9": "<span><strong>Status of these reports:</strong> complete English masters prepared for structured partner and national validation. No consortium sign-off or national record validation is claimed yet. Proposed governance assignments, country evidence and record-level confirmations stay visibly pending until authorised evidence is supplied.</span>",
@@ -1833,6 +1832,142 @@
         "prohibited": "Exposure of security incidents, individual staff ranking or comparison without service-model context.",
         "interpretation": "Ticket volume can reflect demand, reporting practice or service failure and must be read with capacity and coverage.",
         "governance": "source: provider/municipal/national; validation: national; decision use: provider/municipal; publication: consortium."
+      }
+    },
+    "guide": {
+      "levels": [
+        {
+          "name": "School level",
+          "purpose": "Design of an intervention at school level.",
+          "coordination": "School principal with appropriate pedagogical support.",
+          "aggregation": "Use the lowest necessary level of detail and confirm school-level authority and access."
+        },
+        {
+          "name": "Regional level",
+          "purpose": "Identification of needs and coordination of regional interventions.",
+          "coordination": "Competent regional or local education authority.",
+          "aggregation": "Appropriate aggregated data are required for the selected regional level."
+        },
+        {
+          "name": "National level",
+          "purpose": "Planning and evaluation of national education policy.",
+          "coordination": "Competent national education-policy bodies, such as IEP and the Ministry of Education, Religious Affairs and Sports, within their respective mandates.",
+          "aggregation": "Appropriate aggregated data are required for the selected national level."
+        },
+        {
+          "name": "European level",
+          "purpose": "Comparative mapping of needs and policy monitoring using harmonised indicators.",
+          "coordination": "Competent European and national bodies.",
+          "aggregation": "Appropriate aggregated and harmonised data are required for the selected European level."
+        }
+      ],
+      "families": [
+        {
+          "name": "Teacher professional development",
+          "data": [
+            "Digital competences",
+            "Previous professional development",
+            "Teaching practices",
+            "Available support"
+          ],
+          "sources": [
+            "SELFIEforTEACHERS — anonymous aggregated results, where available",
+            "Professional-development registers",
+            "Questionnaires"
+          ],
+          "framework": "DigCompEdu / SELFIE",
+          "result": "Targeted professional-development plan"
+        },
+        {
+          "name": "Investment in digital infrastructure",
+          "data": [
+            "Available equipment",
+            "Functional status",
+            "Connectivity",
+            "Actual use"
+          ],
+          "sources": [
+            "inventory.sch.gr",
+            "School census",
+            "SELFIE"
+          ],
+          "framework": "OECD / SELFIE",
+          "result": "Documented investment plan"
+        },
+        {
+          "name": "Digital inclusion",
+          "data": [
+            "Access to devices",
+            "Home connectivity",
+            "Accessibility needs",
+            "Participation in learning"
+          ],
+          "sources": [
+            "School data",
+            "Approved needs assessment"
+          ],
+          "framework": "DigComp / DigCompEdu",
+          "result": "Targeted digital-inclusion measures"
+        },
+        {
+          "name": "Introduction of an AI tool",
+          "data": [
+            "Pedagogical purpose",
+            "Data categories",
+            "Digital competences",
+            "Risks and safeguards"
+          ],
+          "sources": [
+            "Provider documentation",
+            "School-level inquiry",
+            "Compliance review"
+          ],
+          "framework": "GDPR / AI governance / DigCompEdu",
+          "result": "Documented decision to introduce or not introduce the tool"
+        }
+      ],
+      "stages": [
+        {
+          "name": "Purpose",
+          "practice": "State the decision purpose for the selected school, regional, national or European level."
+        },
+        {
+          "name": "Data",
+          "practice": "Identify only the indicative data needed for the selected scenario and avoid unnecessary detail."
+        },
+        {
+          "name": "Sources",
+          "practice": "Identify possible sources, state that access requires confirmation and use appropriate aggregation for the selected level."
+        },
+        {
+          "name": "Governance",
+          "practice": "Name the proposed coordinating role and confirm responsibilities, access rights and responsibility for validation."
+        },
+        {
+          "name": "Safeguards",
+          "practice": "Apply clear educational purpose, lawfulness and minimisation, quality and comparability checks, privacy protection and human oversight."
+        },
+        {
+          "name": "Decision",
+          "practice": "Record the result, baseline, intervention, monitoring indicators, review arrangements and the competent final authority."
+        }
+      ],
+      "sourcesNote": "Indicative sources in Greece; confirmation of access is required.",
+      "confirm": "Confirm responsibilities, access rights and responsibility for data validation.",
+      "safeguards": [
+        "Clear educational purpose",
+        "Lawfulness and data minimisation",
+        "Quality and comparability checks",
+        "Privacy protection",
+        "Human oversight"
+      ],
+      "followUp": "Record the baseline, design the intervention, define monitoring indicators and review the results.",
+      "finalAuthority": "The final decision belongs to the competent authority.",
+      "combinationRule": "The sixteen combinations are produced by four scenario families × four governance levels. They are explicit examples, not sixteen separate governance models.",
+      "recordNote": "Linking a record to a scenario does not confirm access or authorise use of the underlying data.",
+      "workedExample": {
+        "text": "Learner-accessible functional device availability is retained as the complete worked example because it directly supports the interactive prototype scenarios for investment in digital infrastructure and digital inclusion at all four governance levels.",
+        "levelNote": "The same device-availability record may support a school repair decision, regional coordination, national investment planning or European comparison only when the aggregation, definition and quality are suitable for that level."
       }
     }
   }

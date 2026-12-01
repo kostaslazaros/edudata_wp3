@@ -108,7 +108,51 @@
     "meta.lifecycle": "Ciclu de viață",
     "meta.lifecycleValue": "Creată pentru versiunea master în limba engleză v0.9; administratorul este desemnat la publicare; următoarea revizuire este declanșată de răspunsul național sau de o modificare semnificativă a sursei.",
     "meta.next": "Următoarea acțiune de validare",
-    "meta.nextValue": "Confirmarea termenului național, a sursei, a autorității, a metodei de calcul, a accesului, a calității, a utilizării permise, a referinței dovezii și a validatorului nominalizat."
+    "meta.nextValue": "Confirmarea termenului național, a sursei, a autorității, a metodei de calcul, a accesului, a calității, a utilizării permise, a referinței dovezii și a validatorului nominalizat.",
+    "guide.chooseLevel": "Selectați nivelul de guvernanță",
+    "guide.chooseFamily": "Selectați ce doriți să decideți",
+    "guide.levelFirst": "Selectați mai întâi un nivel de guvernanță.",
+    "guide.pending": "Combinația dintre scenariu și nivel va apărea aici.",
+    "guide.generated": "Combinația rezultată",
+    "guide.pathText": "Aceleași {n} etape se aplică fiecărei combinații. Parcurgeți-le în ordine sau selectați o etapă.",
+    "guide.stagesLabel": "Șase etape pentru {id}",
+    "guide.stageOf": "Etapa {i} din {n}",
+    "guide.practice": "Practica minimă:",
+    "guide.state.current": "Etapa curentă",
+    "guide.state.done": "Finalizată",
+    "guide.state.todo": "Neparcursă încă",
+    "guide.prev": "Anterior",
+    "guide.next": "Următorul: {name}",
+    "guide.change": "Modificați selecția",
+    "guide.restart": "Reluați",
+    "guide.announce": "{id}, etapa {i} din {n}: {name}",
+    "guide.purposeFor": "Scop – {level}",
+    "guide.data": "Date necesare orientative",
+    "guide.framework": "Cadru",
+    "guide.records": "Înregistrări din Indexul de date asociate cu {id}",
+    "guide.noRecords": "Nicio înregistrare din Indexul de date nu este încă asociată cu această combinație.",
+    "guide.worked": "Exemplu detaliat (D3.2)",
+    "guide.openRecord": "Deschideți înregistrarea {id} în Indexul de date",
+    "guide.sources": "Surse orientative",
+    "guide.aggregation": "Agregare",
+    "guide.coordination": "Coordonare propusă",
+    "guide.safeguards": "Garanții",
+    "guide.safeguardsCommon": "Garanțiile rămân comune tuturor combinațiilor, astfel încât scopul educațional, legalitatea, minimizarea, calitatea, comparabilitatea, confidențialitatea și supravegherea umană să nu se piardă atunci când se schimbă scara deciziei.",
+    "guide.result": "Rezultat",
+    "guide.followUp": "Monitorizare ulterioară",
+    "guide.level": "Nivel de guvernanță",
+    "guide.family": "Scenariu",
+    "guide.combination": "Combinație",
+    "guide.summary": "Toate cele șaisprezece combinații în format text",
+    "guide.summaryFamilies": "Patru familii de scenarii",
+    "guide.summaryLevels": "Patru niveluri de guvernanță",
+    "guide.summaryCommon": "Șase etape comune",
+    "guide.summaryIds": "Șaisprezece coduri de combinații",
+    "guide.governanceAll": "Guvernanță (toate combinațiile):",
+    "guide.col.id": "Cod",
+    "guide.col.purpose": "Scop",
+    "guide.col.stage": "Etapă",
+    "guide.openCombo": "Deschideți {id}: {family}, {level}"
   },
   "html": {
     "h1jele5i": "Salt la conținut",
@@ -437,18 +481,7 @@
     "h1g25y4l": "Vedeți dovezile utilizate în practică",
     "h1dnp33n": "Următorul: Scenarii decizionale",
     "h1mq0jyr": "Aplicarea Modelului",
-    "h1cnokoa": "Cinci scenarii decizionale",
-    "hz4d03q": "Scenariile utilizează aceeași structură în Grecia, Cipru, România și Finlanda, deși sistemele naționale și căile de acces diferă. Ele nu sunt instrucțiuni de a colecta fiecare măsură enumerată, iar niciun indicator nu reprezintă o explicație completă a comportamentului elevilor sau al personalului.",
-    "h1gvmqkj": "Decizie",
-    "hn6zduc": "Numiți întrebarea și responsabilul care își asumă decizia.",
     "h1wt8chw": "Dovezi",
-    "h58lugg": "Selectați conceptele minime necesare.",
-    "h2wk0tb": "Acțiune",
-    "hei96ko": "Alegeți un răspuns fezabil și proporțional.",
-    "haktdk0": "Rezultate",
-    "hceyy30": "Stabiliți măsuri și o dată de revizuire.",
-    "h11emcz1": "Garanție",
-    "h1hzylpf": "Precizați ce nu trebuie dedus sau automatizat.",
     "hsej5rb": "Roluri, verificări privind confidențialitatea și reguli privind IA",
     "h1yf79be": "Următorul: Guvernanță și garanții",
     "h1y4tg5e": "Responsabilitate, confidențialitate și IA",
@@ -542,7 +575,6 @@
     "hx9b5or": "Site-ul web este un nivel de prezentare structurată. Rapoartele rămân referința completă pentru Model, schema catalogului, acoperirea contractuală, anexe și citări.",
     "h12b9f7b": "Modelul EDUDATA 1.0",
     "hrt7m6j": "Descărcați PDF",
-    "hmd82it": "Descărcați DOCX",
     "hsqkbcv": "Indexul datelor privind educația digitală",
     "howl2dk": "Parcursul livrării",
     "hr0dfm2": "Foaia de parcurs până la publicare",
@@ -794,7 +826,18 @@
     "h1cdzlu": "Condițiile de calcul și de acces specifice fiecărei țări.",
     "h1td5kin": "Consemnările complete ale consultărilor naționale.",
     "h1867cvb": "Atribuirile de roluri pe mai multe niveluri aprobate.",
-    "h1qkt0c8": "Aprobarea consorțiului și avizarea formală finală."
+    "h1qkt0c8": "Aprobarea consorțiului și avizarea formală finală.",
+    "h1v10yir": "Ghid decizional interactiv",
+    "h17vsdz2": "Selectați un nivel de guvernanță și un scenariu decizional, apoi parcurgeți șase etape fixe: Scop, Date, Surse, Guvernanță, Garanții și Decizie. Succesiunea este un proces profesional ghidat, nu o decizie automată sau un răspuns al unui chatbot.",
+    "hp8xxt4": "Patru scenarii × patru niveluri · șase etape",
+    "hw6wxcj": "Alegeți un nivel și o decizie",
+    "h1cpb81d": "Cele șaisprezece combinații rezultă din patru familii de scenarii × patru niveluri de guvernanță. Ele sunt exemple explicite, nu șaisprezece modele de guvernanță distincte. Conținutul urmează D3.1 Versiunea 0.10, o copie de validare pre-finală în limba engleză.",
+    "h1pm2a1n": "Citiți înainte de a utiliza ghidul",
+    "h1m2de6w": "Sursele sunt orientative. Drepturile de acces nu sunt confirmate de acest site.",
+    "hw68c6z": "Peste nivelul școlii sunt necesare date agregate adecvate.",
+    "h13ogv28": "Responsabilitățile, drepturile de acces și responsabilitatea pentru validarea datelor trebuie confirmate.",
+    "h1cwiy3h": "Decizia finală aparține autorității competente. Ghidul nu produce o decizie instituțională automată.",
+    "hm10wqg": "Site-ul nu se conectează la sistemele informatice naționale și nu colectează și nu prelucrează date cu caracter personal. Validarea națională a conținutului scenariilor este în curs."
   },
   "attr": {
     "h12abj4a": "Pagina principală EDUDATA",
@@ -1790,6 +1833,142 @@
         "prohibited": "Expunerea incidentelor de securitate, clasamente individuale ale personalului sau comparații fără contextul modelului de servicii.",
         "interpretation": "Volumul de tichete poate reflecta cererea, practica de raportare sau defecțiuni ale serviciului și trebuie interpretat împreună cu capacitatea și acoperirea.",
         "governance": "sursă: furnizor/municipal/național; validare: națională; utilizare decizională: furnizor/municipal; publicare: consorțiu."
+      }
+    },
+    "guide": {
+      "levels": [
+        {
+          "name": "Nivelul școlii",
+          "purpose": "Proiectarea unei intervenții la nivelul școlii.",
+          "coordination": "Directorul școlii, cu sprijin pedagogic adecvat.",
+          "aggregation": "Utilizați cel mai redus nivel de detaliu necesar și confirmați competența și accesul la nivelul școlii."
+        },
+        {
+          "name": "Nivel regional",
+          "purpose": "Identificarea nevoilor și coordonarea intervențiilor regionale.",
+          "coordination": "Autoritatea educațională regională sau locală competentă.",
+          "aggregation": "Pentru nivelul regional selectat sunt necesare date agregate adecvate."
+        },
+        {
+          "name": "Nivel național",
+          "purpose": "Planificarea și evaluarea politicii educaționale naționale.",
+          "coordination": "Organismele naționale competente în domeniul politicii educaționale, cum ar fi IEP și Ministerul Educației, Afacerilor Religioase și Sportului, în limitele mandatelor lor.",
+          "aggregation": "Pentru nivelul național selectat sunt necesare date agregate adecvate."
+        },
+        {
+          "name": "Nivel european",
+          "purpose": "Cartografierea comparativă a nevoilor și monitorizarea politicilor pe baza unor indicatori armonizați.",
+          "coordination": "Organismele europene și naționale competente.",
+          "aggregation": "Pentru nivelul european selectat sunt necesare date agregate și armonizate adecvate."
+        }
+      ],
+      "families": [
+        {
+          "name": "Dezvoltarea profesională a cadrelor didactice",
+          "data": [
+            "Competențe digitale",
+            "Dezvoltare profesională anterioară",
+            "Practici didactice",
+            "Sprijin disponibil"
+          ],
+          "sources": [
+            "SELFIEforTEACHERS — rezultate agregate anonime, acolo unde sunt disponibile",
+            "Registre de dezvoltare profesională",
+            "Chestionare"
+          ],
+          "framework": "DigCompEdu / SELFIE",
+          "result": "Plan de dezvoltare profesională țintit"
+        },
+        {
+          "name": "Investiții în infrastructura digitală",
+          "data": [
+            "Echipamente disponibile",
+            "Stare de funcționare",
+            "Conectivitate",
+            "Utilizare efectivă"
+          ],
+          "sources": [
+            "inventory.sch.gr",
+            "Recensământul școlar",
+            "SELFIE"
+          ],
+          "framework": "OCDE / SELFIE",
+          "result": "Plan de investiții documentat"
+        },
+        {
+          "name": "Incluziune digitală",
+          "data": [
+            "Acces la dispozitive",
+            "Conectivitate la domiciliu",
+            "Nevoi de accesibilitate",
+            "Participare la învățare"
+          ],
+          "sources": [
+            "Date ale școlii",
+            "Evaluare aprobată a nevoilor"
+          ],
+          "framework": "DigComp / DigCompEdu",
+          "result": "Măsuri țintite de incluziune digitală"
+        },
+        {
+          "name": "Introducerea unui instrument IA",
+          "data": [
+            "Scop pedagogic",
+            "Categorii de date",
+            "Competențe digitale",
+            "Riscuri și garanții"
+          ],
+          "sources": [
+            "Documentația furnizorului",
+            "Analiză la nivelul școlii",
+            "Verificarea conformității"
+          ],
+          "framework": "GDPR / guvernanța IA / DigCompEdu",
+          "result": "Decizie documentată de a introduce sau de a nu introduce instrumentul"
+        }
+      ],
+      "stages": [
+        {
+          "name": "Scop",
+          "practice": "Formulați scopul deciziei pentru nivelul selectat: școlar, regional, național sau european."
+        },
+        {
+          "name": "Date",
+          "practice": "Identificați doar datele orientative necesare pentru scenariul selectat și evitați detaliile inutile."
+        },
+        {
+          "name": "Surse",
+          "practice": "Identificați sursele posibile, precizați că accesul necesită confirmare și utilizați o agregare adecvată nivelului selectat."
+        },
+        {
+          "name": "Guvernanță",
+          "practice": "Numiți rolul de coordonare propus și confirmați responsabilitățile, drepturile de acces și responsabilitatea pentru validare."
+        },
+        {
+          "name": "Garanții",
+          "practice": "Aplicați un scop educațional clar, legalitate și minimizare, verificări de calitate și comparabilitate, protecția vieții private și supraveghere umană."
+        },
+        {
+          "name": "Decizie",
+          "practice": "Consemnați rezultatul, situația de referință, intervenția, indicatorii de monitorizare, modalitățile de revizuire și autoritatea competentă care decide în final."
+        }
+      ],
+      "sourcesNote": "Surse orientative în Grecia; este necesară confirmarea accesului.",
+      "confirm": "Confirmați responsabilitățile, drepturile de acces și responsabilitatea pentru validarea datelor.",
+      "safeguards": [
+        "Scop educațional clar",
+        "Legalitate și minimizarea datelor",
+        "Verificări de calitate și comparabilitate",
+        "Protecția vieții private",
+        "Supraveghere umană"
+      ],
+      "followUp": "Consemnați situația de referință, proiectați intervenția, definiți indicatorii de monitorizare și revizuiți rezultatele.",
+      "finalAuthority": "Decizia finală aparține autorității competente.",
+      "combinationRule": "Cele șaisprezece combinații rezultă din patru familii de scenarii × patru niveluri de guvernanță. Ele sunt exemple explicite, nu șaisprezece modele de guvernanță distincte.",
+      "recordNote": "Asocierea unei înregistrări cu un scenariu nu confirmă accesul și nu autorizează utilizarea datelor de bază.",
+      "workedExample": {
+        "text": "Disponibilitatea dispozitivelor funcționale accesibile elevilor este păstrată ca exemplu detaliat complet, deoarece susține direct scenariile prototipului interactiv privind investițiile în infrastructura digitală și incluziunea digitală la toate cele patru niveluri de guvernanță.",
+        "levelNote": "Aceeași înregistrare privind disponibilitatea dispozitivelor poate susține o decizie de reparație la nivelul școlii, coordonarea regională, planificarea investițiilor naționale sau comparația europeană numai atunci când agregarea, definiția și calitatea sunt adecvate nivelului respectiv."
       }
     }
   }

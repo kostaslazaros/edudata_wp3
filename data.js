@@ -40,7 +40,7 @@ window.EDUDATA = {
      The sixteen combinations are generated as families x levels; the wording below is the approved table text.
      Stage content: Purpose = level.purpose; Data = family.data + family.framework; Sources = sourcesNote + family.sources
      + level.aggregation; Governance = level.coordination + confirm; Safeguards = safeguards; Decision = family.result
-     + followUp + finalAuthority. Not translated yet (English only until partner review). */
+     + followUp + finalAuthority. Translated via i18n/src/<lang>.json (data.guide). */
   guide: {
     levels: [
       {id:'SCH', name:'School level', purpose:'Design of an intervention at school level.', coordination:'School principal with appropriate pedagogical support.', aggregation:'Use the lowest necessary level of detail and confirm school-level authority and access.'},

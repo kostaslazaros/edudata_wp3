@@ -107,7 +107,51 @@
     "meta.lifecycle": "Elinkaari",
     "meta.lifecycleValue": "Laadittu englanninkieliseen perusversioon v0.9; ylläpitäjä nimetään julkaisun yhteydessä; seuraavan tarkistuksen käynnistää kansallinen vastaus tai olennainen muutos lähteessä.",
     "meta.next": "Seuraava validointitoimi",
-    "meta.nextValue": "Vahvista kansallinen termi, lähde, vastuutaho, laskentatapa, pääsy, laatu, sallittu käyttö, viite näyttöön ja nimetty validoija."
+    "meta.nextValue": "Vahvista kansallinen termi, lähde, vastuutaho, laskentatapa, pääsy, laatu, sallittu käyttö, viite näyttöön ja nimetty validoija.",
+    "guide.chooseLevel": "Valitse tiedonhallinnan taso",
+    "guide.chooseFamily": "Valitse, mistä haluat päättää",
+    "guide.levelFirst": "Valitse ensin tiedonhallinnan taso.",
+    "guide.pending": "Skenaarion ja tason yhdistelmä näkyy tässä.",
+    "guide.generated": "Muodostunut yhdistelmä",
+    "guide.pathText": "Samat {n} vaihetta koskevat jokaista yhdistelmää. Etene niissä järjestyksessä tai valitse vaihe.",
+    "guide.stagesLabel": "Kuusi vaihetta: {id}",
+    "guide.stageOf": "Vaihe {i}/{n}",
+    "guide.practice": "Vähimmäiskäytäntö:",
+    "guide.state.current": "Nykyinen vaihe",
+    "guide.state.done": "Valmis",
+    "guide.state.todo": "Ei vielä käyty",
+    "guide.prev": "Edellinen",
+    "guide.next": "Seuraavaksi: {name}",
+    "guide.change": "Muuta valintaa",
+    "guide.restart": "Aloita alusta",
+    "guide.announce": "{id}, vaihe {i}/{n}: {name}",
+    "guide.purposeFor": "Tarkoitus – {level}",
+    "guide.data": "Suuntaa antavat tarvittavat tiedot",
+    "guide.framework": "Viitekehys",
+    "guide.records": "Yhdistelmään {id} liitetyt Tietoindeksin tietueet",
+    "guide.noRecords": "Tähän yhdistelmään ei ole vielä liitetty Tietoindeksin tietuetta.",
+    "guide.worked": "Esimerkki käytännössä (D3.2)",
+    "guide.openRecord": "Avaa tietue {id} Tietoindeksissä",
+    "guide.sources": "Suuntaa antavat lähteet",
+    "guide.aggregation": "Koostaminen",
+    "guide.coordination": "Ehdotettu koordinointi",
+    "guide.safeguards": "Suojatoimet",
+    "guide.safeguardsCommon": "Suojatoimet ovat samat kaikissa yhdistelmissä, jotta koulutuksellinen tarkoitus, lainmukaisuus, minimointi, laatu, vertailtavuus, yksityisyys ja ihmisen valvonta säilyvät, kun päätöksen mittakaava muuttuu.",
+    "guide.result": "Tulos",
+    "guide.followUp": "Jatkotoimet",
+    "guide.level": "Tiedonhallinnan taso",
+    "guide.family": "Skenaario",
+    "guide.combination": "Yhdistelmä",
+    "guide.summary": "Kaikki kuusitoista yhdistelmää tekstinä",
+    "guide.summaryFamilies": "Neljä skenaarioryhmää",
+    "guide.summaryLevels": "Neljä tiedonhallinnan tasoa",
+    "guide.summaryCommon": "Kuusi yhteistä vaihetta",
+    "guide.summaryIds": "Kuusitoista yhdistelmätunnusta",
+    "guide.governanceAll": "Tiedonhallinta (kaikki yhdistelmät):",
+    "guide.col.id": "Tunnus",
+    "guide.col.purpose": "Tarkoitus",
+    "guide.col.stage": "Vaihe",
+    "guide.openCombo": "Avaa {id}: {family}, {level}"
   },
   "html": {
     "h1jele5i": "Siirry sisältöön",
@@ -436,18 +480,7 @@
     "h1g25y4l": "Katso, miten näyttöä käytetään käytännössä",
     "h1dnp33n": "Seuraavaksi: Päätösskenaariot",
     "h1mq0jyr": "Mallin soveltaminen",
-    "h1cnokoa": "Viisi päätösskenaariota",
-    "hz4d03q": "Skenaarioissa käytetään samaa rakennetta Kreikassa, Kyproksella, Romaniassa ja Suomessa, vaikka kansalliset järjestelmät ja pääsyreitit eroavat toisistaan. Ne eivät ole ohjeita kerätä jokaista lueteltua mittaria, eikä mikään indikaattori selitä täysin oppijoiden tai henkilöstön käyttäytymistä.",
-    "h1gvmqkj": "Päätös",
-    "hn6zduc": "Nimeä kysymys ja vastuullinen omistaja.",
     "h1wt8chw": "Näyttö",
-    "h58lugg": "Valitse välttämättömät käsitteet, ei enempää.",
-    "h2wk0tb": "Toimenpide",
-    "hei96ko": "Valitse toteutettavissa oleva ja oikeasuhtainen toimenpide.",
-    "haktdk0": "Tulokset",
-    "hceyy30": "Määritä mittarit ja arviointipäivä.",
-    "h11emcz1": "Suojatoimi",
-    "h1hzylpf": "Kerro, mitä ei saa päätellä tai automatisoida.",
     "hsej5rb": "Roolit, yksityisyyden suojan tarkistukset ja tekoälyn säännöt",
     "h1yf79be": "Seuraavaksi: Tiedonhallinta ja suojatoimet",
     "h1y4tg5e": "Vastuu, yksityisyys ja tekoäly",
@@ -541,7 +574,6 @@
     "hx9b5or": "Verkkosivusto on jäsennelty esitystapa. Raportit ovat edelleen mallin, luettelon skeeman, sopimuksen kattavuuden, liitteiden ja lähdeviitteiden täydellinen lähde.",
     "h12b9f7b": "EDUDATA-malli 1.0",
     "hrt7m6j": "Lataa PDF",
-    "hmd82it": "Lataa DOCX",
     "hsqkbcv": "Digitaalisen koulutuksen tietoindeksi",
     "howl2dk": "Toimituspolku",
     "hr0dfm2": "Tiekartta julkaisuun",
@@ -793,7 +825,18 @@
     "h1cdzlu": "Maakohtaiset laskentatavat ja pääsyehdot.",
     "h1td5kin": "Täytetyt maakohtaisten kuulemisten muistiinpanot.",
     "h1867cvb": "Hyväksytty monitasoinen roolien jako.",
-    "h1qkt0c8": "Konsortion hyväksyntä ja virallinen vahvistus."
+    "h1qkt0c8": "Konsortion hyväksyntä ja virallinen vahvistus.",
+    "h1v10yir": "Vuorovaikutteinen päätösopas",
+    "h17vsdz2": "Valitse tiedonhallinnan taso ja päätösskenaario ja etene sitten kuuden kiinteän vaiheen läpi: Tarkoitus, Tiedot, Lähteet, Tiedonhallinta, Suojatoimet ja Päätös. Eteneminen on ohjattu ammatillinen prosessi, ei automaattinen päätös eikä chatbotin vastaus.",
+    "hp8xxt4": "Neljä skenaariota × neljä tasoa · kuusi vaihetta",
+    "hw6wxcj": "Valitse taso ja päätös",
+    "h1cpb81d": "Kuusitoista yhdistelmää muodostuu neljästä skenaarioryhmästä × neljästä tiedonhallinnan tasosta. Ne ovat havainnollisia esimerkkejä, eivät kuuttatoista erillistä tiedonhallintamallia. Sisältö perustuu D3.1:n versioon 0.10, joka on englanninkielinen validointia edeltävä kopio.",
+    "h1pm2a1n": "Lue ennen oppaan käyttöä",
+    "h1m2de6w": "Lähteet ovat suuntaa antavia. Tämä verkkosivusto ei vahvista käyttöoikeuksia.",
+    "hw68c6z": "Koulutason yläpuolella tarvitaan asianmukaisesti koostettuja tietoja.",
+    "h13ogv28": "Vastuut, käyttöoikeudet ja vastuu tietojen validoinnista on vahvistettava.",
+    "h1cwiy3h": "Lopullisen päätöksen tekee toimivaltainen viranomainen. Opas ei tuota automaattista hallinnollista päätöstä.",
+    "hm10wqg": "Verkkosivusto ei ole yhteydessä kansallisiin tietojärjestelmiin eikä kerää tai käsittele henkilötietoja. Skenaarioiden sisällön kansallinen validointi on kesken."
   },
   "attr": {
     "h12abj4a": "EDUDATA-etusivu",
@@ -1789,6 +1832,142 @@
         "prohibited": "Tietoturvapoikkeamien paljastaminen, yksittäisten työntekijöiden paremmuusjärjestys tai vertailu ilman palvelumallin kontekstia.",
         "interpretation": "Tukipyyntöjen määrä voi kertoa kysynnästä, ilmoituskäytännöistä tai palvelun puutteista, ja sitä on tulkittava yhdessä kapasiteetin ja kattavuuden kanssa.",
         "governance": "lähde: koulutuksen järjestäjä/kunta/kansallinen; validointi: kansallinen; päätöskäyttö: koulutuksen järjestäjä/kunta; julkaisu: konsortio."
+      }
+    },
+    "guide": {
+      "levels": [
+        {
+          "name": "Koulutaso",
+          "purpose": "Koulutason toimenpiteen suunnittelu.",
+          "coordination": "Rehtori asianmukaisen pedagogisen tuen kanssa.",
+          "aggregation": "Käytä alhaisinta tarpeellista tarkkuustasoa ja vahvista koulutason toimivalta ja tietojen saatavuus."
+        },
+        {
+          "name": "Alueellinen taso",
+          "purpose": "Tarpeiden tunnistaminen ja alueellisten toimenpiteiden koordinointi.",
+          "coordination": "Toimivaltainen alueellinen tai paikallinen opetusviranomainen.",
+          "aggregation": "Valitulla alueellisella tasolla tarvitaan asianmukaisesti koostettuja tietoja."
+        },
+        {
+          "name": "Kansallinen taso",
+          "purpose": "Kansallisen koulutuspolitiikan suunnittelu ja arviointi.",
+          "coordination": "Toimivaltaiset kansalliset koulutuspoliittiset toimijat, kuten IEP sekä opetus-, uskonasiain- ja urheiluministeriö, kukin oman toimivaltansa puitteissa.",
+          "aggregation": "Valitulla kansallisella tasolla tarvitaan asianmukaisesti koostettuja tietoja."
+        },
+        {
+          "name": "Eurooppalainen taso",
+          "purpose": "Tarpeiden vertaileva kartoitus ja politiikan seuranta yhdenmukaistettujen indikaattoreiden avulla.",
+          "coordination": "Toimivaltaiset eurooppalaiset ja kansalliset toimijat.",
+          "aggregation": "Valitulla eurooppalaisella tasolla tarvitaan asianmukaisesti koostettuja ja yhdenmukaistettuja tietoja."
+        }
+      ],
+      "families": [
+        {
+          "name": "Opettajien ammatillinen kehittyminen",
+          "data": [
+            "Digitaalinen osaaminen",
+            "Aiempi täydennyskoulutus",
+            "Opetuskäytännöt",
+            "Saatavilla oleva tuki"
+          ],
+          "sources": [
+            "SELFIEforTEACHERS — anonyymit koostetut tulokset, jos saatavilla",
+            "Täydennyskoulutusrekisterit",
+            "Kyselyt"
+          ],
+          "framework": "DigCompEdu / SELFIE",
+          "result": "Kohdennettu ammatillisen kehittymisen suunnitelma"
+        },
+        {
+          "name": "Investoinnit digitaaliseen infrastruktuuriin",
+          "data": [
+            "Käytettävissä olevat laitteet",
+            "Toimintakunto",
+            "Verkkoyhteydet",
+            "Todellinen käyttö"
+          ],
+          "sources": [
+            "inventory.sch.gr",
+            "Koulujen tilastokysely",
+            "SELFIE"
+          ],
+          "framework": "OECD / SELFIE",
+          "result": "Dokumentoitu investointisuunnitelma"
+        },
+        {
+          "name": "Digitaalinen osallisuus",
+          "data": [
+            "Laitteiden saatavuus",
+            "Kodin verkkoyhteys",
+            "Saavutettavuustarpeet",
+            "Osallistuminen oppimiseen"
+          ],
+          "sources": [
+            "Koulun tiedot",
+            "Hyväksytty tarvearvio"
+          ],
+          "framework": "DigComp / DigCompEdu",
+          "result": "Kohdennetut digitaalisen osallisuuden toimenpiteet"
+        },
+        {
+          "name": "Tekoälytyökalun käyttöönotto",
+          "data": [
+            "Pedagoginen tarkoitus",
+            "Tietoluokat",
+            "Digitaalinen osaaminen",
+            "Riskit ja suojatoimet"
+          ],
+          "sources": [
+            "Toimittajan dokumentaatio",
+            "Koulutason selvitys",
+            "Vaatimustenmukaisuuden arviointi"
+          ],
+          "framework": "GDPR / tekoälyn hallinta / DigCompEdu",
+          "result": "Dokumentoitu päätös työkalun käyttöönotosta tai käyttöön ottamatta jättämisestä"
+        }
+      ],
+      "stages": [
+        {
+          "name": "Tarkoitus",
+          "practice": "Määritä päätöksen tarkoitus valitulla koulu-, alue-, kansallisella tai eurooppalaisella tasolla."
+        },
+        {
+          "name": "Tiedot",
+          "practice": "Tunnista vain valitun skenaarion edellyttämät suuntaa antavat tiedot ja vältä tarpeetonta yksityiskohtaisuutta."
+        },
+        {
+          "name": "Lähteet",
+          "practice": "Tunnista mahdolliset lähteet, totea, että tietojen saatavuus on vahvistettava, ja käytä valitulle tasolle sopivaa koostamista."
+        },
+        {
+          "name": "Tiedonhallinta",
+          "practice": "Nimeä ehdotettu koordinoiva rooli ja vahvista vastuut, käyttöoikeudet ja vastuu validoinnista."
+        },
+        {
+          "name": "Suojatoimet",
+          "practice": "Varmista selkeä koulutuksellinen tarkoitus, lainmukaisuus ja minimointi, laadun ja vertailtavuuden tarkistukset, yksityisyyden suoja ja ihmisen valvonta."
+        },
+        {
+          "name": "Päätös",
+          "practice": "Kirjaa tulos, lähtötaso, toimenpide, seurantaindikaattorit, arviointijärjestelyt ja lopullisesta päätöksestä vastaava toimivaltainen viranomainen."
+        }
+      ],
+      "sourcesNote": "Suuntaa antavia lähteitä Kreikassa; tietojen saatavuus on vahvistettava.",
+      "confirm": "Vahvista vastuut, käyttöoikeudet ja vastuu tietojen validoinnista.",
+      "safeguards": [
+        "Selkeä koulutuksellinen tarkoitus",
+        "Lainmukaisuus ja tietojen minimointi",
+        "Laadun ja vertailtavuuden tarkistukset",
+        "Yksityisyyden suoja",
+        "Ihmisen valvonta"
+      ],
+      "followUp": "Kirjaa lähtötaso, suunnittele toimenpide, määritä seurantaindikaattorit ja arvioi tulokset.",
+      "finalAuthority": "Lopullisen päätöksen tekee toimivaltainen viranomainen.",
+      "combinationRule": "Kuusitoista yhdistelmää muodostuu neljästä skenaarioryhmästä × neljästä tiedonhallinnan tasosta. Ne ovat havainnollisia esimerkkejä, eivät kuuttatoista erillistä tiedonhallintamallia.",
+      "recordNote": "Tietueen liittäminen skenaarioon ei vahvista tietojen saatavuutta eikä anna lupaa taustalla olevien tietojen käyttöön.",
+      "workedExample": {
+        "text": "Oppijoiden käytettävissä olevien toimivien laitteiden saatavuus säilytetään täydellisenä esimerkkinä, koska se tukee suoraan vuorovaikutteisen prototyypin skenaarioita, jotka koskevat investointeja digitaaliseen infrastruktuuriin ja digitaalista osallisuutta kaikilla neljällä tiedonhallinnan tasolla.",
+        "levelNote": "Sama laitteiden saatavuutta koskeva tietue voi tukea koulun korjauspäätöstä, alueellista koordinointia, kansallista investointisuunnittelua tai eurooppalaista vertailua vain, jos koostaminen, määritelmä ja laatu sopivat kyseiselle tasolle."
       }
     }
   }
