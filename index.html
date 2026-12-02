@@ -219,6 +219,32 @@
           <tr><td>FAIR principles</td><td>Findable, accessible, interoperable and reusable metadata.</td><td>Accessible means under stated conditions, not necessarily open access.</td></tr>
           <tr><td>Project AI guidance</td><td>Responsible, trustworthy and purpose-linked future AI use.</td><td>Machine readability does not create permission for training, profiling or high-stakes automation.</td></tr>
         </tbody></table></div>
+        <div class="table-block" id="model-oecd">
+          <h3>OECD seven-domain structural scaffold</h3>
+          <p>The project proposal requires the OECD Analytical Framework to serve as the primary structural scaffold of the EDUDATA Model. Its seven domains therefore organise the policy scope of the Model, while the governance matrix defines responsibilities and the six-stage guide defines the decision process. The matrix covers the school, regional or municipal, national and European levels. It does not assign national legal mandates; those remain subject to partner validation and the multilevel responsibility matrix.</p>
+          <p><strong>OECD policy domains across the four EDUDATA governance levels</strong></p>
+          <div class="responsive-table"><table class="compact"><thead><tr><th>OECD domain</th><th>School level</th><th>Regional/municipal level</th><th>National level</th><th>European level</th></tr></thead><tbody>
+          <tr><td>Governance</td><td>Define the local decision, authorised users, interpretation and review.</td><td>Coordinate shared services, handovers and escalation where this level has a mandate.</td><td>Set mandates, standards, validation routes and national accountability.</td><td>Support common principles, comparability and reporting without replacing national authority.</td></tr>
+          <tr><td>Pedagogy</td><td>Use evidence to improve digital teaching and learning practices.</td><td>Coordinate pedagogical support and identify cross-school needs.</td><td>Monitor implementation and evaluate education-policy interventions.</td><td>Compare pedagogical use of technology through aligned concepts and frameworks.</td></tr>
+          <tr><td>Infrastructure</td><td>Record functionality, accessibility, connectivity and actual use.</td><td>Coordinate shared infrastructure, technical support and service coverage.</td><td>Plan investment, monitor access and assess territorial equity.</td><td>Support comparable monitoring of digital access and infrastructure conditions.</td></tr>
+          <tr><td>Capacity building</td><td>Identify professional-development needs and review supported practice.</td><td>Coordinate provision and aggregate needs across schools or providers.</td><td>Plan and evaluate national professional-development policy.</td><td>Compare professional-development needs and participation through aligned metadata.</td></tr>
+          <tr><td>Human resources</td><td>Clarify staff roles, readiness, workload and support capacity.</td><td>Coordinate specialist capacity and deployment where applicable.</td><td>Support workforce planning, role definition and capability development.</td><td>Compare workforce and readiness concepts without ranking individuals.</td></tr>
+          <tr><td>Funding</td><td>Document needs, resource use and the expected educational benefit.</td><td>Coordinate allocation for shared or territorial priorities.</td><td>Design, allocate and evaluate national funding programmes.</td><td>Use comparable information where a common methodology and mandate exist.</td></tr>
+          <tr><td>Monitoring</td><td>Set a baseline, indicators, review date and responsible decision owner.</td><td>Monitor regional trends, service outcomes and unresolved inequalities.</td><td>Monitor strategy implementation, quality, equity and system outcomes.</td><td>Support harmonised indicators and policy monitoring with visible limitations.</td></tr>
+        </tbody></table></div>
+          <p>The operational data domains in the Common Data Core are deliberately more specific than the seven OECD policy domains. The crosswalk below preserves both structures: OECD supplies the policy architecture, while EDUDATA concepts and Index identifiers supply the evidence layer used in decisions.</p>
+          <p><strong>Crosswalk from OECD domains to EDUDATA evidence and worked examples</strong></p>
+          <div class="responsive-table"><table class="compact"><thead><tr><th>OECD domain</th><th>EDUDATA concepts and evidence</th><th>Related worked examples</th><th>Illustrative Data Index records</th></tr></thead><tbody>
+          <tr><td>Governance</td><td>Authority, validation, access, decision ownership and accountability.</td><td>All four scenario families.</td><td>Governance metadata in every record; EDU-CY-EDEA-001; EDU-RO-EWS-001.</td></tr>
+          <tr><td>Pedagogy</td><td>Teaching practices, assessment, learning participation and pedagogical use of digital or AI tools.</td><td>Teacher professional development; Introduction of an AI tool.</td><td>EDU-CORE-TEA-003; EDU-CORE-PER-001/002; EDU-CY-EDEA-001.</td></tr>
+          <tr><td>Infrastructure</td><td>Functional devices, connectivity, accessibility and technical support.</td><td>Infrastructure investment; Digital inclusion; Introduction of an AI tool.</td><td>EDU-CORE-INF-001/002/003; EDU-GR-INF-001.</td></tr>
+          <tr><td>Capacity building</td><td>Professional-development participation, digital competence and available support.</td><td>Teacher professional development; Introduction of an AI tool.</td><td>EDU-CORE-TEA-001/003; EDU-FI-WELL-001.</td></tr>
+          <tr><td>Human resources</td><td>Workforce profile, assignment, readiness, wellbeing and support capacity.</td><td>Teacher professional development; Introduction of an AI tool.</td><td>EDU-CORE-TEA-001/002/003; EDU-FI-WELL-001.</td></tr>
+          <tr><td>Funding</td><td>Investment need, resource allocation, maintenance and equitable access.</td><td>Infrastructure investment; Digital inclusion.</td><td>EDU-CORE-INF-001/002/003; EDU-GR-INF-001.</td></tr>
+          <tr><td>Monitoring</td><td>Baseline, participation, progression, outcomes, indicators and review.</td><td>All four scenario families.</td><td>EDU-CORE-STU-001/002; EDU-CORE-PER-001/002 and monitoring fields across records.</td></tr>
+        </tbody></table></div>
+          <p class="rule-note"><span class="ico" data-icon="info" aria-hidden="true"></span><span><strong>Alignment boundary:</strong> OECD-domain alignment classifies the policy purpose of a concept or decision. It does not confirm a national source, establish access rights, prove comparability or assign legal authority.</span></p>
+        </div>
       </section>
 
       <section class="page-width figure-section" id="model-cycle">
@@ -404,6 +430,12 @@
             <tr><td>Access-approval level</td><td>national; regional; municipal; provider; school; data owner</td><td>Level or role that authorises access to the underlying information.</td></tr>
           </tbody></table></div>
         </div>
+        <div class="table-block" id="index-oecd">
+          <h3>OECD policy-domain alignment of the records</h3>
+          <p>The OECD Analytical Framework supplies the seven-domain policy architecture of the Model. Each record therefore carries one or more OECD policy-domain values (governance, pedagogy, infrastructure, capacity building, human resources, funding, monitoring) in addition to its operational EDUDATA data domain. The mapping supports navigation and crosswalks between D3.1 and D3.2; it is not an indicator code, a validation result or evidence of lawful access.</p>
+          <div class="responsive-table"><table class="compact"><thead><tr><th>Record ID</th><th>Concept</th><th>OECD policy-domain alignment</th></tr></thead><tbody id="oecdRecordRows"></tbody></table></div>
+          <p class="rule-note"><span class="ico" data-icon="info" aria-hidden="true"></span><span><strong>Classification boundary:</strong> OECD alignment does not confirm the source, authority, access route, quality, comparability or national availability of a record. Those conditions remain subject to record-level validation.</span></p>
+        </div>
       </section>
 
       <section class="index-browser">
@@ -412,6 +444,7 @@
           <div class="index-tools" role="search">
             <label class="search-field"><span>Search records</span><span class="input-wrap"><span class="ico" data-icon="search" aria-hidden="true"></span><input id="recordSearch" type="search" placeholder="Search concept, country or source"></span></label>
             <label><span>Domain</span><select id="domainFilter"><option value="">All domains</option></select></label>
+            <label><span>OECD policy domain</span><select id="oecdFilter"><option value="">All OECD domains</option></select></label>
             <label><span>Country</span><select id="countryFilter"><option value="">All countries</option></select></label>
             <label><span>Scope</span><select id="scopeFilter"><option value="">All records</option></select></label>
             <label><span>Governance level</span><select id="levelFilter"><option value="">All levels</option></select></label>
@@ -439,13 +472,14 @@
           <div><h3><span class="ico" data-icon="archive" aria-hidden="true"></span>Retiring a record</h3><p>Retired records are not deleted. They point to any replacement and explain why they are no longer suitable, so earlier exports and citations still make sense.</p></div>
         </div>
         <details class="table-details">
-          <summary><span class="ico" data-icon="pencil" aria-hidden="true"></span>Record-level national validation form (20 items)</summary>
+          <summary><span class="ico" data-icon="pencil" aria-hidden="true"></span>Record-level national validation form (21 items)</summary>
           <p>Completed separately for each record and country. It records factual confirmation, not a general opinion on the report. Empty items stay pending and do not count as approval.</p>
           <div class="responsive-table"><table class="compact"><thead><tr><th>Validation item</th><th>Partner entry</th></tr></thead><tbody>
             <tr><td>Record ID and country</td><td>—</td></tr>
             <tr><td>Validator, role and organisation</td><td>—</td></tr>
             <tr><td>Official national term</td><td>—</td></tr>
             <tr><td>Authoritative definition and evidence reference</td><td>—</td></tr>
+            <tr><td>OECD policy-domain alignment confirmed</td><td>Governance / pedagogy / infrastructure / capacity building / human resources / funding / monitoring</td></tr>
             <tr><td>Source system and responsible authority</td><td>—</td></tr>
             <tr><td>Population, unit, numerator and denominator</td><td>—</td></tr>
             <tr><td>Reference period, exclusions and aggregation</td><td>—</td></tr>
@@ -480,7 +514,7 @@
         </header>
       </div>
       <section class="page-width guide-section" id="scenarios-guide" aria-labelledby="guide-title">
-        <div class="section-heading narrow"><p class="kicker">Two entry routes · six stages</p><h2 id="guide-title">Choose how to start</h2><p>The sixteen combinations of four scenario families × four governance levels are reviewed worked examples. They demonstrate the general method and do not limit the decisions that may be examined through it. Content follows D3.1 Version 0.11, a pre-final English validation copy.</p></div>
+        <div class="section-heading narrow"><p class="kicker">Two entry routes · six stages</p><h2 id="guide-title">Choose how to start</h2><p>The sixteen combinations of four scenario families × four governance levels are reviewed worked examples. They demonstrate the general method and do not limit the decisions that may be examined through it. Content follows D3.1 Version 0.12, a pre-final English validation copy.</p></div>
         <aside class="guide-caveats" aria-labelledby="guide-caveats-title">
           <h3 id="guide-caveats-title"><span class="ico" data-icon="alert" aria-hidden="true"></span>Read before using the guide</h3>
           <ul>
@@ -620,12 +654,12 @@
       </div>
 
       <section class="page-width report-downloads">
-        <article class="report-row"><div class="report-code"><span class="ico doc-ico" data-icon="file" aria-hidden="true"></span>D3.1</div><div><p class="kicker">Version 0.11 · Pre-final English validation copy · 1 December 2026</p><h2>EDUDATA Model 1.0</h2><p>Purpose, principles, design foundations, multilevel governance and data flow, decision cycle, evidence model, comparability, privacy and AI, scenarios, implementation, and Annexes A–H, including the multilevel governance matrix, consultation evidence, approval readiness and the Common Core country evidence matrix.</p></div><div class="download-links"><a href="downloads/EDUDATA_D3.1_EDUDATA_Model_1.0_English_Pre-final_v0.11.pdf"><span class="ico" data-icon="download" aria-hidden="true"></span>Download PDF</a></div></article>
-        <article class="report-row"><div class="report-code"><span class="ico doc-ico" data-icon="file" aria-hidden="true"></span>D3.2</div><div><p class="kicker">Version 0.11 · Pre-final English validation copy · 1 December 2026</p><h2>Digital Education Data Index</h2><p>Metadata schema with governance-level fields, admission and publication rules, Model 1.0 data scope, fourteen complete pre-validation records, governance, quality and AI classes, interactive Index specification, validation and maintenance, and Annexes A–E, including the record-level national validation form.</p></div><div class="download-links"><a href="downloads/EDUDATA_D3.2_Digital_Education_Data_Index_English_Pre-final_v0.11.pdf"><span class="ico" data-icon="download" aria-hidden="true"></span>Download PDF</a></div></article>
+        <article class="report-row"><div class="report-code"><span class="ico doc-ico" data-icon="file" aria-hidden="true"></span>D3.1</div><div><p class="kicker">Version 0.12 · Pre-final English validation copy · 1 December 2026</p><h2>EDUDATA Model 1.0</h2><p>Purpose, principles, design foundations, multilevel governance and data flow, decision cycle, evidence model, comparability, privacy and AI, scenarios, implementation, and Annexes A–H, including the multilevel governance matrix, consultation evidence, approval readiness and the Common Core country evidence matrix.</p></div><div class="download-links"><a href="downloads/EDUDATA_D3.1_EDUDATA_Model_1.0_English_Pre-final_v0.12.pdf" target="_blank" rel="noopener"><span class="ico" data-icon="download" aria-hidden="true"></span>Download PDF</a></div></article>
+        <article class="report-row"><div class="report-code"><span class="ico doc-ico" data-icon="file" aria-hidden="true"></span>D3.2</div><div><p class="kicker">Version 0.12 · Pre-final English validation copy · 1 December 2026</p><h2>Digital Education Data Index</h2><p>Metadata schema with governance-level fields, admission and publication rules, Model 1.0 data scope, fourteen complete pre-validation records, governance, quality and AI classes, interactive Index specification, validation and maintenance, and Annexes A–E, including the record-level national validation form.</p></div><div class="download-links"><a href="downloads/EDUDATA_D3.2_Digital_Education_Data_Index_English_Pre-final_v0.12.pdf" target="_blank" rel="noopener"><span class="ico" data-icon="download" aria-hidden="true"></span>Download PDF</a></div></article>
         <p class="rule-note report-status-note"><span class="ico" data-icon="info" aria-hidden="true"></span><span><strong>Status of these reports:</strong> complete English masters prepared for structured partner and national validation. No consortium sign-off or national record validation is claimed yet. Proposed governance assignments, country evidence and record-level confirmations stay visibly pending until authorised evidence is supplied.</span></p>
       </section>
 
-      <section class="section-band light"><div class="page-width"><div class="section-heading narrow"><p class="section-number">01</p><p class="kicker">Delivery path</p><h2>Roadmap to publication</h2><p>The pre-final English reports (Version 0.11) are the source for the rest of the contractual package. After partner validation and formal approval they become the approved English master. Definitions stay controlled during translation so all language versions match, and partner silence is not treated as approval.</p></div><ol class="implementation-list" id="implementationList"></ol></div></section>
+      <section class="section-band light"><div class="page-width"><div class="section-heading narrow"><p class="section-number">01</p><p class="kicker">Delivery path</p><h2>Roadmap to publication</h2><p>The pre-final English reports (Version 0.12) are the source for the rest of the contractual package. After partner validation and formal approval they become the approved English master. Definitions stay controlled during translation so all language versions match, and partner silence is not treated as approval.</p></div><ol class="implementation-list" id="implementationList"></ol></div></section>
 
       <section class="page-width content-section">
         <div class="section-heading narrow"><p class="section-number">02</p><p class="kicker">Approval and readiness</p><h2>Where each part stands</h2><p>"Prepared" means that IURC has produced the English validation material. It does not mean that the responsible partner or governance body has approved it.</p></div>

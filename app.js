@@ -154,6 +154,7 @@
   const I18N=window.I18N||{t:k=>k,plural:(b,n)=>String(n),label:(g,v)=>v,data:()=>window.EDUDATA,onChange:()=>{}};
   const t=I18N.t, lbl=I18N.label;
   const D=()=>I18N.data();
+  const oecdText=codes=>(codes||[]).map(c=>lbl('oecd',c)).join(', ');
   const BASE_CORE=data.core.map(item=>item.status);
   let partnerCountry='All';
 
@@ -164,6 +165,8 @@
       const state=/Ready/.test(BASE_CORE[i])?'is-ready':'is-conditional';
       return `<tr><td><span class="domain-cell">${ico(domainIcons[item.domain]||'layers')}${esc(lbl('domain',item.domain))}</span></td><td>${esc(item.concept)}</td><td class="status"><span class="status-badge ${state}">${esc(item.status)}</span></td><td>${esc(item.representation)}</td></tr>`;
     }).join('');
+    const oecdRows=$('#oecdRecordRows');
+    if(oecdRows) oecdRows.innerHTML=d.records.filter(r=>r.oecd).map(r=>`<tr><td><span class="record-id">${esc(r.id)}</span></td><td>${esc(r.concept)}</td><td>${esc(oecdText(r.oecd))}</td></tr>`).join('');
     const evidenceRows=$('#coreEvidenceRows');
     if(evidenceRows){
       const cell=`<td><span class="evidence-cell">${ico('info')}<span>${esc(t('evidence.thematic'))}<small>${esc(t('evidence.pending'))}</small></span></span></td>`;
@@ -261,7 +264,8 @@
     const list=items=>`<ul class="guide-list">${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
     const block=(label,html,cls='')=>`<div class="guide-block ${cls}"><h4>${esc(label)}</h4>${html}</div>`;
     switch(g.stages[i].id){
-      case 'purpose': return block(t('guide.purposeFor',{level:lev.name}),`<p class="guide-lead">${esc(lev.purpose)}</p>`);
+      case 'purpose': return block(t('guide.purposeFor',{level:lev.name}),`<p class="guide-lead">${esc(lev.purpose)}</p>`)+
+          (fam.oecd?block(t('guide.oecd'),`<p>${esc(oecdText(fam.oecd))}.</p><p class="guide-note">${ico('info')}${esc(t('guide.oecdNote'))}</p>`):'');
       case 'data': {
         const recs=linkedRecords(id);
         const ex=g.workedExample&&g.workedExample.families.includes(fam.id)?D().records.find(r=>r.id===g.workedExample.record):null;
@@ -377,19 +381,23 @@
      D3.1 v0.11 Section 4.2 (Table 5B) and D3.2 v0.11 Table 2A. The form is rendered from data.guide.custom.
      Everything shown comes from the user's own entries: no content, dataset or outcome is suggested or inferred.
      The case lives only in this page's memory (no storage, no transmission); Print / save as PDF keeps the record. */
-  const blankCustom=()=>({started:false,stage:0,reached:0,v:{},sources:[],records:[],rel:{},sg:{},sgNotes:{},trig:{},gap:false,query:''});
+  const blankCustom=()=>({started:false,stage:0,reached:0,v:{},sources:[],records:[],rel:{},sg:{},sgNotes:{},trig:{},oecd:{},gap:false,query:''});
   let custom=blankCustom();
   const C=()=>G().custom;
   const filled=x=>String(x==null?'':x).trim()!=='';
   const optName=(set,id)=>((C().options[set]||[]).find(o=>o.id===id)||{}).name||t('guide.c.notRecorded');
   const customHasEntries=()=>Object.values(custom.v).some(filled)||custom.sources.some(s=>Object.values(s).some(filled))||
-    custom.records.length>0||Object.keys(custom.sg).length>0||Object.values(custom.sgNotes).some(filled)||Object.values(custom.trig).some(Boolean)||custom.gap;
+    custom.records.length>0||Object.keys(custom.sg).length>0||Object.values(custom.sgNotes).some(filled)||Object.values(custom.trig).some(Boolean)||Object.values(custom.oecd).some(Boolean)||custom.gap;
 
   /* One form control, described by data.guide.custom.fields[key] */
   function customField(key){
     const f=C().fields[key], id=`cf-${key}`, val=custom.v[key]||'';
     const hint=f.hint?`<small class="guide-field-hint" id="${id}-hint">${esc(f.hint)}</small>`:'';
     const desc=f.hint?` aria-describedby="${id}-hint"`:'';
+    if(f.type==='domains'){
+      return `<fieldset class="guide-field guide-field-domains"${desc}><legend>${esc(f.label)}</legend>${hint}
+        ${(D().oecdDomains||[]).map(c=>`<label class="guide-check"><input type="checkbox" data-c="oecd:${esc(c)}"${custom.oecd[c]?' checked':''}><span>${esc(lbl('oecd',c))}</span></label>`).join('')}</fieldset>`;
+    }
     if(f.type==='level'||f.type==='choice'){
       const items=f.type==='level'?G().levels:C().options[f.options];
       return `<fieldset class="guide-field guide-field-radios"><legend>${esc(f.label)}</legend>${hint}
@@ -526,8 +534,11 @@
     const trig=st.safeguards.triggers.filter(tr=>custom.trig[tr.id]);
     const limits=named.flatMap((s,i)=>[['quality',s.quality],['comparability',s.comparability]].filter(([,x])=>filled(x)).map(([k,x])=>`${srcName(s,i)} — ${esc(sf[k])}: ${esc(x)}`));
     const rows=[
-      [R.title,txt(v.title)],[R.question,txt(v.question)],[R.purpose,txt(v.problem)],[R.level,lev?esc(lev.name):nr],[R.owner,txt(v.owner)],
+      [R.title,txt(v.title)],[R.question,txt(v.question)],[R.purpose,txt(v.problem)],
+      [R.oecd,(D().oecdDomains||[]).some(c=>custom.oecd[c])?esc(oecdText((D().oecdDomains||[]).filter(c=>custom.oecd[c]))):nr],
+      [R.level,lev?esc(lev.name):nr],[R.owner,txt(v.owner)],
       [R.concepts,txt(v.concepts)],
+      [R.oecdSupported,filled(v.oecdSupported)?esc(optName('aggregated',v.oecdSupported)):nr],
       [R.sources,ul(named.map((s,i)=>[srcName(s,i),s.type,s.organisation].filter(filled).map((x,j)=>j?esc(x):x).join(' · ')))],
       [R.access,ul(named.map((s,i)=>`${srcName(s,i)}: ${esc(sf.access)} — ${esc(optName('source',s.access))}; ${esc(sf.availability)} — ${esc(optName('source',s.availability))}`))],
       [R.records,ul(custom.records.map(id=>{const r=D().records.find(x=>x.id===id);return `<span class="record-id">${esc(id)}</span> ${esc(r?r.concept:'')} — ${esc(st.sources.relevance)} ${esc(optName('role',custom.rel[id]))}`;}))],
@@ -618,6 +629,7 @@
     else if(kind==='sg') custom.sg[a]=val;
     else if(kind==='sgn') custom.sgNotes[a]=val;
     else if(kind==='trig') custom.trig[a]=val;
+    else if(kind==='oecd') custom.oecd[a]=val;
     else if(kind==='gap') custom.gap=val;
     else if(kind==='query'){custom.query=val;const r=$('#cf-results',guideRoot);if(r)r.innerHTML=customResults();return;}
     const missing=$('#cf-missing',guideRoot); if(missing) missing.hidden=filled(custom.v.question)&&filled(custom.v.owner);
@@ -708,8 +720,8 @@
     guideSummary.innerHTML=`<summary>${ico('file')}${esc(t('guide.summary'))}</summary>
       <p>${esc(g.combinationRule)}</p>
       <h3>${esc(t('guide.summaryFamilies'))}</h3>
-      ${table([t('guide.col.id'),t('guide.family'),t('guide.data'),t('guide.sources'),t('guide.framework'),t('guide.result')],
-        g.families.map(f=>[esc(f.id),esc(f.name),esc(f.data.join('; ')),`${esc(g.sourcesNote)} ${esc(f.sources.join('; '))}`,esc(f.framework),esc(f.result)]))}
+      ${table([t('guide.col.id'),t('guide.family'),t('guide.oecd'),t('guide.data'),t('guide.sources'),t('guide.framework'),t('guide.result')],
+        g.families.map(f=>[esc(f.id),esc(f.name),esc(oecdText(f.oecd)),esc(f.data.join('; ')),`${esc(g.sourcesNote)} ${esc(f.sources.join('; '))}`,esc(f.framework),esc(f.result)]))}
       <h3>${esc(t('guide.summaryLevels'))}</h3>
       ${table([t('guide.col.id'),t('guide.level'),t('guide.col.purpose'),t('guide.coordination'),t('guide.aggregation')],
         g.levels.map(l=>[esc(l.id),esc(l.name),esc(l.purpose),esc(l.coordination),esc(l.aggregation)]))}
@@ -744,6 +756,7 @@
   const countryFilter=$('#countryFilter');
   const scopeFilter=$('#scopeFilter');
   const levelFilter=$('#levelFilter');
+  const oecdFilter=$('#oecdFilter');
   const LEVELS=['consortium','national','regional','school','pending'];
   const recordLevels=record=>{const m=(data.recordMeta||{})[record.id];return m&&m.levels?[...new Set(Object.values(m.levels).flat())]:[];};
   function fillFilter(select,group,values){
@@ -757,6 +770,7 @@
     fillFilter(countryFilter,'country',[...new Set(data.records.map(item=>item.country))].sort());
     fillFilter(scopeFilter,'scope',['Common Core','National Extension']);
     if(levelFilter) fillFilter(levelFilter,'level',LEVELS);
+    if(oecdFilter) fillFilter(oecdFilter,'oecd',data.oecdDomains||[]);
   }
   renderFilters();
   let selectedId=data.records[0].id;
@@ -772,7 +786,9 @@
       const rows=[
         ['identity',`${record.id} · ${t('meta.identityValue')} · ${lbl('scope',record.scope)} · ${lbl('domain',record.domain)}`],
         ['coverage',core?t('meta.coverageCore'):lbl('country',record.country)],
-        ['definition',m.definition],['framework',m.framework],['population',m.population],['unit',m.unit],
+        ['definition',m.definition],['framework',m.framework],
+        ...(record.oecd?[['oecd',`${oecdText(record.oecd)}. ${t('meta.oecdSuffix')}`]]:[]),
+        ['population',m.population],['unit',m.unit],
         ['aggregation',m.aggregation],['period',`${m.period} ${t('meta.periodSuffix')}`],
         ['source',record.source],['authority',t('meta.authorityValue')],
         ['collection',`${m.collection} ${t('meta.update')} ${m.update}`],['format',m.format],
@@ -793,6 +809,7 @@
         ${record.definition?`<div><dt>${ico('book')}${esc(t('record.definition'))}</dt><dd>${esc(record.definition)}</dd></div>`:''}
         <div><dt>${ico('tag')}${esc(t('record.scope'))}</dt><dd>${esc(lbl('scope',record.scope))} · ${esc(lbl('country',record.country))}</dd></div>
         <div><dt>${ico(domainIcons[record.domain]||'layers')}${esc(t('record.domain'))}</dt><dd>${esc(lbl('domain',record.domain))}</dd></div>
+        ${record.oecd?`<div><dt>${ico('layers')}${esc(t('record.oecd'))}</dt><dd>${esc(oecdText(record.oecd))}</dd></div>`:''}
         <div><dt>${ico('database')}${esc(t('record.source'))}</dt><dd>${esc(record.source)}</dd></div>
         <div><dt>${ico('info')}${esc(t('record.availability'))}</dt><dd>${esc(record.availability)}</dd></div>
         <div><dt>${ico('link')}${esc(t('record.scenarios'))}</dt><dd class="scenario-links">${record.scenarios.map(id=>`<a href="#scenarios-guide-${esc(id)}">${esc(id)}</a>`).join(', ')}</dd></div>
@@ -810,9 +827,10 @@
     const country=countryFilter.value;
     const scope=scopeFilter.value;
     const level=levelFilter?levelFilter.value:'';
+    const oecd=oecdFilter?oecdFilter.value:'';
     return D().records.filter(record=>{
-      const searchable=[...Object.values(record).flat(),lbl('domain',record.domain),lbl('country',record.country),lbl('scope',record.scope)].join(' ').toLowerCase();
-      return (!domain||record.domain===domain)&&(!country||record.country===country)&&(!scope||record.scope===scope)&&(!level||recordLevels(record).includes(level))&&(!query||searchable.includes(query));
+      const searchable=[...Object.values(record).flat(),lbl('domain',record.domain),oecdText(record.oecd),lbl('country',record.country),lbl('scope',record.scope)].join(' ').toLowerCase();
+      return (!domain||record.domain===domain)&&(!country||record.country===country)&&(!scope||record.scope===scope)&&(!level||recordLevels(record).includes(level))&&(!oecd||(record.oecd||[]).includes(oecd))&&(!query||searchable.includes(query));
     });
   }
 
@@ -824,7 +842,7 @@
     if(selected)selectedId=selected.id;
     renderRecordDetail(selected||null);
   }
-  ['recordSearch','domainFilter','countryFilter','scopeFilter','levelFilter'].filter(id=>$('#'+id)).forEach(id=>$('#'+id).addEventListener(id==='recordSearch'?'input':'change',renderRecords));
+  ['recordSearch','domainFilter','oecdFilter','countryFilter','scopeFilter','levelFilter'].filter(id=>$('#'+id)).forEach(id=>$('#'+id).addEventListener(id==='recordSearch'?'input':'change',renderRecords));
   $('#recordList').addEventListener('click',event=>{const button=event.target.closest('[data-record]');if(!button)return;selectedId=button.dataset.record;renderRecords();$(`[data-record="${CSS.escape(selectedId)}"]`)?.focus()});
   renderRecords();
 
@@ -832,7 +850,7 @@
   function applyRecordHash(){
     const m=/^#index-record-(EDU-[A-Z0-9-]+)$/.exec(location.hash);
     if(!m||!data.records.some(r=>r.id===m[1])) return;
-    if(!filteredRecords().some(r=>r.id===m[1])){$('#recordSearch').value='';[domainFilter,countryFilter,scopeFilter,levelFilter].forEach(el=>{if(el)el.value='';});}
+    if(!filteredRecords().some(r=>r.id===m[1])){$('#recordSearch').value='';[domainFilter,oecdFilter,countryFilter,scopeFilter,levelFilter].forEach(el=>{if(el)el.value='';});}
     selectedId=m[1];renderRecords();
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       $('#recordDetail')?.scrollIntoView({block:'start'});
