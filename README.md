@@ -1,43 +1,76 @@
-# EDUDATA website — alternative design
+# EDUDATA WP3 website
 
-Alternative visual design of the v0.2 consortium-review website (`../05_site_draft`).
-The original folder is untouched.
+Static website presenting the EDUDATA Model (D3.1) and the Digital Education Data Index (D3.2) in English,
+Greek, Romanian and Finnish. Plain HTML, CSS and JavaScript: no build step, no framework, no external requests.
 
-## Content
-- Content based on D3.1 and D3.2 English **Version 0.9 — Pre-final English validation copy** (29 November 2026); headings in plain language.
-  v0.9 supersedes the earlier "Version 1.0 — Final deliverable" files (the lifecycle label was corrected; no sign-off is claimed).
-- `assets/diagrams/` unchanged; v0.9 PDF/DOCX of both reports in `downloads/` (earlier versions kept there but no longer linked).
-- Added from v0.9: multilevel governance levels, matrix and escalation routes (D3.1 §3.3, Annex C); consultation evidence and
-  approval/readiness registers (Annexes F–G, Resources page); Common Core country evidence matrix (Annex H, Model page);
-  14 complete pre-validation Index records with validation banner and full metadata (D3.2 §6, Annex B; `recordMeta` in `data.js`,
-  translated in all languages); governance-level fields and filter (D3.2 Table 15A); record-level validation form (D3.2 Annex C).
-- Same 7 tabs, routing, scenario keyboard navigation and Data Index filters.
-- Decision guide (Decision Scenarios tab, D3.1 v0.11 §4.1–4.2, D3.2 v0.11 Table 2A): two entry routes into the same six stages.
-  *Explore a worked example* is the unchanged sixteen-combination guide; *Define another decision* is a form-based six-stage
-  record built only from the user's entries (schema in `data.js` → `guide.custom`). It ends in a Decision Record with neutral
-  readiness statuses, never a yes/no answer. Entries stay in page memory only (no storage, no transmission); the record can be
-  kept with Print / save as PDF. Test: `node tools/guide_test.mjs [chrome-path] [baseline.json]` with the local server running.
+## Content source
+- Based on D3.1 and D3.2 English **Version 0.12 — Pre-final English validation copy** (1 December 2026); headings in plain language.
+  No consortium sign-off or national record validation is claimed.
+- The Resources page links the v0.12 PDFs in `downloads/`. Earlier versions (Draft v01–v02, Pre-final v0.9–v0.11 and the
+  superseded "v1.0" files) are kept there for reference but are no longer linked.
+- Seven tabs: Home, EDUDATA Model, Data Index, Decision Scenarios, Governance & Safeguards, Resources, Partners
+  (hash routing, e.g. `index.html#index`).
 
-## What changed (presentation only)
-- EDUDATA brand: stacked logo (`assets/brand/`), palette navy `#062432`, dark teal `#188275`, teal `#2daa9e`, coral `#e87e69`, sand `#eacd6e`;
+### Main features
+- **EDUDATA Model:** ten principles, architecture, design foundations, five-stage decision cycle, Common Data Core and
+  National Extensions with the country evidence matrix (D3.1 Annex H), comparability and quality.
+  OECD seven-domain structural scaffold: domains × governance levels and the crosswalk to EDUDATA evidence (D3.1 v0.12 §2.5).
+- **Data Index:** 14 complete pre-validation records (10 Common Core, 4 National Extensions) with validation banner and full
+  metadata (`recordMeta` in `data.js`); filters including governance level and OECD policy domain (D3.2 v0.12 §3.1, Table 5A);
+  table of OECD-domain alignment per record; record-level national validation form (21 items, D3.2 Annex C).
+- **Decision Scenarios:** decision guide with two entry routes into the same six stages
+  (Purpose, Data, Sources, Governance, Safeguards, Decision):
+  - *Explore a worked example* — the sixteen combinations of four scenario families × four governance levels.
+  - *Define another decision* — a form-based record built only from the user's entries (schema in `data.js` → `guide.custom`),
+    including OECD policy domains. It ends in a Decision Record with neutral readiness statuses, never a yes/no answer.
+    Entries stay in page memory only (no storage, no transmission); the record can be kept with Print / save as PDF.
+- **Governance & Safeguards:** multilevel governance levels, matrix and escalation routes (D3.1 §3.3, Annex C), privacy and AI safeguards.
+- **Resources:** report downloads, roadmap, approval/readiness register and consultation evidence (Annexes F–G).
+
+## Design
+- EDUDATA brand: logos in `assets/brand/`, palette navy `#062432`, dark teal `#188275`, teal `#2daa9e`, coral `#e87e69`, sand `#eacd6e`;
   Roboto Flex typeface (self-hosted in `assets/fonts/`, SIL Open Font License 1.1).
-- Interactive diagrams (`diagrams.js`): numbered hotspots with explanations, full-screen viewer with zoom and pan.
+- Interactive diagrams (`diagrams.js`, images in `assets/diagrams/`): numbered hotspots with explanations, full-screen viewer with zoom and pan.
 - Line icons (inline SVG, drawn locally, Lucide idiom — ISC) for navigation, principles, roles, scenarios, records, downloads.
 - Animations: hero network drawing, page transitions, staggered reveal on scroll, sliding sub-tab indicator,
   scenario/record transitions, scroll progress bar, scroll-spy on the Model page.
+- Responsive layout tuned for phones (navigation, tables and the decision guide).
 
 ## EU / accessibility conformance
-- WCAG 2.1 AA (EN 301 549): text contrast ≥ 4.5:1, dual-colour focus ring, 44px targets, ARIA kept from v0.2.
+- WCAG 2.1 AA (EN 301 549): text contrast ≥ 4.5:1, dual-colour focus ring, 44px targets, ARIA tabs and landmarks.
 - `prefers-reduced-motion` disables all motion; no animation loops or runs longer than 5 seconds (WCAG 2.2.2).
 - Forced-colours (Windows high-contrast) and print styles.
 - No external font requests, CDNs, cookies or trackers (GDPR / ePrivacy friendly).
-- Footer shows the official "Co-funded by the European Union" logo (`assets/brand/eu-cofunded.png`, copied from `logos/eu_cofunded.png`).
+- Footer shows the official "Co-funded by the European Union" logo (`assets/brand/eu-cofunded.png`).
+
+## Files
+| Path | Purpose |
+|---|---|
+| `index.html` | All pages and English page text |
+| `data.js` | Structured content: principles, scenarios, guide schema, Index records, OECD domains |
+| `app.js` | Routing, rendering, filters, decision guide |
+| `diagrams.js` | Interactive diagram hotspots and viewer |
+| `i18n.js`, `i18n/` | Translation runtime, generated language files, sources and glossary |
+| `styles.css` | All styles |
+| `assets/` | Brand, partner logos, diagrams, fonts used by the site |
+| `downloads/` | D3.1 / D3.2 reports (PDF/DOCX) |
+| `tools/` | Translation and test scripts |
+| `logos/`, `partners.xlsx` | Original partner logo files and partner list (source material, not loaded by the site) |
 
 ## Run locally
 ```text
 python -m http.server 8766 --bind 127.0.0.1
 ```
 Open `http://127.0.0.1:8766/`.
+
+### Test
+With the local server running:
+```text
+node tools/guide_test.mjs [chrome-path] [baseline.json]
+```
+Smoke-tests both routes of the decision guide in headless Chrome (default path
+`C:/Program Files/Google/Chrome/Application/chrome.exe`; another URL via `EDUDATA_URL`). The optional baseline proves the
+sixteen worked examples render as before. Exits with code 1 on any failure.
 
 ## Languages (EN · ΕΛ · RO · FI)
 English is the source text: it lives in `index.html` and `data.js` and is shown for anything not yet translated.
@@ -49,6 +82,7 @@ Greek, Romanian and Finnish are **draft translations** awaiting partner review (
 - `i18n/glossary.md` fixes the key terms per language — partners should confirm it first.
 
 ### Partner review
+Requires `openpyxl` (`pip install openpyxl`).
 ```text
 python tools/i18n_review.py export      # writes translations_review.xlsx (one sheet per language)
 # partners correct the "translation" column and send the file back
