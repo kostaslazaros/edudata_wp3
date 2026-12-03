@@ -278,7 +278,20 @@
           <div id="corePanel" class="subtab-panel">
             <div class="responsive-table"><table><thead><tr><th>Domain</th><th>Concept</th><th>Status</th><th>Minimum representation</th></tr></thead><tbody id="coreRows"></tbody></table></div>
           </div>
-          <div id="extensionsPanel" class="subtab-panel" hidden><div class="extension-list" id="extensionList"></div><p class="rule-note" style="margin-top:20px"><span class="ico" data-icon="info" aria-hidden="true"></span><span><strong>Evidence status:</strong> "confirmed feedback" means a theme appears in partner material. It does not confirm exact fields, source ownership, legal authority, access conditions or technical readiness.</span></p></div>
+          <div id="extensionsPanel" class="subtab-panel" hidden><div class="extension-list" id="extensionList"></div><p class="rule-note" style="margin-top:20px"><span class="ico" data-icon="info" aria-hidden="true"></span><span><strong>Evidence status:</strong> "confirmed feedback" means a theme appears in partner material. It does not confirm exact fields, source ownership, legal authority, access conditions or technical readiness.</span></p>
+            <div class="table-block">
+              <h3>How Romanian partner feedback is treated in Model 1.0</h3>
+              <p>Written feedback from ISJ Argeș confirms Romanian priorities on equity, early support, special educational needs, infrastructure disparities, cybersecurity and interoperability gaps. It confirms themes, systems and county-level use cases; it does not yet validate exact record fields, source authorities, legal acts, access conditions, calculations or quality statements.</p>
+              <div class="responsive-table"><table class="compact wrap-first"><thead><tr><th>Feedback item</th><th>Model 1.0 treatment</th><th>Status</th></tr></thead><tbody>
+                <tr><td>Enrolment, attendance, progression, examinations, teacher qualifications and training, devices and connectivity</td><td>Retained through existing Common Core concepts.</td><td>Concept scope supported; national record validation pending.</td></tr>
+                <tr><td>Learning-support status and platforms in use</td><td>Retained as candidate or deferred concepts rather than automatically promoted to the Common Core.</td><td>Requires definition, proportionality and four-country evidence.</td></tr>
+                <tr><td>MATE early support and dropout prevention</td><td>Retained as a Romanian National Extension and pilot case using aggregate school and county evidence.</td><td>Theme confirmed; no automated individual risk profiling.</td></tr>
+                <tr><td>Socioeconomic and rural–urban context, aggregated SEN, infrastructure disparities and cybersecurity</td><td>Added as partner-supported Romanian candidate National Extensions.</td><td>Exact fields, sources, legal acts and quality remain pending.</td></tr>
+                <tr><td>SIIIR, MATE, EduPro and CNEE platforms</td><td>Recorded as relevant Romanian systems.</td><td>Exact concept-to-system mapping and authority require validation.</td></tr>
+                <tr><td>Manual cross-referencing between EduPro and SIIIR</td><td>Recorded as a Romanian interoperability-gap case study.</td><td>Technical workflow and burden require evidence.</td></tr>
+              </tbody></table></div>
+            </div>
+          </div>
           <div class="note-row">
             <div><h3><span class="ico" data-icon="checkCircle" aria-hidden="true"></span>Core-Ready is not "comparable"</h3><p>Attendance is Core-Ready because all four countries collect it. National rates still cannot be compared until calculation rules, authorised absence, denominators and disclosure controls are confirmed.</p></div>
             <div><h3><span class="ico" data-icon="clock" aria-hidden="true"></span>Why some concepts are conditional</h3><p>Digital competence depends on the framework, instrument and method. A self-assessment score, a classroom task and a formal assessment are not equivalent evidence.</p></div>
@@ -286,7 +299,7 @@
           </div>
           <div class="table-block">
             <h3>Evidence for the Core across the four countries</h3>
-            <p>Each proposed Core concept appears in the comparative mapping (D2.1, source P2) for Greece, Cyprus, Romania and Finland. "Thematic evidence" means the concept is part of the national landscape. It does not confirm the exact national source, authority, calculation or access route: those stay pending until an authorised national response is attached.</p>
+            <p>Each proposed Core concept appears in the comparative mapping (D2.1, source P2) for Greece, Cyprus, Romania and Finland. For Romania it is also supported by written WP3 feedback from ISJ Argeș (source P7). "Thematic evidence" means the concept appears in the comparative landscape or in written partner feedback. It does not confirm the exact national source, authority, calculation or access route: those stay pending until an authorised national response is attached.</p>
             <div class="responsive-table"><table class="evidence-matrix"><thead><tr><th>Concept</th><th>Proposed status</th><th>Greece</th><th>Cyprus</th><th>Romania</th><th>Finland</th></tr></thead><tbody id="coreEvidenceRows"></tbody></table></div>
           </div>
           <div class="table-block">
@@ -389,7 +402,7 @@
       </section>
 
       <section class="page-width content-section">
-        <div class="section-heading narrow"><p class="section-number">03</p><p class="kicker">Metadata coverage</p><h2>The eight metadata groups</h2><p>Each field is marked <strong>R</strong> (required for every published record), <strong>C</strong> (required when it applies, e.g. personal data, restricted access, comparability or AI) or <strong>O</strong> (optional enrichment). The full field dictionary is in Annex A of D3.2.</p></div>
+        <div class="section-heading narrow"><p class="section-number">03</p><p class="kicker">Metadata coverage</p><h2>The eight metadata groups</h2><p>Each field is marked <strong>R</strong> (required for every published record), <strong>C</strong> (required when it applies, e.g. personal data, restricted access, comparability or AI) or <strong>O</strong> (optional enrichment). The full field dictionary is in Annex A of D3.2.</p><p>Each record also states the official national label in the original language, the available territorial disaggregation (school, county or region, national, EU), the interoperability status (for example a manual cross-reference between systems) and the specific national legal act on which any restricted or personal-data reuse would rely. Until a national partner confirms them, these fields stay pending.</p></div>
         <div class="field-group-list" id="fieldGroupList"></div>
         <div class="two-col">
           <div class="table-block">
@@ -436,11 +449,39 @@
           <div class="responsive-table"><table class="compact"><thead><tr><th>Record ID</th><th>Concept</th><th>OECD policy-domain alignment</th></tr></thead><tbody id="oecdRecordRows"></tbody></table></div>
           <p class="rule-note"><span class="ico" data-icon="info" aria-hidden="true"></span><span><strong>Classification boundary:</strong> OECD alignment does not confirm the source, authority, access route, quality, comparability or national availability of a record. Those conditions remain subject to record-level validation.</span></p>
         </div>
+        <div class="table-block" id="index-romania">
+          <h3>Romanian partner feedback in the Data Index</h3>
+          <p>Written feedback from ISJ Argeș confirms that SIIIR, MATE, EduPro and the CNEE examination platforms are relevant to the Romanian landscape. It also confirms the role of the County School Inspectorate between schools and the national level, and Romanian priorities on equity, early support, special educational needs, infrastructure disparities and cybersecurity. The response identifies manual cross-referencing between EduPro and SIIIR as an interoperability gap.</p>
+          <div class="responsive-table"><table class="compact wrap-first"><thead><tr><th>Feedback element</th><th>Index treatment</th><th>Validation boundary</th></tr></thead><tbody>
+            <tr><td>MATE early support and dropout prevention</td><td>EDU-RO-EWS-001 updated for aggregate school and county support planning.</td><td>No automated individual profiling; exact fields, calculation and authority pending.</td></tr>
+            <tr><td>Socioeconomic and rural–urban context</td><td>EDU-RO-EQU-001 added as an illustrative Romanian Extension.</td><td>Sensitive categories require aggregation and a specific legal basis.</td></tr>
+            <tr><td>Learning-support and SEN status</td><td>EDU-RO-SEN-001 added as an illustrative Romanian Extension.</td><td>Special-category safeguards, category definitions and disclosure controls pending.</td></tr>
+            <tr><td>Infrastructure disparities</td><td>EDU-RO-INF-001 added as an illustrative Romanian Extension.</td><td>Source mapping, functional-status methodology and territorial coding pending.</td></tr>
+            <tr><td>Cybersecurity incidents</td><td>EDU-RO-CYB-001 added as restricted metadata only.</td><td>No operational vulnerabilities or identifiable incidents may be published.</td></tr>
+            <tr><td>National examination results</td><td>Existing Common Core assessment and examination concept used, with Romanian mapping.</td><td>No duplicate national concept; instrument and aggregation details pending.</td></tr>
+            <tr><td>SIIIR–EduPro manual cross-reference</td><td>Recorded as an interoperability-gap case study, not a confirmed data linkage.</td><td>Purpose, authority, provenance, security and workload require evidence.</td></tr>
+          </tbody></table></div>
+          <p class="rule-note"><span class="ico" data-icon="info" aria-hidden="true"></span><span><strong>Romanian evidence status:</strong> the written response is partner-level thematic evidence. It does not replace the record validation form or establish national publication approval.</span></p>
+        </div>
+        <details class="table-details">
+          <summary><span class="ico" data-icon="pin" aria-hidden="true"></span>Romanian candidate and deferred concepts (D3.2 Annex F)</summary>
+          <p>ISJ Argeș proposed further Romanian concepts and systems for consideration. They are recorded here without being promoted into the Common Core or treated as validated national records. Admission requires a precise definition, responsible authority, source mapping, legal basis where applicable, quality evidence and a justified decision use.</p>
+          <div class="responsive-table"><table class="compact"><thead><tr><th>Candidate concept or system</th><th>Current disposition</th><th>Reason and next evidence required</th></tr></thead><tbody>
+            <tr><td>Platforms in use by schools</td><td>Deferred candidate concept.</td><td>Define whether the concept concerns availability, adoption, active use, purpose, interoperability or user experience; confirm source and burden.</td></tr>
+            <tr><td>Parental engagement</td><td>Deferred candidate concept.</td><td>Confirm an agreed definition, proportionality, collection method, lawful basis and interpretation safeguards.</td></tr>
+            <tr><td>Detailed learning-support / SEN status</td><td>Aggregate-only National Extension candidate: EDU-RO-SEN-001.</td><td>Confirm categories, disclosure thresholds, special-category safeguards and competent authority.</td></tr>
+            <tr><td>Cybersecurity incidents</td><td>Restricted-metadata National Extension candidate: EDU-RO-CYB-001.</td><td>Confirm taxonomy, reporting authority, access class and security and publication boundary.</td></tr>
+            <tr><td>Socioeconomic and rural–urban context</td><td>National Extension candidate: EDU-RO-EQU-001.</td><td>Confirm variables, territorial coding, legal basis, source and the risk of stigmatising comparison.</td></tr>
+            <tr><td>MATE early-warning indicators</td><td>Existing Romanian Extension: EDU-RO-EWS-001.</td><td>Confirm exact indicator calculation, coverage, responsible authority, support action and the prohibition of automated individual profiling.</td></tr>
+            <tr><td>EduPro and SIIIR manual cross-referencing</td><td>Interoperability-gap case study.</td><td>Document duplicated work, data provenance, definitions, lawful purpose, security and responsibility before any linkage proposal.</td></tr>
+            <tr><td>CNEE examination platforms</td><td>Mapped to the existing Common Core assessment and examination concept.</td><td>Confirm instrument, population, reference period, aggregation, source authority and comparability.</td></tr>
+          </tbody></table></div>
+        </details>
       </section>
 
       <section class="index-browser">
         <div class="page-width">
-          <div class="section-heading"><p class="section-number">04</p><p class="kicker">Catalogue</p><h2>Browse example records</h2><p>Fourteen records: the ten proposed Common Core concepts and four National Extensions. Every record fills the complete metadata structure, but none is nationally validated yet: unknown national facts are marked as pending rather than invented. Attendance is the worked example: easy to recognise, but hard to compare safely.</p></div>
+          <div class="section-heading"><p class="section-number">04</p><p class="kicker">Catalogue</p><h2>Browse example records</h2><p>Eighteen records: the ten proposed Common Core concepts and eight National Extensions, four of them Romanian records added after written feedback from ISJ Argeș. Every record fills the complete metadata structure, but none is nationally validated yet: unknown national facts are marked as pending rather than invented. Attendance is the worked example: easy to recognise, but hard to compare safely.</p></div>
           <div class="index-tools" role="search">
             <label class="search-field"><span>Search records</span><span class="input-wrap"><span class="ico" data-icon="search" aria-hidden="true"></span><input id="recordSearch" type="search" placeholder="Search concept, country or source"></span></label>
             <label><span>Domain</span><select id="domainFilter"><option value="">All domains</option></select></label>
@@ -472,17 +513,19 @@
           <div><h3><span class="ico" data-icon="archive" aria-hidden="true"></span>Retiring a record</h3><p>Retired records are not deleted. They point to any replacement and explain why they are no longer suitable, so earlier exports and citations still make sense.</p></div>
         </div>
         <details class="table-details">
-          <summary><span class="ico" data-icon="pencil" aria-hidden="true"></span>Record-level national validation form (21 items)</summary>
+          <summary><span class="ico" data-icon="pencil" aria-hidden="true"></span>Record-level national validation form (23 items)</summary>
           <p>Completed separately for each record and country. It records factual confirmation, not a general opinion on the report. Empty items stay pending and do not count as approval.</p>
           <div class="responsive-table"><table class="compact"><thead><tr><th>Validation item</th><th>Partner entry</th></tr></thead><tbody>
             <tr><td>Record ID and country</td><td>—</td></tr>
             <tr><td>Validator, role and organisation</td><td>—</td></tr>
-            <tr><td>Official national term</td><td>—</td></tr>
+            <tr><td>Official national label in original language</td><td>Label, language code and evidence source</td></tr>
             <tr><td>Authoritative definition and evidence reference</td><td>—</td></tr>
             <tr><td>OECD policy-domain alignment confirmed</td><td>Governance / pedagogy / infrastructure / capacity building / human resources / funding / monitoring</td></tr>
             <tr><td>Source system and responsible authority</td><td>—</td></tr>
+            <tr><td>Specific national legal act reference</td><td>Title, number, year/date, relevant article and responsible authority</td></tr>
             <tr><td>Population, unit, numerator and denominator</td><td>—</td></tr>
             <tr><td>Reference period, exclusions and aggregation</td><td>—</td></tr>
+            <tr><td>Available territorial disaggregation</td><td>School / county or region / national / EU / not available</td></tr>
             <tr><td>Availability, format and update cycle</td><td>—</td></tr>
             <tr><td>Owner, steward and access-approval authority</td><td>—</td></tr>
             <tr><td>Access class and personal-data status</td><td>—</td></tr>
@@ -514,7 +557,7 @@
         </header>
       </div>
       <section class="page-width guide-section" id="scenarios-guide" aria-labelledby="guide-title">
-        <div class="section-heading narrow"><p class="kicker">Two entry routes · six stages</p><h2 id="guide-title">Choose how to start</h2><p>The sixteen combinations of four scenario families × four governance levels are reviewed worked examples. They demonstrate the general method and do not limit the decisions that may be examined through it. Content follows D3.1 Version 0.12, a pre-final English validation copy.</p></div>
+        <div class="section-heading narrow"><p class="kicker">Two entry routes · six stages</p><h2 id="guide-title">Choose how to start</h2><p>The sixteen combinations of four scenario families × four governance levels are reviewed worked examples. They demonstrate the general method and do not limit the decisions that may be examined through it. Content follows D3.1 Version 0.13, a pre-final English validation copy.</p></div>
         <aside class="guide-caveats" aria-labelledby="guide-caveats-title">
           <h3 id="guide-caveats-title"><span class="ico" data-icon="alert" aria-hidden="true"></span>Read before using the guide</h3>
           <ul>
@@ -528,6 +571,15 @@
         </aside>
         <div class="guide" id="guideRoot"></div>
         <details class="table-details guide-summary" id="guideSummary"></details>
+        <div class="table-block" id="scenarios-romania">
+          <h3>Romanian partner-proposed pilot applications</h3>
+          <p>These applications use the general "Define another decision" route and do not change the sixteen reviewed worked examples. They are Romanian pilot proposals supported by ISJ Argeș feedback and remain subject to source, legal, governance and quality validation.</p>
+          <div class="responsive-table"><table class="compact wrap-first"><thead><tr><th>Pilot application</th><th>Governance level</th><th>Minimum evidence and safeguards</th><th>Expected decision use</th></tr></thead><tbody>
+            <tr><td>Early support and dropout prevention using MATE indicators</td><td>School and county</td><td>Aggregate school and county indicators; confirmed purpose and legal basis; disclosure control; human review; no automated individual risk profiling.</td><td>Prioritise proportionate early-support actions and review aggregate outcomes.</td></tr>
+            <tr><td>County prioritisation of teacher training and resource allocation</td><td>County School Inspectorate</td><td>Documented training, infrastructure and contextual needs; validated definitions; transparent allocation criteria; no school or staff ranking.</td><td>Identify schools requiring support and record the basis, responsible authority and review date.</td></tr>
+            <tr><td>Interoperability-gap case study</td><td>County and national</td><td>Document SIIIR / EduPro manual cross-referencing, duplicated work, provenance, definitions, security and responsibility at each handover.</td><td>Identify a governed improvement plan without assuming that system linkage is lawful or technically ready.</td></tr>
+          </tbody></table></div>
+        </div>
       </section>
       <section class="page-width next-step-panel"><div><p class="kicker">Next</p><h2>Roles, privacy checks and AI rules</h2></div><a class="button primary" href="#governance" data-tab-link="governance">Next: Governance &amp; Safeguards<span class="ico" data-icon="arrow" aria-hidden="true"></span></a></section>
     </section>
@@ -567,6 +619,16 @@
             <tr><td>School / provider</td><td>Educational question, contextual interpretation, proportionate action and follow-up.</td><td>Does not redefine national concepts or authorise unrelated processing.</td></tr>
             <tr><td>Data owner / controller</td><td>Purpose, means, lawful authority and access to the underlying processing.</td><td>Metadata publication does not transfer this authority.</td></tr>
             <tr><td>Technical processor / custodian</td><td>Approved system operation, security, transformation and technical implementation.</td><td>Technical capability is not decision or validation authority.</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="table-block" id="governance-romania">
+          <h3>Romanian county-level governance mapping</h3>
+          <p>ISJ Argeș identifies the County School Inspectorate as the Romanian form of the regional governance level. School data entered in SIIIR are validated by the Inspectorate before transmission to the national level, and the Inspectorate uses aggregate information to monitor schools and allocate support. This confirms the regional layer as thematic partner input. It does not by itself establish the exact legal mandate, fields, access rights or approval route for each Index record.</p>
+          <div class="responsive-table"><table class="compact"><thead><tr><th>Step</th><th>Actor or system</th><th>Confirmed function</th><th>Remaining validation</th></tr></thead><tbody>
+            <tr><td>School entry</td><td>Schools / SIIIR</td><td>School data are entered into the national information environment.</td><td>Exact fields, responsible role, timing and quality controls.</td></tr>
+            <tr><td>County validation</td><td>County School Inspectorate (ISJ)</td><td>The Inspectorate validates school information before national transmission.</td><td>Legal mandate, validation procedure, exceptions and audit evidence.</td></tr>
+            <tr><td>County use</td><td>County School Inspectorate (ISJ)</td><td>Uses aggregate information for school monitoring and allocation of support.</td><td>Approved purposes, minimum data, access conditions and safeguards.</td></tr>
+            <tr><td>National transmission</td><td>Competent national bodies</td><td>Receive information through the national reporting route.</td><td>Named authority, transfer specification, retention and publication conditions.</td></tr>
           </tbody></table></div>
         </div>
         <div class="table-block">
@@ -654,12 +716,12 @@
       </div>
 
       <section class="page-width report-downloads">
-        <article class="report-row"><div class="report-code"><span class="ico doc-ico" data-icon="file" aria-hidden="true"></span>D3.1</div><div><p class="kicker">Version 0.12 · Pre-final English validation copy · 1 December 2026</p><h2>EDUDATA Model 1.0</h2><p>Purpose, principles, design foundations, multilevel governance and data flow, decision cycle, evidence model, comparability, privacy and AI, scenarios, implementation, and Annexes A–H, including the multilevel governance matrix, consultation evidence, approval readiness and the Common Core country evidence matrix.</p></div><div class="download-links"><a href="downloads/EDUDATA_D3.1_EDUDATA_Model_1.0_English_Pre-final_v0.12.pdf" target="_blank" rel="noopener"><span class="ico" data-icon="download" aria-hidden="true"></span>Download PDF</a></div></article>
-        <article class="report-row"><div class="report-code"><span class="ico doc-ico" data-icon="file" aria-hidden="true"></span>D3.2</div><div><p class="kicker">Version 0.12 · Pre-final English validation copy · 1 December 2026</p><h2>Digital Education Data Index</h2><p>Metadata schema with governance-level fields, admission and publication rules, Model 1.0 data scope, fourteen complete pre-validation records, governance, quality and AI classes, interactive Index specification, validation and maintenance, and Annexes A–E, including the record-level national validation form.</p></div><div class="download-links"><a href="downloads/EDUDATA_D3.2_Digital_Education_Data_Index_English_Pre-final_v0.12.pdf" target="_blank" rel="noopener"><span class="ico" data-icon="download" aria-hidden="true"></span>Download PDF</a></div></article>
+        <article class="report-row"><div class="report-code"><span class="ico doc-ico" data-icon="file" aria-hidden="true"></span>D3.1</div><div><p class="kicker">Version 0.13 · Pre-final English validation copy · 2 December 2026</p><h2>EDUDATA Model 1.0</h2><p>Purpose, principles, design foundations, multilevel governance and data flow, decision cycle, evidence model, comparability, privacy and AI, scenarios, implementation, and Annexes A–H, including the multilevel governance matrix, consultation evidence, approval readiness and the Common Core country evidence matrix.</p></div><div class="download-links"><a href="downloads/EDUDATA_D3.1_EDUDATA_Model_1.0_English_Pre-final_v0.13.pdf" target="_blank" rel="noopener"><span class="ico" data-icon="download" aria-hidden="true"></span>Download PDF</a></div></article>
+        <article class="report-row"><div class="report-code"><span class="ico doc-ico" data-icon="file" aria-hidden="true"></span>D3.2</div><div><p class="kicker">Version 0.13 · Pre-final English validation copy · 2 December 2026</p><h2>Digital Education Data Index</h2><p>Metadata schema with governance-level fields, admission and publication rules, Model 1.0 data scope, eighteen complete pre-validation records (including four new Romanian National Extensions), governance, quality and AI classes, interactive Index specification, validation and maintenance, and Annexes A–F, including the record-level national validation form and the Romanian candidate and deferred-concept register.</p></div><div class="download-links"><a href="downloads/EDUDATA_D3.2_Digital_Education_Data_Index_English_Pre-final_v0.13.pdf" target="_blank" rel="noopener"><span class="ico" data-icon="download" aria-hidden="true"></span>Download PDF</a></div></article>
         <p class="rule-note report-status-note"><span class="ico" data-icon="info" aria-hidden="true"></span><span><strong>Status of these reports:</strong> complete English masters prepared for structured partner and national validation. No consortium sign-off or national record validation is claimed yet. Proposed governance assignments, country evidence and record-level confirmations stay visibly pending until authorised evidence is supplied.</span></p>
       </section>
 
-      <section class="section-band light"><div class="page-width"><div class="section-heading narrow"><p class="section-number">01</p><p class="kicker">Delivery path</p><h2>Roadmap to publication</h2><p>The pre-final English reports (Version 0.12) are the source for the rest of the contractual package. After partner validation and formal approval they become the approved English master. Definitions stay controlled during translation so all language versions match, and partner silence is not treated as approval.</p></div><ol class="implementation-list" id="implementationList"></ol></div></section>
+      <section class="section-band light"><div class="page-width"><div class="section-heading narrow"><p class="section-number">01</p><p class="kicker">Delivery path</p><h2>Roadmap to publication</h2><p>The pre-final English reports (Version 0.13) are the source for the rest of the contractual package. After partner validation and formal approval they become the approved English master. Definitions stay controlled during translation so all language versions match, and partner silence is not treated as approval.</p></div><ol class="implementation-list" id="implementationList"></ol></div></section>
 
       <section class="page-width content-section">
         <div class="section-heading narrow"><p class="section-number">02</p><p class="kicker">Approval and readiness</p><h2>Where each part stands</h2><p>"Prepared" means that IURC has produced the English validation material. It does not mean that the responsible partner or governance body has approved it.</p></div>
@@ -681,7 +743,7 @@
             <tr><td>CON-002</td><td>Greece</td><td>IEP consolidated WP3 feedback</td><td>Available.</td><td>Integrated into Core / Extension rationale and validation questions.</td></tr>
             <tr><td>CON-003</td><td>Cyprus</td><td>WP3 partner feedback template</td><td>Available.</td><td>Integrated as thematic input; exact source fields remain pending.</td></tr>
             <tr><td>CON-004</td><td>Finland</td><td>WP3 partner feedback template</td><td>Available.</td><td>Integrated as thematic input; local source and access fields remain pending.</td></tr>
-            <tr><td>CON-005</td><td>Romania</td><td>Record-level WP3 feedback</td><td>Not yet received.</td><td>All Romanian record fields remain pending national confirmation.</td></tr>
+            <tr><td>CON-005</td><td>Romania</td><td>Written WP3 partner feedback from ISJ Argeș</td><td>Available.</td><td>Integrated as thematic partner input for county governance, Common Core priorities, National Extensions, pilot applications and Index metadata; record-level national validation remains pending.</td></tr>
             <tr><td>CON-006</td><td>Consortium</td><td>WP3 brainstorming and ideation session records</td><td>Minutes, attendance and decision records not yet supplied.</td><td>To be attached when available.</td></tr>
             <tr><td>CON-007</td><td>National</td><td>Country consultations with 3–4 participants per country</td><td>Consultation records not yet supplied.</td><td>Participant, date, method, comments and disposition remain pending.</td></tr>
             <tr><td>CON-008</td><td>EU level</td><td>Advisory-committee consultation</td><td>Consultation record not yet supplied.</td><td>Participant, date, comments and disposition remain pending.</td></tr>

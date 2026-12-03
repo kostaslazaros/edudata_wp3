@@ -4,27 +4,32 @@ Static website presenting the EDUDATA Model (D3.1) and the Digital Education Dat
 Greek, Romanian and Finnish. Plain HTML, CSS and JavaScript: no build step, no framework, no external requests.
 
 ## Content source
-- Based on D3.1 and D3.2 English **Version 0.12 — Pre-final English validation copy** (1 December 2026); headings in plain language.
+- Based on D3.1 and D3.2 English **Version 0.13 — Pre-final English validation copy** (2 December 2026); headings in plain language.
   No consortium sign-off or national record validation is claimed.
-- The Resources page links the v0.12 PDFs in `downloads/`. Earlier versions (Draft v01–v02, Pre-final v0.9–v0.11 and the
+- The Resources page links the v0.13 PDFs in `downloads/`. Earlier versions (Draft v01–v02, Pre-final v0.9–v0.12 and the
   superseded "v1.0" files) are kept there for reference but are no longer linked.
 - Seven tabs: Home, EDUDATA Model, Data Index, Decision Scenarios, Governance & Safeguards, Resources, Partners
   (hash routing, e.g. `index.html#index`).
 
 ### Main features
 - **EDUDATA Model:** ten principles, architecture, design foundations, five-stage decision cycle, Common Data Core and
-  National Extensions with the country evidence matrix (D3.1 Annex H), comparability and quality.
-  OECD seven-domain structural scaffold: domains × governance levels and the crosswalk to EDUDATA evidence (D3.1 v0.12 §2.5).
-- **Data Index:** 14 complete pre-validation records (10 Common Core, 4 National Extensions) with validation banner and full
-  metadata (`recordMeta` in `data.js`); filters including governance level and OECD policy domain (D3.2 v0.12 §3.1, Table 5A);
-  table of OECD-domain alignment per record; record-level national validation form (21 items, D3.2 Annex C).
+  National Extensions with the country evidence matrix (D3.1 Annex H), treatment of the Romanian partner feedback
+  (D3.1 Table 6A), comparability and quality.
+  OECD seven-domain structural scaffold: domains × governance levels and the crosswalk to EDUDATA evidence (D3.1 v0.13 §2.5).
+- **Data Index:** 18 complete pre-validation records (10 Common Core, 8 National Extensions, including the four Romanian
+  records EDU-RO-EQU/SEN/INF/CYB-001 added in v0.13) with validation banner and full metadata (`recordMeta` in `data.js`),
+  including the v0.13 fields national label, territorial disaggregation, interoperability status and legal act; filters including governance level and OECD policy domain (D3.2 v0.13 §3.1, Table 5A);
+  table of OECD-domain alignment per record; record-level national validation form (23 items, D3.2 Annex C); Romanian partner feedback (D3.2 §3.4, Table 5B)
+  and the Romanian candidate/deferred-concept register (D3.2 Annex F).
 - **Decision Scenarios:** decision guide with two entry routes into the same six stages
   (Purpose, Data, Sources, Governance, Safeguards, Decision):
   - *Explore a worked example* — the sixteen combinations of four scenario families × four governance levels.
   - *Define another decision* — a form-based record built only from the user's entries (schema in `data.js` → `guide.custom`),
     including OECD policy domains. It ends in a Decision Record with neutral readiness statuses, never a yes/no answer.
     Entries stay in page memory only (no storage, no transmission); the record can be kept with Print / save as PDF.
-- **Governance & Safeguards:** multilevel governance levels, matrix and escalation routes (D3.1 §3.3, Annex C), privacy and AI safeguards.
+  - Romanian partner-proposed pilot applications (D3.1 §8.1, Table 29A).
+- **Governance & Safeguards:** multilevel governance levels, Romanian county-level governance mapping (D3.1 §3.4, Table 4B),
+  matrix and escalation routes (D3.1 §3.3, Annex C), privacy and AI safeguards.
 - **Resources:** report downloads, roadmap, approval/readiness register and consultation evidence (Annexes F–G).
 
 ## Design

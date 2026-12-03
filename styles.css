@@ -1083,3 +1083,8 @@ main h1, main h2, main h3, main h4, main .button, main .ico{text-align:left}
   body.guide-printing .guide-record{border:0;padding:0}
 }
 .guide-custom p,.guide-custom li,.guide-custom legend,.guide-custom dd{text-align:left;hyphens:manual}
+
+/* ---------------------------------------------------------------- Pre-final v0.13 additions */
+.table-block table.wrap-first td:first-child{white-space:normal}
+@media (min-width:821px){.table-block table.wrap-first td:first-child{min-width:180px}}
+#extensionsPanel .table-block{margin-top:28px}

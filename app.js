@@ -170,9 +170,10 @@
     const evidenceRows=$('#coreEvidenceRows');
     if(evidenceRows){
       const cell=`<td><span class="evidence-cell">${ico('info')}<span>${esc(t('evidence.thematic'))}<small>${esc(t('evidence.pending'))}</small></span></span></td>`;
+      const cellRo=`<td><span class="evidence-cell">${ico('info')}<span>${esc(t('evidence.thematicRo'))}<small>${esc(t('evidence.pendingRo'))}</small></span></span></td>`; // D3.1 v0.13 Annex H
       evidenceRows.innerHTML=d.core.map((item,i)=>{
         const state=/Ready/.test(BASE_CORE[i])?'is-ready':'is-conditional';
-        return `<tr><td>${esc(item.concept)}</td><td class="status"><span class="status-badge ${state}">${esc(item.status)}</span></td>${cell.repeat(4)}</tr>`;
+        return `<tr><td>${esc(item.concept)}</td><td class="status"><span class="status-badge ${state}">${esc(item.status)}</span></td>${cell}${cell}${cellRo}${cell}</tr>`;
       }).join('');
     }
     $('#extensionList').innerHTML=d.extensions.map(item=>`<article class="extension-item"><div class="extension-country">${ico('pin')}${esc(lbl('country',item.country))}</div><div><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p><p class="extension-status">${ico('clock')}${esc(item.status)}</p></div></article>`).join('');
@@ -786,14 +787,15 @@
       const rows=[
         ['identity',`${record.id} · ${t('meta.identityValue')} · ${lbl('scope',record.scope)} · ${lbl('domain',record.domain)}`],
         ['coverage',core?t('meta.coverageCore'):lbl('country',record.country)],
+        ['nationalLabel',t('meta.nationalLabelValue')],
         ['definition',m.definition],['framework',m.framework],
         ...(record.oecd?[['oecd',`${oecdText(record.oecd)}. ${t('meta.oecdSuffix')}`]]:[]),
         ['population',m.population],['unit',m.unit],
-        ['aggregation',m.aggregation],['period',`${m.period} ${t('meta.periodSuffix')}`],
+        ['aggregation',m.aggregation],['territorial',t('meta.territorialValue')],['period',`${m.period} ${t('meta.periodSuffix')}`],
         ['source',record.source],['authority',t('meta.authorityValue')],
-        ['collection',`${m.collection} ${t('meta.update')} ${m.update}`],['format',m.format],
+        ['collection',`${m.collection} ${t('meta.update')} ${m.update}`],['format',m.format],['interop',m.interop||t('meta.interopValue')],
         ['availability',`${record.availability} ${t('meta.availabilitySuffix')}`],['levels',m.governance],
-        ['owner',t('meta.ownerValue')],['access',`${m.access} ${m.personal}`],
+        ['owner',t('meta.ownerValue')],['access',`${m.access} ${m.personal}`],['legalAct',t('meta.legalActValue')],
         ['permitted',m.permitted],['prohibited',m.prohibited],['quality',m.quality],['comparability',m.comparability],
         ['interpretation',m.interpretation],['decision',record.scenarios.join(', ')],
         ['ai',`${record.ai}. ${t('meta.aiSuffix')}`],['provenance',t('meta.provenanceValue')],

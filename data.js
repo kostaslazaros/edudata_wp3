@@ -26,7 +26,7 @@ window.EDUDATA = {
   extensions: [
     {country:'Greece', title:'Infrastructure and administrative flows', text:'Granular ICT asset lifecycle; cross-system administrative data-flow mapping; learner digital-competence availability study.', status:'IEP-confirmed direction; exact system access and public aggregation remain to be validated.'},
     {country:'Cyprus', title:'eDEA and school improvement evidence', text:'eDEA enrolment, school self-evaluation and teacher professional-development records, with equipment-management and platform-use case studies.', status:'eDEA themes confirmed; fields, maturity and governance require validation.'},
-    {country:'Romania', title:'Equity, early support and cybersecurity', text:'Socioeconomic context, SEN, MATE early-warning indicators, examinations/progression, rural–urban infrastructure and cybersecurity incidents.', status:'IURC design proposal based on WP2; Romanian WP3 validation is outstanding.'},
+    {country:'Romania', title:'Equity, early support and cybersecurity', text:'Socioeconomic and rural–urban context; aggregated learning-support/SEN status; MATE early-support indicators; examination/progression mapping; infrastructure disparities; cybersecurity incident metadata; interoperability-gap case study.', status:'Themes and relevant systems confirmed in written ISJ Argeș feedback; exact fields, source authorities, legal acts, access, quality and comparability remain pending record-level validation.'},
     {country:'Finland', title:'Readiness, wellbeing and municipal data', text:'OPEKA, ROPEKA, technostress/digital wellbeing, KOSKI/Vipunen and municipal resource or support data.', status:'Confirmed in available Finnish feedback; local access and comparability require validation.'}
   ],
   scenarios: [
@@ -519,7 +519,7 @@ window.EDUDATA = {
       ]
     ]
   },
-  /* OECD seven-domain structural scaffold (D3.1 v0.12 Section 2.5; D3.2 v0.12 Section 3.1 / Table 5A, controlled vocabulary oecd_policy_domain).
+  /* OECD seven-domain structural scaffold (D3.1 v0.13 Section 2.5; D3.2 v0.13 Section 3.1 / Table 5A, controlled vocabulary oecd_policy_domain).
      Codes are not translated; labels come from i18n.js (oecd.<code>). Families and records carry oecd:[...] in document order. */
   oecdDomains: ['governance','pedagogy','infrastructure','capacity_building','human_resources','funding','monitoring'],
   records: [
@@ -529,16 +529,21 @@ window.EDUDATA = {
     {id:'EDU-CORE-INF-002', concept:'School connectivity availability and adequacy', scope:'Common Core', country:'Common', domain:'Infrastructure', oecd:['infrastructure','funding','monitoring'], source:'Network and infrastructure records', availability:'Adequacy threshold not harmonised.', scenarios:['DII-SCH','DII-REG','DII-NAT','DII-EU','DIN-SCH','DIN-REG','DIN-NAT','DIN-EU'], validation:'Illustrative or pending', ai:'AI1 — descriptive', governance:'Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.', note:'Availability is not equivalent to reliability or meaningful educational use.'},
     {id:'EDU-GR-INF-001', concept:'Digital asset condition and maintenance status', scope:'National Extension', country:'Greece', domain:'Infrastructure', oecd:['infrastructure','funding','monitoring'], source:'Greek inventory systems', availability:'Pending national source and governance validation.', scenarios:['DII-SCH','DII-REG','DII-NAT','DII-EU'], validation:'Illustrative or pending', ai:'AI1; no school ranking', governance:'Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.', note:'Do not expose asset-level security details or rank schools.'},
     {id:'EDU-CY-EDEA-001', concept:'eDEA school self-evaluation and development evidence', scope:'National Extension', country:'Cyprus', domain:'Cross-domain', oecd:['governance','pedagogy','monitoring'], source:'eDEA (emerging environment)', availability:'Fields, maturity, authority and access pending.', scenarios:['TPD-SCH','TPD-REG','TPD-NAT','TPD-EU','DII-SCH','DII-REG','DII-NAT','DII-EU','DIN-SCH','DIN-REG','DIN-NAT','DIN-EU','AIT-SCH','AIT-REG','AIT-NAT','AIT-EU'], validation:'Illustrative or pending', ai:'AI0 / AI1 pending validation', governance:'Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.', note:'The public Index contains metadata, not personal or school-level records.'},
-    {id:'EDU-RO-EWS-001', concept:'Early-warning indicator set for support planning', scope:'National Extension', country:'Romania', domain:'Students', oecd:['monitoring','governance','pedagogy'], source:'MATE and related systems', availability:'Project-design proposal; no Romanian WP3 validation.', scenarios:['DIN-SCH','DIN-REG','DIN-NAT','DIN-EU'], validation:'Illustrative or pending', ai:'AI0; no individual automated profiling', governance:'Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.', note:'Model 1.0 prohibits automated individual risk profiling.'},
+    {id:'EDU-RO-EWS-001', concept:'Early-warning indicator set for support planning', scope:'National Extension', country:'Romania', domain:'Students', oecd:['monitoring','governance','pedagogy'], source:'MATE and related Romanian systems — theme confirmed by ISJ Argeș', availability:'Exact fields, calculation, source authority, legal basis, access and quality remain pending record-level validation.', scenarios:['DIN-SCH','DIN-REG','DIN-NAT','DIN-EU'], validation:'Illustrative or pending', ai:'AI0; no individual automated profiling', governance:'Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.', note:'Model 1.0 prohibits automated individual risk profiling.'},
     {id:'EDU-FI-WELL-001', concept:'Teacher digital wellbeing and technostress', scope:'National Extension', country:'Finland', domain:'Teachers', oecd:['human_resources','capacity_building','monitoring'], source:'OPEKA or related instruments', availability:'Instrument, access and small-group controls pending.', scenarios:['TPD-SCH','TPD-REG','TPD-NAT','TPD-EU','AIT-SCH','AIT-REG','AIT-NAT','AIT-EU'], validation:'Illustrative or pending', ai:'AI1 — descriptive only', governance:'Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.', note:'No individual stress inference, employment scoring or automated HR decision.'},
     {id:'EDU-CORE-STU-002', concept:'Enrolment and study status', scope:'Common Core', country:'Common', domain:'Students', oecd:['monitoring'], definition:'Aggregated enrolment or active study status for a defined education level, institution type and reference date or period.', source:'Administrative / student information systems (SIS)', availability:'National status and reference-date rules pending.', scenarios:['DIN-SCH','DIN-REG','DIN-NAT','DIN-EU'], validation:'Illustrative; national validation not submitted', ai:'AI1 — descriptive only', governance:'Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.', note:'No identification of individual learners, unsupported exclusion analysis or public ranking.'},
     {id:'EDU-CORE-PER-001', concept:'Progression, completion and repetition', scope:'Common Core', country:'Common', domain:'Performance', oecd:['monitoring','pedagogy'], definition:'Aggregated learner progression, completion or repetition status for a defined cohort and education programme.', source:'Administrative or statistical system', availability:'Cohort and status-rule alignment pending.', scenarios:['DIN-SCH','DIN-REG','DIN-NAT','DIN-EU'], validation:'Illustrative; national validation not submitted', ai:'AI1; no individual prediction', governance:'Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.', note:'No individual prediction, public provider ranking or causal claims without context.'},
     {id:'EDU-CORE-PER-002', concept:'Assessment and examination outcomes', scope:'Common Core', country:'Common', domain:'Performance', oecd:['monitoring','pedagogy'], definition:'Aggregated assessment or examination outcomes described with the instrument, population, scale and administration conditions.', source:'Assessment or examination system', availability:'Instrument equivalence and contextualisation pending.', scenarios:['DIN-SCH','DIN-REG','DIN-NAT','DIN-EU'], validation:'Illustrative; national validation not submitted', ai:'AI1; no pooled ranking', governance:'Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.', note:'No cross-country ranking without demonstrated equivalence, individual profiling or automated high-stakes decisions.'},
     {id:'EDU-CORE-TEA-002', concept:'Teacher workforce profile and assignment', scope:'Common Core', country:'Common', domain:'Teachers', oecd:['human_resources','monitoring'], definition:'Aggregated teacher workforce profile and assignment information for defined roles, qualifications, status and workload bands.', source:'Personnel or workforce system', availability:'Role, FTE and qualification-code alignment pending.', scenarios:['TPD-SCH','TPD-REG','TPD-NAT','TPD-EU'], validation:'Illustrative; national validation not submitted', ai:'AI1; no staff scoring', governance:'Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.', note:'No individual performance assessment, employment action or public staff or school ranking.'},
     {id:'EDU-CORE-TEA-003', concept:'Teacher digital competence and readiness', scope:'Common Core', country:'Common', domain:'Teachers', oecd:['capacity_building','human_resources','pedagogy'], definition:'Teacher digital competence or readiness evidence described with the framework, instrument, method and evidence level used.', source:'DigCompEdu / SELFIE or a national instrument', availability:'Instrument and evidence-method alignment pending.', scenarios:['TPD-SCH','TPD-REG','TPD-NAT','TPD-EU'], validation:'Illustrative; national validation not submitted', ai:'AI1; no individual ranking', governance:'Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.', note:'Self-report, observation and demonstrated performance are not equivalent evidence; no individual ranking or employment action.'},
-    {id:'EDU-CORE-INF-003', concept:'Technical support and maintenance capacity', scope:'Common Core', country:'Common', domain:'Infrastructure', oecd:['infrastructure','human_resources','funding'], definition:'Capacity and responsiveness of technical support and maintenance services for educational digital infrastructure.', source:'Helpdesk or maintenance system', availability:'Service-model and response-time alignment pending.', scenarios:['DII-SCH','DII-REG','DII-NAT','DII-EU','AIT-SCH','AIT-REG','AIT-NAT','AIT-EU'], validation:'Illustrative; national validation not submitted', ai:'AI1 — descriptive only', governance:'Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.', note:'Ticket volume can reflect demand, reporting practice or service failure; no exposure of security incidents or staff ranking.'}
+    {id:'EDU-CORE-INF-003', concept:'Technical support and maintenance capacity', scope:'Common Core', country:'Common', domain:'Infrastructure', oecd:['infrastructure','human_resources','funding'], definition:'Capacity and responsiveness of technical support and maintenance services for educational digital infrastructure.', source:'Helpdesk or maintenance system', availability:'Service-model and response-time alignment pending.', scenarios:['DII-SCH','DII-REG','DII-NAT','DII-EU','AIT-SCH','AIT-REG','AIT-NAT','AIT-EU'], validation:'Illustrative; national validation not submitted', ai:'AI1 — descriptive only', governance:'Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.', note:'Ticket volume can reflect demand, reporting practice or service failure; no exposure of security incidents or staff ranking.'},
+    {id:'EDU-RO-EQU-001', concept:'Socioeconomic and rural–urban context indicators', scope:'National Extension', country:'Romania', domain:'Students', oecd:['governance','funding','monitoring'], source:'SIIIR/MATE/EduPro/CNEE — exact mapping pending', availability:'Variables, legal basis, territorial coding and source mapping pending.', scenarios:['DIN-SCH','DIN-REG','DIN-NAT','DIN-EU'], validation:'Illustrative; national validation not submitted', ai:'AI1 — aggregate only; no individual profiling', governance:'Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.', note:'Context indicators describe structural conditions; they must not be used as individual characteristics or causal explanations.'},
+    {id:'EDU-RO-SEN-001', concept:'Aggregated learning-support and SEN status', scope:'National Extension', country:'Romania', domain:'Students', oecd:['governance','pedagogy','monitoring'], source:'Relevant Romanian systems — exact source pending', availability:'Categories, legal basis, disclosure controls and authority pending.', scenarios:['DIN-SCH','DIN-REG','DIN-NAT','DIN-EU'], validation:'Illustrative; national validation not submitted', ai:'AI0/AI1; no automated eligibility or risk scoring', governance:'Restricted at source; the public Index contains metadata and no learner-level values.', note:'No identification, diagnosis, automated eligibility or individual risk scoring; strict small-cell and disclosure controls apply.'},
+    {id:'EDU-RO-INF-001', concept:'School infrastructure disparity indicators', scope:'National Extension', country:'Romania', domain:'Infrastructure', oecd:['infrastructure','funding','monitoring'], source:'Romanian administrative/infrastructure systems — mapping pending', availability:'Functional-status, platform, territorial and methodology alignment pending.', scenarios:['DII-SCH','DII-REG','DII-NAT','DII-EU','DIN-SCH','DIN-REG','DIN-NAT','DIN-EU'], validation:'Illustrative; national validation not submitted', ai:'AI1 — descriptive only', governance:'Underlying access remains with the authorised source; the public Index contains metadata and safe aggregates only.', note:'A disparity measure describes access conditions and does not by itself establish educational impact; no public school ranking.'},
+    {id:'EDU-RO-CYB-001', concept:'Cybersecurity incident metadata', scope:'National Extension', country:'Romania', domain:'Infrastructure', oecd:['governance','infrastructure','monitoring'], source:'Romanian incident-reporting source — authority pending', availability:'Taxonomy, coverage, security boundary and publication rules pending.', scenarios:['DII-SCH','DII-REG','DII-NAT','DII-EU','AIT-SCH','AIT-REG','AIT-NAT','AIT-EU'], validation:'Illustrative; national validation not submitted', ai:'AI0/AI1; no vulnerability exposure or surveillance', governance:'Restricted metadata only: no operational vulnerabilities or identifiable incidents are published; safe aggregates only if their release is authorised.', note:'Incident counts depend on reporting practice and coverage; they are not a direct measure of organisational security quality.'}
   ],
-  /* Full pre-validation metadata for every record (D3.2 Pre-final v0.9, Section 6 and Annex B). Translated via i18n/src/<lang>.json (data.recordMeta). */
+  /* Full pre-validation metadata for every record (D3.2 Pre-final v0.9, Section 6 and Annex B; Romanian records and EDU-RO-EWS-001 from v0.13, Annex B-6 and B-14 to B-17).
+     interop: interoperability status where it differs from the default (i18n meta.interopValue). Translated via i18n/src/<lang>.json (data.recordMeta). */
   recordMeta: {
     "EDU-CORE-STU-001": {
       "definition": "Aggregated count or rate of learner attendance and absence for a defined enrolled population, education level and reference period. National rules for scheduled time and authorised absence remain to be mapped.",
@@ -748,23 +753,24 @@ window.EDUDATA = {
       }
     },
     "EDU-RO-EWS-001": {
-      "definition": "Proposed Romanian early-warning indicator set for authorised support planning; exact fields and operational meaning require Romanian validation.",
-      "framework": "OECD equity/participation; Comparative Mapping; proposed MATE linkage; Governance Matrix; GDPR; Project AI guidance.",
-      "population": "Learners or groups covered by the authorised national support process; pending confirmation.",
-      "unit": "Indicator/category or aggregate count; exact specification pending.",
-      "aggregation": "Public metadata only; any operational learner-level use remains outside the public Index.",
-      "period": "Pending national confirmation.",
-      "collection": "MATE and related systems proposed from WP2 evidence; not confirmed through Romanian WP3 validation.",
+      "definition": "Romanian early-support and dropout-prevention indicator set proposed for authorised planning with MATE; exact operational fields and definitions require record-level national validation.",
+      "framework": "OECD equity/participation; Comparative Mapping; MATE; Romanian partner feedback; Governance Matrix; GDPR; Project AI guidance.",
+      "population": "Learner groups or schools covered by the authorised support process; person-level operational use remains outside the public Model.",
+      "unit": "Aggregate indicator/category, count or rate; exact specification pending.",
+      "aggregation": "School or county aggregate with disclosure control; public Index contains metadata only.",
+      "period": "Pending record-level Romanian confirmation.",
+      "collection": "MATE and related Romanian systems. ISJ Argeș feedback confirms thematic relevance; exact fields, transfer route and update cycle remain pending.",
       "update": "Pending.",
       "format": "Pending.",
+      "interop": "manual_cross_reference reported for the Romanian SIIIR/EduPro environment; exact system-to-concept mapping remains pending.",
       "access": "Restricted/secure operational environment expected; no public underlying data.",
       "personal": "Likely personal and potentially high sensitivity; field-level legal review required.",
-      "quality": "Not assessed; no Romanian record-level validation present.",
+      "quality": "Partner-supported theme; exact field quality, missingness and calculation rules are not yet validated.",
       "comparability": "National Extension; no cross-country comparison claimed.",
-      "permitted": "Only authorised support planning after national, legal and governance confirmation.",
+      "permitted": "Aggregate school/county support planning after legal, source and governance confirmation.",
       "prohibited": "Public profiling, automated referral or sanction, individual risk score publication and unapproved AI training.",
-      "interpretation": "A flag can indicate a need for human review; it must not be treated as proof of a learner outcome or cause.",
-      "governance": "all national source, validation and decision levels pending Romanian confirmation; publication: consortium metadata only.",
+      "interpretation": "An aggregate pattern can support human planning; it must not be treated as proof about an individual learner, cause or future outcome.",
+      "governance": "school data may be reviewed at county inspectorate level before national transmission; exact SIIIR/MATE responsibilities and legal authority require record-level confirmation; publication: consortium metadata only.",
       "levels": {
         "source": [
           "pending"
@@ -1020,6 +1026,142 @@ window.EDUDATA = {
         "decision": [
           "school",
           "regional"
+        ],
+        "publication": [
+          "consortium"
+        ]
+      }
+    },
+    "EDU-RO-EQU-001": {
+      "definition": "Aggregated Romanian socioeconomic and rural/urban context indicators proposed for equity monitoring; exact variables, categories and legal basis require national validation.",
+      "framework": "OECD equity; Romanian partner feedback; Comparative Mapping; Governance Matrix; GDPR; FAIR.",
+      "population": "Schools, territories or disclosure-controlled learner groups.",
+      "unit": "Category, count, rate or percentage; exact national specification pending.",
+      "aggregation": "School, county or national aggregate subject to disclosure and legal review.",
+      "period": "Academic or calendar year; pending confirmation.",
+      "collection": "Romanian partner feedback identifies SIIIR, MATE, EduPro and CNEE platforms as relevant systems; exact source for each variable is pending.",
+      "update": "Pending.",
+      "format": "Pending; manual cross-referencing between systems may occur.",
+      "interop": "manual_cross_reference reported for the Romanian SIIIR/EduPro environment; exact system-to-concept mapping remains pending.",
+      "access": "Controlled/restricted; public metadata and safe aggregates only.",
+      "personal": "Personal or potentially sensitive at source; ethnicity or comparable sensitive categories require aggregation and a clear legal basis.",
+      "quality": "Not assessed; category definitions, missingness, territorial coding and source linkage require validation.",
+      "comparability": "National Extension; no cross-country equivalence claimed.",
+      "permitted": "Aggregate equity monitoring and authorised resource planning.",
+      "prohibited": "Individual profiling, stigma, eligibility decisions without legal authority or public ranking.",
+      "interpretation": "Context indicators describe structural conditions and must not be used as individual characteristics or causal explanations.",
+      "governance": "source and access authority pending; county inspectorate use may support monitoring and allocation after national confirmation.",
+      "levels": {
+        "source": [
+          "pending"
+        ],
+        "validation": [
+          "pending"
+        ],
+        "decision": [
+          "pending"
+        ],
+        "publication": [
+          "consortium"
+        ]
+      }
+    },
+    "EDU-RO-SEN-001": {
+      "definition": "Aggregated Romanian learning-support and special-educational-needs status proposed for planning accessible support; exact categories and legal basis require national validation.",
+      "framework": "OECD equity/inclusion; Romanian partner feedback; Comparative Mapping; Governance Matrix; GDPR.",
+      "population": "Disclosure-controlled learner groups, schools or territories receiving or requiring support.",
+      "unit": "Aggregate count, percentage or approved category.",
+      "aggregation": "School, county or national aggregate with strict small-cell and disclosure controls.",
+      "period": "Academic year or defined reporting period; pending confirmation.",
+      "collection": "Relevant Romanian education systems identified in partner feedback; exact source and category definitions remain pending.",
+      "update": "Pending.",
+      "format": "Pending.",
+      "interop": "manual_cross_reference reported for the Romanian SIIIR/EduPro environment; exact system-to-concept mapping remains pending.",
+      "access": "Restricted at source; public Index contains metadata and no learner-level values.",
+      "personal": "Special-category or high-sensitivity information may be involved; explicit legal basis and enhanced safeguards are required.",
+      "quality": "Not assessed; coverage, category rules, service-status meaning and missingness require validation.",
+      "comparability": "National Extension; cross-country comparison is not approved.",
+      "permitted": "Aggregate accessibility and support-capacity planning after legal and governance confirmation.",
+      "prohibited": "Identification, diagnosis, automated eligibility, individual risk scoring, stigma or public comparison.",
+      "interpretation": "Support status reflects an administrative or service context and is not a complete description of a learner.",
+      "governance": "source, validator, access approver and legal act remain pending Romanian record-level confirmation.",
+      "levels": {
+        "source": [
+          "pending"
+        ],
+        "validation": [
+          "pending"
+        ],
+        "decision": [
+          "pending"
+        ],
+        "publication": [
+          "consortium"
+        ]
+      }
+    },
+    "EDU-RO-INF-001": {
+      "definition": "Romanian school infrastructure disparity indicators comparing functional devices, connectivity, platform availability or related support conditions across territories.",
+      "framework": "OECD infrastructure/funding; Romanian partner feedback; Comparative Mapping; Governance Matrix; FAIR.",
+      "population": "Schools or counties within the confirmed national infrastructure scope.",
+      "unit": "Count, percentage, rate or disparity measure with methodology stated.",
+      "aggregation": "School, county or national aggregate.",
+      "period": "Reference date or academic year; pending confirmation.",
+      "collection": "Romanian systems named in partner feedback may contribute; exact inventory and platform sources require confirmation.",
+      "update": "Pending.",
+      "format": "Pending; interoperability and manual reconciliation may affect production.",
+      "interop": "manual_cross_reference reported for the Romanian SIIIR/EduPro environment; exact system-to-concept mapping remains pending.",
+      "access": "Controlled source; public metadata and approved aggregates only.",
+      "personal": "Normally non-personal at aggregate asset level; linkage may introduce personal or confidential operational information.",
+      "quality": "Not assessed; functional-status rules, coverage, platform definitions and territorial coding require validation.",
+      "comparability": "National Extension until definitions and methodology are confirmed.",
+      "permitted": "County/national investment planning and equitable resource allocation.",
+      "prohibited": "Public school ranking or inference about learner/teacher performance.",
+      "interpretation": "A disparity measure describes access conditions and does not by itself establish educational impact.",
+      "governance": "county inspectorate may use aggregate evidence for prioritisation; source, validation and national reporting responsibilities require confirmation.",
+      "levels": {
+        "source": [
+          "pending"
+        ],
+        "validation": [
+          "pending"
+        ],
+        "decision": [
+          "pending"
+        ],
+        "publication": [
+          "consortium"
+        ]
+      }
+    },
+    "EDU-RO-CYB-001": {
+      "definition": "Aggregated Romanian cybersecurity incident metadata proposed for system-risk monitoring; event taxonomy and reporting authority require national validation.",
+      "framework": "OECD governance/infrastructure; Romanian partner feedback; Governance Matrix; GDPR; security governance.",
+      "population": "Education organisations, services or systems within the authorised reporting scope.",
+      "unit": "Aggregate incident count, category, severity band or response indicator.",
+      "aggregation": "County or national aggregate; operational incident details and vulnerabilities are excluded from the public Index.",
+      "period": "Month, term or year; pending confirmation.",
+      "collection": "Relevant Romanian reporting or education systems; exact incident-reporting source and authority remain pending.",
+      "update": "Pending.",
+      "format": "Restricted incident register, report or aggregate extract; pending.",
+      "interop": "manual_cross_reference reported for the Romanian SIIIR/EduPro environment; exact system-to-concept mapping remains pending.",
+      "access": "Restricted/security-controlled; public metadata only unless safe aggregate release is authorised.",
+      "personal": "Mixed; incident reports may contain personal, confidential or security-sensitive information.",
+      "quality": "Not assessed; taxonomy, duplicate events, severity rules, reporting coverage and closure status require validation.",
+      "comparability": "National Extension; no cross-country incident comparison without aligned taxonomy.",
+      "permitted": "Aggregate resilience planning, support allocation and authorised monitoring.",
+      "prohibited": "Publication of vulnerabilities, identifiable incidents, staff blame, surveillance or unapproved model training.",
+      "interpretation": "Incident counts depend on reporting practice and coverage and are not a direct measure of organisational security quality.",
+      "governance": "security authority, source owner, validator, publication boundary and legal basis remain pending Romanian confirmation.",
+      "levels": {
+        "source": [
+          "pending"
+        ],
+        "validation": [
+          "pending"
+        ],
+        "decision": [
+          "pending"
         ],
         "publication": [
           "consortium"
