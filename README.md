@@ -6,7 +6,7 @@ Greek, Romanian and Finnish. Plain HTML, CSS and JavaScript: no build step, no f
 ## Content source
 - Based on D3.1 and D3.2 English **Version 0.13 — Pre-final English validation copy** (2 December 2026); headings in plain language.
   No consortium sign-off or national record validation is claimed.
-- The Resources page links the v0.13 PDFs in `downloads/`. Earlier versions (Draft v01–v02, Pre-final v0.9–v0.12 and the
+- The Resources page links the v0.14 PDFs in `downloads/`. Earlier versions (Draft v01–v02, Pre-final v0.9–v0.13 and the
   superseded "v1.0" files) are kept there for reference but are no longer linked.
 - Seven tabs: Home, EDUDATA Model, Data Index, Decision Scenarios, Governance & Safeguards, Resources, Partners
   (hash routing, e.g. `index.html#index`).

@@ -307,32 +307,90 @@
     const body=guide.route==='example'?renderExample(announce):guide.route==='custom'?renderCustom(announce):'';
     guideRoot.innerHTML=renderRouteChoice()+body;
     if(focus) (typeof focus==='string'?$(focus,guideRoot):focus)?.focus({preventScroll:false});
+    paintTree();
   }
+
+  /* Tree connectors for the worked-example route. On wide screens (one row of nodes per tier) curved SVG links are drawn
+     from each parent to its children; the chosen path is "lit" and draws itself in once. Narrow screens use the
+     CSS-only indented tree, so nothing is measured there. Decorative only (aria-hidden). */
+  const treeWide=window.matchMedia('(min-width:1101px)');
+  let treeObserver=null, litBefore=new Set();
+  function paintTree(){
+    treeObserver?.disconnect();
+    const canvas=guideRoot&&$('.dtree-canvas',guideRoot);
+    if(!canvas){litBefore=new Set();return;}
+    const links=$('.dtree-links',canvas);
+    let drawnSize='';
+    const draw=()=>{
+      if(!canvas.isConnected) return;
+      if(!treeWide.matches||!canvas.offsetWidth){links.innerHTML='';drawnSize='';return;}
+      const box=canvas.getBoundingClientRect();
+      drawnSize=`${box.width}x${box.height}`;
+      const at=el=>{const r=el.getBoundingClientRect();return {x:r.left-box.left+r.width/2,top:r.top-box.top,bottom:r.bottom-box.top};};
+      const node=key=>$(`[data-node="${key}"]`,canvas);
+      const out=[], lit=new Set();
+      let fresh=0;
+      /* stem straight down from the parent, then an S-curve across the band just above the child */
+      const link=(from,to,key,isLit)=>{
+        if(!from||!to) return;
+        const a=at(from), b=at(to), band=Math.min(34,(b.top-a.bottom)/2), y=b.top-band;
+        const d=`M${a.x} ${a.bottom}V${y}C${a.x} ${y+band*.75} ${b.x} ${b.top-band*.75} ${b.x} ${b.top}`;
+        const isNew=isLit&&!litBefore.has(key);
+        if(isLit) lit.add(key);
+        /* newly lit segments draw in one after another, root first */
+        out.push(`<path d="${d}" class="${isLit?'is-lit':'is-dim'}${isNew?' is-draw':''}"${isNew?` pathLength="1" style="animation-delay:${(fresh++)*.22}s"`:''}/>`);
+      };
+      const root=node('root'), lev=guide.level&&node('L-'+guide.level), fam=guide.family&&node('F-'+guide.family);
+      G().levels.forEach(l=>link(root,node('L-'+l.id),'R>'+l.id,l.id===guide.level));
+      if(lev) G().families.forEach(f=>link(lev,node('F-'+f.id),guide.level+'>'+f.id,f.id===guide.family));
+      if(lev&&fam) link(fam,node('leaf'),guide.level+'>'+guide.family+'>leaf',true);
+      /* lit paths are drawn last so they sit on top of the dimmed ones */
+      out.sort((x,y)=>x.includes('is-lit')-y.includes('is-lit'));
+      links.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);
+      links.innerHTML=out.join('');
+      litBefore=lit;
+    };
+    draw();
+    /* redraw only when the canvas really changes size (fonts loading, window resize, tab becoming visible),
+       so the one-off draw-in animation is not restarted */
+    treeObserver=new ResizeObserver(()=>requestAnimationFrame(()=>{
+      const r=canvas.getBoundingClientRect();
+      if(`${r.width}x${r.height}`!==drawnSize) draw();
+    }));
+    treeObserver.observe(canvas);
+  }
+  treeWide.addEventListener('change',()=>paintTree());
 
   /* Route A: the sixteen worked examples (approved content, unchanged) */
   function renderExample(announce){
     const g=G();
     const lev=findLevel(guide.level), fam=findFamily(guide.family);
     const id=lev&&fam?comboId(fam.id,lev.id):'';
-    const option=(group,item,icons,checked,disabled)=>`<label class="guide-option">
+    /* Drawn as a decision tree: root -> four level nodes -> four family nodes -> combination leaf.
+       The nodes are still the same radio inputs; the connectors are painted afterwards by paintTree(). */
+    const option=(group,item,icons,checked,disabled)=>`<label class="guide-option dtree-node" data-node="${group==='level'?'L':'F'}-${esc(item.id)}">
         <input type="radio" name="guide-${group}" value="${esc(item.id)}"${checked?' checked':''}${disabled?' disabled':''}>
         <span class="guide-option-box">${ico(icons[item.id]||'signpost','guide-option-ico')}<span><b>${esc(item.name)}</b><small>${esc(item.id)}</small></span></span></label>`;
-    const choose=`<div class="guide-tree">
+    const choose=`<div class="guide-tree dtree${id?' has-journey':''}">
       <div class="guide-tree-head"><p class="guide-branch-label">${esc(t('guide.workedLabel'))}</p><p class="guide-branch-text">${esc(g.custom.workedRule)}</p></div>
-      <fieldset class="guide-choice${lev?' is-done':''}">
+      <div class="dtree-canvas">
+      <svg class="dtree-links" aria-hidden="true" focusable="false"></svg>
+      <p class="dtree-root" data-node="root" aria-hidden="true">${ico('signpost')}<span>${esc(t('guide.tree.root'))}</span></p>
+      <fieldset class="guide-choice dtree-tier${lev?' is-done':''}">
         <legend><span class="guide-no" aria-hidden="true">${lev?svg('checkCircle'):'1'}</span>${esc(t('guide.chooseLevel'))}</legend>
-        <div class="guide-options">${g.levels.map(l=>option('level',l,levelIcons,l.id===guide.level,false)).join('')}</div>
+        <div class="guide-options dtree-nodes">${g.levels.map(l=>option('level',l,levelIcons,l.id===guide.level,false)).join('')}</div>
       </fieldset>
-      <fieldset class="guide-choice${fam?' is-done':''}"${lev?'':' disabled'}>
+      <fieldset class="guide-choice dtree-tier${fam?' is-done':''}"${lev?'':' disabled'}>
         <legend><span class="guide-no" aria-hidden="true">${fam?svg('checkCircle'):'2'}</span>${esc(t('guide.chooseFamily'))}</legend>
         ${lev?'':`<p class="guide-hint">${esc(t('guide.levelFirst'))}</p>`}
-        <div class="guide-options">${g.families.map(f=>option('family',f,familyIcons,f.id===guide.family,!lev)).join('')}</div>
+        <div class="guide-options dtree-nodes">${g.families.map(f=>option('family',f,familyIcons,f.id===guide.family,!lev)).join('')}</div>
       </fieldset>
-      <div class="guide-branch${id?' is-ready':''}" role="status">${id?`
-        <p class="guide-branch-label">${esc(t('guide.generated'))}</p>
+      <div class="guide-branch dtree-leaf${id?' is-ready':''}" data-node="leaf" role="status">${id?`
+        <p class="guide-branch-label"><span class="dtree-diamond" aria-hidden="true"></span>${esc(t('guide.generated'))}</p>
         <p class="guide-path"><span>${ico(levelIcons[lev.id])}${esc(lev.name)}</span><span class="guide-arrow" aria-hidden="true">${svg('arrow')}</span><span>${ico(familyIcons[fam.id])}${esc(fam.name)}</span><span class="guide-arrow" aria-hidden="true">${svg('arrow')}</span><strong class="guide-id">${esc(id)}</strong></p>
         <p class="guide-branch-text">${esc(t('guide.pathText',{n:g.stages.length}))}</p>`
-        :`<p class="guide-branch-empty">${ico('signpost')}${esc(t('guide.pending'))}</p>`}</div>
+        :`<p class="guide-branch-empty"><span class="dtree-diamond is-empty" aria-hidden="true"></span>${esc(t('guide.pending'))}</p>`}</div>
+      </div>
     </div>`;
     let journey='';
     if(id){
@@ -565,25 +623,99 @@
       <p class="guide-print-row"><button type="button" class="button primary" data-cact="print">${ico('file')}${esc(t('guide.c.print'))}</button></p>`;
   }
 
+  /* ------------------------------------------------------------------ Live decision tree (Route B)
+     Root = the user's question, six stage branches, one leaf per entry the guide checks. Leaf states use the same
+     tests as customReadiness(): missing (not recorded), pending (recorded, status not confirmed), done, flag. */
+  let leafFlash={}, leafState={};
+  function customTreeModel(){
+    const c=C(), v=custom.v, st=c.stages, F=k=>c.fields[k];
+    const status=x=>!filled(x)?'missing':x==='confirmed'?'done':'pending';
+    const fieldLeaf=k=>{
+      const f=F(k);
+      if(f.type==='domains') return {key:k,label:f.label,state:Object.values(custom.oecd).some(Boolean)?'done':'missing',target:'[data-c^="oecd:"]'};
+      return {key:k,label:f.label,state:filled(v[k])?'done':'missing',target:f.type==='level'||f.type==='choice'?`input[name="cf-${k}"]`:`#cf-${k}`};
+    };
+    return G().stages.map((stage,i)=>{
+      let leaves=[];
+      if(stage.id==='governance') leaves=st.governance.fields.map(k=>({key:'gov-'+k,label:k==='owner'?c.record.owner:F(k).label,
+        state:filled(v[k])?(v[k+'St']==='confirmed'?'done':'pending'):'missing',target:`#cf-${k}`}));
+      else if(stage.id==='sources'){
+        custom.sources.forEach((s,j)=>{if(Object.values(s).some(filled)) leaves.push({key:'src-'+j,label:filled(s.name)?s.name:t('guide.c.source',{n:j+1}),
+          state:s.access==='confirmed'&&s.availability==='confirmed'?'done':'pending',target:`#cf-src-${j}-name`});});
+        custom.records.forEach(id=>leaves.push({key:'rec-'+id,label:id,state:custom.rel[id]==='confirmed'?'done':'pending',target:`#cf-rel-${CSS.escape(id)}`}));
+        if(!leaves.length) leaves.push({key:'src-none',label:t('guide.c.noSourceRecorded'),state:'missing',target:'[data-cact="addSource"]'});
+        if(custom.gap) leaves.push({key:'gap',label:c.record.gaps,state:'flag',target:'[data-c="gap"]'});
+      }
+      else if(stage.id==='safeguards') leaves=st.safeguards.items.map(it=>({key:'sg-'+it.id,label:it.name,state:status(custom.sg[it.id]),target:`input[name="cf-sg-${it.id}"]`}))
+        .concat(st.safeguards.triggers.filter(tr=>custom.trig[tr.id]).map(tr=>({key:'trig-'+tr.id,label:tr.name,state:'flag',target:`[data-c="trig:${tr.id}"]`})));
+      else leaves=(st[stage.id].fields||[]).map(fieldLeaf);
+      const counted=leaves.filter(l=>l.state!=='flag');
+      return {i,name:stage.name,leaves,done:counted.filter(l=>l.state==='done').length,total:counted.length};
+    });
+  }
+  /* A leaf "pops" for a moment when its state changes (kept across the input+change double update) */
+  function leafHtml(stage,l,interactive){
+    const now=Date.now();
+    if(leafState[l.key]&&leafState[l.key]!==l.state) leafFlash[l.key]=now+700;
+    leafState[l.key]=l.state;
+    const label=`${l.label}: ${t('guide.tree.state.'+l.state)}`;
+    const cls=`dtree-dot is-${l.state}${(leafFlash[l.key]||0)>now?' is-changed':''}`;
+    return interactive?`<button type="button" tabindex="-1" class="${cls}" data-leaf="${stage}" data-target="${esc(l.target)}" title="${esc(label)}" aria-label="${esc(label)}"></button>`
+      :`<span class="${cls}" role="img" title="${esc(label)}" aria-label="${esc(label)}"></span>`;
+  }
+  function customTreeRoot(){
+    const q=custom.v.question, lev=findLevel(custom.v.level);
+    return `<div class="dtree-qroot">${ico('signpost')}<span><small>${esc(t('guide.tree.question'))}</small>
+      <span class="dtree-q${filled(q)?'':' is-empty'}">${esc(filled(q)?q:t('guide.tree.noQuestion'))}</span>
+      ${lev?`<span class="dtree-level">${ico(levelIcons[lev.id])}${esc(lev.name)}</span>`:''}</span></div>`;
+  }
+  const treeLegend=()=>`<ul class="dtree-legend" aria-hidden="true">${['done','pending','missing','flag'].map(s=>`<li><span class="dtree-dot is-${s}"></span>${esc(t('guide.tree.legend.'+s))}</li>`).join('')}</ul>`;
+  /* Before "Start": a preview panel next to the definition form */
+  function customPreviewInner(){
+    return `<p class="dtree-live-title">${esc(t('guide.tree.live'))}</p>${customTreeRoot()}
+      <ol class="dtree-branches">${customTreeModel().map(m=>`<li${m.done?' class="has-done"':''}><span class="dtree-branch-name">${esc(m.name)}</span>
+        <span class="dtree-count" aria-label="${esc(t('guide.tree.count',{done:m.done,total:m.total}))}">${m.done}/${m.total}</span>
+        <span class="dtree-dots">${m.leaves.map(l=>leafHtml(m.i,l,false)).join('')}</span></li>`).join('')}</ol>${treeLegend()}`;
+  }
+  /* After "Start": the six-stage stepper becomes the tree (same stage buttons, plus a root and leaves) */
+  function customStepperInner(){
+    const s=custom.stage, state=i=>i===s?'current':(i<=custom.reached?'done':'todo');
+    return customTreeRoot()+`<ol>${customTreeModel().map(m=>`<li class="is-${state(m.i)}"><button type="button" data-stage="${m.i}"${m.i===s?' aria-current="step"':''}>
+        <span class="guide-dot" aria-hidden="true">${state(m.i)==='done'?svg('checkCircle'):m.i+1}</span>
+        <span class="guide-step-name">${esc(m.name)}</span>
+        <span class="guide-step-state">${esc(t('guide.state.'+state(m.i)))}<span class="dtree-count" aria-hidden="true">${m.done}/${m.total}</span><span class="visually-hidden">, ${esc(t('guide.tree.count',{done:m.done,total:m.total}))}</span></span></button>
+        <span class="dtree-dots">${m.leaves.map(l=>leafHtml(m.i,l,true)).join('')}</span></li>`).join('')}</ol>${treeLegend()}`;
+  }
+  function refreshCustomTree(){
+    const tree=$('#cf-tree',guideRoot);
+    if(tree) tree.innerHTML=custom.started?customStepperInner():customPreviewInner();
+  }
+  /* Clicking a leaf opens its stage and puts the caret in that entry */
+  function jumpToLeaf(stage,target){
+    if(stage!==custom.stage) setCustomStage(stage);
+    const el=$(`${target}:checked`,guideRoot)||$(target,guideRoot);
+    if(!el) return;
+    el.scrollIntoView({block:'center',behavior:reducedMotion.matches?'auto':'smooth'});
+    el.focus({preventScroll:true});
+  }
+
   function renderCustom(announce){
     const c=C(), g=G(), stages=g.stages, lev=findLevel(custom.v.level);
     if(!custom.started){
       return `<div class="guide-tree guide-define guide-custom">
         <div class="guide-tree-head"><p class="guide-branch-label">${esc(c.routes.custom.name)}</p><h3 class="guide-define-title">${esc(c.definitionTitle)}</h3><p>${esc(c.definitionText)}</p></div>
         <p class="guide-callout">${ico('lock')}<span>${esc(c.privacy)}</span></p>
-        <div class="guide-form">${c.definition.map(customField).join('')}</div>
+        <div class="dtree-define">
+          <div class="guide-form">${c.definition.map(customField).join('')}</div>
+          <aside class="dtree-live" id="cf-tree" aria-label="${esc(t('guide.tree.live'))}">${customPreviewInner()}</aside>
+        </div>
         <p class="guide-note">${ico('info')}${esc(c.memory)}</p>
         <p class="guide-note">${ico('info')}${esc(c.boundary)}</p>
         <p><button type="button" class="button primary" data-cact="start">${esc(t('guide.c.start'))}${ico('arrow')}</button></p>
       </div>`;
     }
     const s=custom.stage, n=stages.length, stage=stages[s];
-    const state=i=>i===s?'current':(i<=custom.reached?'done':'todo');
     const title=filled(custom.v.title)?custom.v.title:t('guide.c.untitled');
-    const steps=stages.map((x,i)=>`<li class="is-${state(i)}"><button type="button" data-stage="${i}"${i===s?' aria-current="step"':''}>
-        <span class="guide-dot" aria-hidden="true">${state(i)==='done'?svg('checkCircle'):i+1}</span>
-        <span class="guide-step-name">${esc(x.name)}</span>
-        <span class="guide-step-state">${esc(t('guide.state.'+state(i)))}</span></button></li>`).join('');
     return `<div class="guide-tree guide-custom">
         <div class="guide-branch is-ready" role="status">
           <p class="guide-branch-label">${esc(t('guide.c.local'))}</p>
@@ -593,7 +725,7 @@
         <p class="guide-note">${ico('lock')}<span>${esc(c.privacy)} ${esc(c.memory)}</span></p>
       </div>
       <div class="guide-journey">
-        <nav class="guide-stepper" aria-label="${esc(t('guide.c.stagesLabel'))}"><ol>${steps}</ol></nav>
+        <nav class="guide-stepper dtree-stepper" id="cf-tree" aria-label="${esc(t('guide.c.stagesLabel'))}">${customStepperInner()}</nav>
         <section class="guide-stage guide-custom" aria-labelledby="guide-stage-title">
           <p class="guide-stage-meta"><span class="guide-id">${esc(t('guide.c.local'))}</span>${esc(t('guide.stageOf',{i:s+1,n}))}</p>
           <h3 id="guide-stage-title" tabindex="-1">${ico(stageIcons[s]||'signpost','guide-stage-ico')}${esc(stage.name)}</h3>
@@ -638,8 +770,11 @@
     const gap=$('#cf-gap',guideRoot); if(gap) gap.hidden=!custom.gap;
     const ttl=$('#cf-branch-title',guideRoot); if(ttl) ttl.textContent=filled(custom.v.title)?custom.v.title:t('guide.c.untitled');
     const rec=$('#cf-record',guideRoot); if(rec) rec.innerHTML=customRecord();
+    refreshCustomTree();
   }
   function customClick(event){
+    const leaf=event.target.closest('[data-leaf]');
+    if(leaf){jumpToLeaf(Number(leaf.dataset.leaf),leaf.dataset.target);return;}
     const step=event.target.closest('[data-stage]');
     if(step){setCustomStage(Number(step.dataset.stage),`[data-stage="${step.dataset.stage}"]`);return;}
     const g=event.target.closest('[data-guide]'), a=event.target.closest('[data-cact]');
@@ -655,7 +790,7 @@
         target?.focus({preventScroll:true});
       }else if(act==='restart'){
         if(customHasEntries()&&!window.confirm(t('guide.c.restartConfirm'))) return;
-        custom=blankCustom();
+        custom=blankCustom();leafFlash={};leafState={};
         renderGuide({focus:'#cf-title'});
         $('.guide-tree',guideRoot).scrollIntoView({block:'start',behavior:reducedMotion.matches?'auto':'smooth'});
       }

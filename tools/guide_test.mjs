@@ -84,6 +84,36 @@ try {
   const deep = await run(`${HELPERS} return {id:q('.guide-stage-meta .guide-id')?.textContent, route:q('input[name=guide-route]:checked')?.value};`);
   check(deep.id === 'DII-REG' && deep.route === 'example', 'deep link #scenarios-guide-DII-REG opens the worked example');
 
+  /* 3b. Decision-tree views: lit connector path (route A) and live tree of the user's entries (route B) */
+  await open('?lang=en#scenarios');
+  const tree = await run(`${HELPERS} pick('input[name=guide-route][value=example]');await w(150);const r={};
+    const lit=()=>document.querySelectorAll('.dtree-links path.is-lit').length, all=()=>document.querySelectorAll('.dtree-links path').length;
+    r.before=[lit(),all()];
+    pick('input[name=guide-level][value=NAT]');await w(150);r.level=[lit(),all()];
+    pick('input[name=guide-family][value=AIT]');await w(150);r.family=[lit(),all()];
+    r.leaf=q('[data-node=leaf] .guide-id')?.textContent;
+    pick('input[name=guide-route][value=custom]');await w(150);
+    r.emptyRoot=q('#cf-tree .dtree-q').classList.contains('is-empty');
+    fill('#cf-question','Should the library open longer?');r.root=q('#cf-tree .dtree-q').textContent;
+    r.previewFocusable=q('#cf-tree').querySelectorAll('button,a,input,[tabindex]').length;
+    q('[data-cact=start]').click();await w(150);
+    const sgLeaf=()=>q('#cf-tree li:nth-child(5) [data-target*="cf-sg-purpose"]');
+    r.sgBefore=sgLeaf().className;
+    q('[data-stage="4"]').click();await w(100);pick('input[name=cf-sg-purpose][value=confirmed]');await w(50);
+    r.sgAfter=sgLeaf().className;
+    q('#cf-tree li:nth-child(2) [data-target="#cf-concepts"]').click();await w(400);
+    r.jump=q('.guide-stage-meta').innerText+'|'+document.activeElement.id;
+    r.count=q('#cf-tree li:nth-child(1) .dtree-count').textContent;
+    return r;`);
+  check(tree.before[0] === 0 && tree.before[1] === 4, `route A tree: four dimmed links before a choice (${tree.before})`);
+  check(tree.level[0] === 1 && tree.level[1] === 8, `route A tree: choosing a level lights one path and grows four family links (${tree.level})`);
+  check(tree.family[0] === 3 && tree.leaf === 'AIT-NAT', `route A tree: full path root > level > family > leaf is lit (${tree.family}, ${tree.leaf})`);
+  check(tree.emptyRoot && tree.root === 'Should the library open longer?', 'route B tree: root shows the decision question as it is typed');
+  check(tree.previewFocusable === 0, 'route B preview adds no tab stops before the form');
+  check(/is-missing/.test(tree.sgBefore) && /is-done/.test(tree.sgAfter), 'route B tree: confirming a safeguard turns its leaf to done');
+  check(/2 OF 6/i.test(tree.jump) && tree.jump.endsWith('|cf-concepts'), `route B tree: a leaf opens its stage and focuses the entry (${tree.jump})`);
+  check(tree.count === '1/7', `route B tree: per-stage count reflects entries (${tree.count})`);
+
   /* 4. Route B: define another decision */
   await open('?lang=en#scenarios');
   const b = await run(`${HELPERS} pick('input[name=guide-route][value=custom]');await w(150);const r={};

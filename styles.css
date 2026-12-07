@@ -1088,3 +1088,124 @@ main h1, main h2, main h3, main h4, main .button, main .ico{text-align:left}
 .table-block table.wrap-first td:first-child{white-space:normal}
 @media (min-width:821px){.table-block table.wrap-first td:first-child{min-width:180px}}
 #extensionsPanel .table-block{margin-top:28px}
+
+/* ---------------------------------------------------------------- Decision tree visuals (Decision Scenarios tab)
+   Route A: root -> level nodes -> family nodes -> combination leaf, with SVG connectors drawn by paintTree() on wide
+   screens and a CSS-only indented tree below 1101px. Route B: live tree of the user's own entries (#cf-tree). */
+.dtree-canvas{position:relative;display:grid}
+.dtree-canvas>*:not(.dtree-links){position:relative;z-index:1}
+.dtree-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.dtree-links path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dtree-links .is-dim{stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:3 6;opacity:.75}
+.dtree-links .is-lit{stroke:var(--brand);stroke-width:3.5;filter:drop-shadow(0 2px 4px rgba(24,130,117,.25))}
+.dtree-links .is-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .55s var(--ease) forwards}
+.dtree-root{justify-self:center;display:inline-flex;align-items:center;gap:10px;margin:4px 0 0;padding:6px 20px 6px 6px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:16px;letter-spacing:.02em;box-shadow:0 8px 20px rgba(6,36,50,.22)}
+.dtree-root .ico{width:34px;height:34px;border-radius:50%;background:var(--sand);color:var(--navy)}
+.dtree-root .icon{width:19px;height:19px}
+.dtree-tier{margin-top:26px}
+.dtree .guide-choice legend{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 16px 4px 4px;margin-bottom:0;font-size:16px;box-shadow:var(--shadow-1)}
+.dtree .guide-hint{margin:10px 0 0}
+.dtree-nodes{margin-top:46px}
+.dtree-node .guide-option-box{position:relative;border-radius:14px;box-shadow:var(--shadow-1);transition:border-color .2s,box-shadow .25s,background .25s,transform .25s var(--ease)}
+.dtree-node:hover .guide-option-box{transform:translateY(-2px)}
+.dtree-node input:checked+.guide-option-box{background:var(--navy);border:2px solid var(--navy);box-shadow:0 0 0 4px var(--brand-20),0 12px 24px rgba(6,36,50,.22)}
+.dtree-node input:checked+.guide-option-box b{color:#fff}
+.dtree-node input:checked+.guide-option-box b::after{color:var(--sand)}
+.dtree-node input:checked+.guide-option-box small{color:var(--brand-20)}
+.dtree-node input:checked+.guide-option-box .guide-option-ico{background:var(--sand);color:var(--navy)}
+.dtree-tier[disabled] .guide-option-box{border-style:dashed;box-shadow:none}
+.dtree-tier[disabled] .dtree-node:hover .guide-option-box{transform:none}
+.dtree-leaf{justify-self:center;width:min(100%,640px);margin-top:46px;padding:16px 20px;border-radius:14px}
+.dtree-leaf.is-ready{border:2px solid var(--brand);box-shadow:0 0 0 4px var(--brand-10),var(--shadow-2)}
+.dtree-leaf p,.dtree-leaf .guide-branch-empty{text-align:center;justify-content:center}
+.dtree-leaf .guide-path{justify-content:center}
+.dtree-leaf .guide-branch-label{display:flex;align-items:center;justify-content:center;gap:8px}
+.dtree-diamond{display:inline-block;flex:none;width:11px;height:11px;border-radius:2px;background:var(--brand);transform:rotate(45deg)}
+.dtree-diamond.is-empty{background:transparent;border:1.5px dashed var(--line-strong)}
+.dtree.has-journey{position:relative}
+@media (min-width:1101px){
+  /* "port" where a connector meets a node */
+  .dtree-node .guide-option-box::before{content:"";position:absolute;left:50%;top:-6px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;border:2px solid var(--line-strong)}
+  .dtree-node input:checked+.guide-option-box::before{background:var(--brand);border-color:#fff;box-shadow:0 0 0 2px var(--brand)}
+  .dtree-tier[disabled] .guide-option-box::before{display:none}
+  /* trunk from the leaf down into the six stages */
+  .dtree.has-journey::after{content:"";position:absolute;left:50%;top:calc(100% - 24px);width:3.5px;height:50px;margin-left:-1.75px;border-radius:2px;background:var(--brand);z-index:2}
+}
+@media (max-width:1100px){
+  .dtree-links{display:none}
+  .dtree-root{justify-self:start;padding-left:5px}
+  .dtree-tier,.dtree-leaf{margin-left:48px}
+  .dtree-tier::before,.dtree-leaf::before{content:"";position:absolute;left:-26px;top:-26px;bottom:0;width:2px;background:var(--line-strong)}
+  /* a fieldset positions its pseudo-elements below the legend, so the legend row carries its own piece of spine */
+  .dtree-tier>legend{position:relative}
+  .dtree-tier>legend::before{content:"";position:absolute;left:-27px;top:-27px;bottom:-14px;width:2px;background:var(--line-strong)}
+  .dtree-leaf::before{left:-28px;top:-28px;bottom:auto;height:52px}
+  .dtree-leaf::after{content:"";position:absolute;left:-28px;top:22px;width:28px;height:2px;background:var(--line-strong)}
+  .dtree-leaf.is-ready::before,.dtree-leaf.is-ready::after{background:var(--brand)}
+  .dtree .guide-options{grid-template-columns:1fr}
+  .dtree-nodes{margin-top:10px}
+  .dtree-leaf{justify-self:stretch;width:auto;margin-top:26px}
+  .dtree-leaf p,.dtree-leaf .guide-branch-empty,.dtree-leaf .guide-path,.dtree-leaf .guide-branch-label{text-align:left;justify-content:flex-start}
+  .dtree-node{position:relative}
+  .dtree-node::before{content:"";position:absolute;left:-24px;top:50%;width:24px;height:2px;background:var(--line-strong)}
+  .dtree-node:has(input:checked)::before{background:var(--brand);height:3px}
+}
+
+/* Stage trunk in both routes: completed segments are lit */
+.guide-stepper li.is-done:not(:last-child)::before{width:3px;left:21.5px}
+
+/* Route B: the stepper grows into the user's decision tree */
+.dtree-qroot{position:relative;display:flex;align-items:flex-start;gap:10px;margin:0 0 14px;padding:10px 12px 12px 5px;border-radius:14px;background:var(--navy);color:#fff;box-shadow:0 8px 20px rgba(6,36,50,.18)}
+.dtree-qroot>.ico{width:34px;height:34px;border-radius:50%;background:var(--sand);color:var(--navy);flex:none}
+.dtree-qroot>.ico .icon{width:19px;height:19px}
+.dtree-qroot>span:last-child{display:grid;gap:3px;min-width:0}
+.dtree-qroot small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--brand-20)}
+.dtree-q{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+.dtree-q.is-empty{font-weight:400;font-style:italic;color:var(--brand-20)}
+.dtree-level{display:inline-flex;align-items:center;gap:6px;justify-self:start;margin-top:4px;padding:3px 10px 3px 6px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12.5px;font-weight:700}
+.dtree-level .icon{width:15px;height:15px;color:var(--sand)}
+.dtree-stepper .dtree-qroot::after{content:"";position:absolute;left:21px;top:100%;width:2px;height:14px;background:var(--brand)}
+.dtree-count{display:inline-block;margin-left:8px;padding:0 7px;border-radius:999px;background:var(--brand-10);color:var(--brand-dark);font:700 11.5px/1.6 Consolas,"Courier New",monospace;vertical-align:1px}
+.dtree-dots{display:flex;flex-wrap:wrap;gap:5px}
+.dtree-stepper .dtree-dots{padding:5px 0 4px 56px}
+.dtree-dot{position:relative;display:inline-block;flex:none;width:13px;height:13px;padding:0;border:2px solid var(--line-strong);border-radius:50%;background:#fff;font:inherit}
+button.dtree-dot,.guide-stepper button.dtree-dot{display:inline-block;width:13px;height:13px;min-height:0;padding:0;border:2px solid var(--line-strong);border-radius:50%;background:#fff;cursor:pointer}
+button.dtree-dot::after{content:"";position:absolute;inset:-5px}
+button.dtree-dot:hover{box-shadow:0 0 0 3px var(--brand-20);border-color:var(--brand)}
+.dtree-dot.is-done,.guide-stepper .dtree-dot.is-done{background:var(--brand);border-color:var(--brand)}
+.dtree-dot.is-pending,.guide-stepper .dtree-dot.is-pending{background:linear-gradient(90deg,var(--brand) 50%,#fff 50%);border-color:var(--brand)}
+.dtree-dot.is-flag,.guide-stepper .dtree-dot.is-flag{border-radius:2px;transform:rotate(45deg) scale(.86);background:var(--sand);border-color:var(--warning)}
+.dtree-dot.is-changed{animation:dtreePing .7s var(--ease)}
+@keyframes dtreePing{from{box-shadow:0 0 0 0 rgba(24,130,117,.55)}to{box-shadow:0 0 0 9px rgba(24,130,117,0)}}
+.dtree-legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.dtree-legend li,.guide-stepper .dtree-legend li{display:inline-flex;align-items:center;gap:6px;padding:0}
+.guide-stepper .dtree-legend li::before{content:none}
+/* Route B before "Start": the tree preview beside the definition form */
+.dtree-define{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.dtree-live{position:sticky;top:calc(var(--header-h) + 20px);padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-1)}
+.dtree-live-title{margin:0 0 10px!important;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--brand)}
+.dtree-live .dtree-qroot{margin-bottom:0}
+.dtree-branches{list-style:none;margin:0 0 0 22px;padding:0}
+.dtree-branches li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:10px 0 4px 22px}
+.dtree-branches li::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:var(--line-strong)}
+.dtree-branches li:last-child::before{bottom:auto;height:21px}
+.dtree-branches li::after{content:"";position:absolute;left:0;top:20px;width:16px;height:2px;background:var(--line-strong)}
+.dtree-branches li.has-done::after{background:var(--brand);height:3px}
+.dtree-branch-name{font-weight:700;font-size:14px;color:var(--ink)}
+.dtree-branches .dtree-count{margin:0}
+.dtree-branches .dtree-dots{grid-column:1/-1}
+@media (max-width:1100px){
+  .dtree-define{grid-template-columns:1fr}
+  .dtree-live{position:static}
+}
+@media (max-width:820px){
+  .dtree-stepper .dtree-qroot::after,.dtree-stepper .dtree-dots,.dtree-stepper .dtree-legend{display:none}
+  /* keep only the n/m count under each stage dot; the state text stays available to screen readers */
+  .dtree-stepper .guide-step-state{display:block;font-size:0}
+  .dtree-stepper .dtree-count{margin:0;font-size:10.5px}
+}
+@media print{.dtree-links,.dtree-live,.dtree-legend,.dtree.has-journey::after{display:none!important}}
+@media (forced-colors:active){
+  .dtree-links .is-lit{stroke:Highlight}.dtree-links .is-dim{stroke:CanvasText}
+  .dtree-dot{border-color:CanvasText}.dtree-dot.is-done,.dtree-dot.is-pending{background:Highlight}
+}
