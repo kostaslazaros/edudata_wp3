@@ -1,15 +1,13 @@
-// Smoke test of the Decision Scenarios guide (both entry routes) in headless Chrome.
+// Smoke test of the Decision Scenarios tab (role-first configurable tree, configuration v0.15) in headless Chrome.
 // Usage: start a local server (python -m http.server 8766 --bind 127.0.0.1), then
-//        node tools/guide_test.mjs [chrome-path] [baseline.json]
-// baseline.json (optional): {"TPD-SCH":[stage texts...], ...} captured from an earlier version, to prove the
-// sixteen worked examples render exactly as before. Exits with code 1 on any failure.
+//        node tools/guide_test.mjs [chrome-path]
+// Engine logic is unit-tested separately by tools/decision_engine_test.mjs. Exits with code 1 on any failure.
 import { spawn } from 'node:child_process';
 import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const chromePath = process.argv[2] || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const baseline = process.argv[3] ? JSON.parse(readFileSync(process.argv[3], 'utf8')) : null;
 const base = process.env.EDUDATA_URL || 'http://127.0.0.1:8766/';
 const profile = mkdtempSync(join(tmpdir(), 'edudata-guide-'));
 const port = 9335;
@@ -52,172 +50,196 @@ try {
   };
   await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable');
 
-  /* 1. Entry screen */
-  await open('?lang=en#scenarios');
-  const entry = await run(`${HELPERS} return {routes:document.querySelectorAll('input[name=guide-route]').length,
-    labels:[...document.querySelectorAll('.guide-route b')].map(b=>b.textContent), tree:!!q('#guideRoot .guide-tree')};`);
-  check(entry.routes === 2, 'two entry routes are shown');
-  check(entry.labels.join('|') === 'Explore a worked example|Define another decision', 'route labels are correct');
-  check(!entry.tree, 'no route is preselected');
+  /* Helpers for the configurable tree (run inside the page) */
+  const TREE = `${HELPERS}
+    const sel=(n,vals)=>{for(const v of vals)pick('input[name=dg-'+n+'][value="'+v+'"]');};
+    const next=async()=>{pick('.dg-tier.is-open [data-dg=next]');await w(120);};
+    const open=()=>q('.dg-tier.is-open')?.dataset.q;
+    const bool=(k,v)=>pick('input[data-dg-bool="'+k+'"][value='+v+']');
+    async function walk(o={}){
+      pick('input[name=dg-user_role_family][value='+(o.role||'LEAD')+']');await w(120);
+      pick('input[name=dg-governance_level][value='+(o.level||'SCH')+']');await w(120);
+      sel('decision_purposes',o.purposes||['NEED']);await next();
+      sel('oecd_policy_domains',o.domains||['INFRASTRUCTURE']);await next();
+      sel('decision_objects',o.objects||['TECH']);await next();
+      sel('matched_index_records',o.records||[]);await next();
+      sel('data_conditions',o.data||['VALID']);await next();
+      sel('processing_activities',o.processing||['ANALYSE']);await next();
+      sel('risk_conditions',o.risks||['AGG']);await next();
+      bool('authority.decision_owner_confirmed',true);await w(60);
+      bool('authority.required_approvals_confirmed',o.approvals??true);await w(60);
+      bool('explicit_prohibited_use',false);await w(60);
+      await next();
+    }`;
+  const cfg = JSON.parse(readFileSync(new URL('../data/EDUDATA_decision_guide_configuration_v0.15.json', import.meta.url), 'utf8'));
 
-  /* 2. Route A: sixteen worked examples, compared with the baseline */
-  const combos = await run(`${HELPERS} pick('input[name=guide-route][value=example]');await w(150);const out={};
-    out.label=q('.guide-tree-head .guide-branch-label')?.textContent;
-    for(const f of ['TPD','DII','DIN','AIT'])for(const l of ['SCH','REG','NAT','EU']){
-      pick('input[name=guide-level][value='+l+']');await w(50);pick('input[name=guide-family][value='+f+']');await w(50);
-      const st=[];for(let i=0;i<6;i++){q('[data-stage="'+i+'"]').click();await w(30);
-        st.push(q('.guide-stage-meta').innerText+'|'+q('#guide-stage-title').innerText+'|'+q('.guide-practice').innerText+'|'+q('.guide-stage-body').innerText);}
-      out[f+'-'+l]=st;}
-    return out;`);
-  check(combos.label === 'Worked examples', 'route A is labelled "Worked examples"');
-  const ids = Object.keys(combos).filter(k => k !== 'label');
-  check(ids.length === 16, `sixteen combinations render (${ids.join(', ')})`);
-  if (baseline) {
-    const diff = ids.filter(k => JSON.stringify(combos[k]) !== JSON.stringify(baseline[k]));
-    check(diff.length === 0, `worked-example stage content identical to baseline${diff.length ? ' — differs: ' + diff.join(', ') : ''}`);
+  /* 1. Entry: role first, no old route chooser, presets secondary */
+  await open('?lang=en#scenarios');
+  const entry = await run(`${TREE} return {
+    oldRoutes:document.querySelectorAll('input[name=guide-route],input[name=guide-family]').length,
+    first:open(), roles:[...document.querySelectorAll('input[name=dg-user_role_family]')].map(i=>i.value),
+    notice:q('.dg-tier.is-open .dg-notice')?.innerText, head:q('.dg-head .guide-branch-label')?.innerText,
+    tiers:document.querySelectorAll('.dg-tier').length, presetIsSecondary:!!q('.dg-head-actions details.dg-presets summary.guide-link'),
+    presetOpen:q('.dg-presets').open, leaf:!!q('[data-node=leaf]')};`);
+  check(entry.oldRoutes === 0, 'old route chooser and scenario-family level are gone');
+  check(/^start a decision$/i.test(entry.head), `primary route is "Start a decision" (${entry.head})`);
+  check(entry.first === 'user_role_family' && entry.tiers === 1, 'the tree opens at level 1 (role) only');
+  check(entry.roles.join() === cfg.controlled_vocabularies.user_role_families.map(x => x.id).join(), 'role cards rendered from the JSON');
+  check(entry.notice === cfg.question_flow[0].notice, 'role notice shown');
+  check(entry.presetIsSecondary && !entry.presetOpen, '"Load an example" is a small closed secondary control');
+
+  /* 2. Level by level: each answer opens the next level; options come from the JSON; Next disabled until valid */
+  const flow = await run(`${TREE} const r={opens:[],options:{},nextDisabled:null};
+    pick('input[name=dg-user_role_family][value=DATA]');await w(120);r.opens.push(open());
+    r.options.governance_level=[...document.querySelectorAll('input[name=dg-governance_level]')].map(i=>i.value);
+    pick('input[name=dg-governance_level][value=REG]');await w(120);r.opens.push(open());
+    r.nextDisabled=q('.dg-tier.is-open [data-dg=next]').disabled;
+    for(const n of ['decision_purposes','oecd_policy_domains','decision_objects']){r.options[n]=[...document.querySelectorAll('input[name=dg-'+n+']')].map(i=>i.value);
+      pick('input[name=dg-'+n+']');await next();r.opens.push(open());}
+    r.records=[...document.querySelectorAll('input[name=dg-matched_index_records]')].map(i=>i.value);
+    r.recordLimit=!!q('.dg-record-details .validation-banner');r.recordNote=q('.dg-tier.is-open .guide-note')?.innerText;
+    await next();r.opens.push(open());
+    for(const n of ['data_conditions','processing_activities','risk_conditions']){r.options[n]=[...document.querySelectorAll('input[name=dg-'+n+']')].map(i=>i.value);
+      pick('input[name=dg-'+n+']');await next();r.opens.push(open());}
+    r.authNext=q('.dg-tier.is-open [data-dg=next]').disabled;
+    bool('authority.decision_owner_confirmed',true);bool('authority.required_approvals_confirmed',true);bool('explicit_prohibited_use',false);await w(80);
+    await next();r.result=q('#dg-result')?.innerText;r.stages=[...document.querySelectorAll('.guide-step-name')].map(x=>x.textContent);
+    r.collapsed=document.querySelectorAll('.dg-tier.is-done').length;r.unselectedVisible=document.querySelectorAll('.dg-tier.is-done input').length;
+    r.lit=document.querySelectorAll('.dtree-links path.is-lit').length;return r;`);
+  check(flow.opens.join('>') === cfg.question_flow.slice(1, 10).map(q => q.id).join('>'), `levels open in order: ${flow.opens.join(' > ')}`);
+  for (const [n, opts] of Object.entries(flow.options)) {
+    const voc = cfg.question_flow.find(q => q.id === n).vocabulary;
+    check(opts.join() === cfg.controlled_vocabularies[voc].map(x => x.id).join(), `${n} options rendered from ${voc}`);
   }
-  const restartA = await run(`${HELPERS} q('[data-guide=restart]').click();await w(100);return !q('.guide-journey')&&q('input[name=guide-route]:checked')?.value;`);
-  check(restartA === 'example', 'route A restart returns to the level/family choice');
+  check(flow.nextDisabled === true && flow.authNext === true, 'Next stays disabled until the level is answered');
+  check(flow.records.length > 0 && flow.recordLimit && /potentially relevant/i.test(flow.recordNote), `level 6 lists matched records with limitations (${flow.records.length})`);
+  check(/LEVEL 11/i.test(flow.result) && /Pending competent human review/.test(flow.result), 'level 11 shows the result pending human review');
+  check(flow.stages.join('>') === cfg.configuration_model.decision_backbone.join('>'), 'six-stage view follows decision_backbone');
+  check(flow.collapsed === 10 && flow.unselectedVisible === 0, 'completed levels collapse to their selections');
+  check(flow.lit >= 11, `connectors are lit along the route (${flow.lit})`);
 
-  /* 3. Deep link into a worked example */
-  await open('?lang=en#scenarios-guide-DII-REG');
-  const deep = await run(`${HELPERS} return {id:q('.guide-stage-meta .guide-id')?.textContent, route:q('input[name=guide-route]:checked')?.value};`);
-  check(deep.id === 'DII-REG' && deep.route === 'example', 'deep link #scenarios-guide-DII-REG opens the worked example');
+  /* 3. Outcomes in the browser */
+  const outcomes = {};
+  for (const [name, o, want] of [
+    ['unknown evidence', { data: ['UNKNOWN'] }, ['EVIDENCE']],
+    ['access authority', { data: ['ACCESS'] }, ['ESCALATE']],
+    ['unsupported comparison', { purposes: ['COMPARE'], data: ['QUALITY'] }, ['STOP']],
+    ['personal data', { risks: ['PERSONAL'] }, ['MODIFY', 'ESCALATE', 'STOP']],
+    ['sensitive data', { risks: ['SENSITIVE'] }, ['ESCALATE', 'STOP']],
+    ['AI use', { processing: ['AI'] }, ['ESCALATE', 'STOP']],
+    ['validated aggregate', {}, ['CONTINUE']]]) {
+    await open('?lang=en#scenarios');
+    const got = await run(`${TREE} await walk(${JSON.stringify(o)});return q('#dg-result .dg-outcome strong')?.textContent;`);
+    outcomes[name] = got;
+    check(want.includes(got), `${name} gives ${want.join(' or ')} (${got})`);
+  }
 
-  /* 3b. Decision-tree views: lit connector path (route A) and live tree of the user's entries (route B) */
+  /* 4. Change an earlier level: incompatible downstream answers removed, valid ones kept */
   await open('?lang=en#scenarios');
-  const tree = await run(`${HELPERS} pick('input[name=guide-route][value=example]');await w(150);const r={};
-    const lit=()=>document.querySelectorAll('.dtree-links path.is-lit').length, all=()=>document.querySelectorAll('.dtree-links path').length;
-    r.before=[lit(),all()];
-    pick('input[name=guide-level][value=NAT]');await w(150);r.level=[lit(),all()];
-    pick('input[name=guide-family][value=AIT]');await w(150);r.family=[lit(),all()];
-    r.leaf=q('[data-node=leaf] .guide-id')?.textContent;
-    pick('input[name=guide-route][value=custom]');await w(150);
-    r.emptyRoot=q('#cf-tree .dtree-q').classList.contains('is-empty');
-    fill('#cf-question','Should the library open longer?');r.root=q('#cf-tree .dtree-q').textContent;
-    r.previewFocusable=q('#cf-tree').querySelectorAll('button,a,input,[tabindex]').length;
-    q('[data-cact=start]').click();await w(150);
-    const sgLeaf=()=>q('#cf-tree li:nth-child(5) [data-target*="cf-sg-purpose"]');
-    r.sgBefore=sgLeaf().className;
-    q('[data-stage="4"]').click();await w(100);pick('input[name=cf-sg-purpose][value=confirmed]');await w(50);
-    r.sgAfter=sgLeaf().className;
-    q('#cf-tree li:nth-child(2) [data-target="#cf-concepts"]').click();await w(400);
-    r.jump=q('.guide-stage-meta').innerText+'|'+document.activeElement.id;
-    r.count=q('#cf-tree li:nth-child(1) .dtree-count').textContent;
-    return r;`);
-  check(tree.before[0] === 0 && tree.before[1] === 4, `route A tree: four dimmed links before a choice (${tree.before})`);
-  check(tree.level[0] === 1 && tree.level[1] === 8, `route A tree: choosing a level lights one path and grows four family links (${tree.level})`);
-  check(tree.family[0] === 3 && tree.leaf === 'AIT-NAT', `route A tree: full path root > level > family > leaf is lit (${tree.family}, ${tree.leaf})`);
-  check(tree.emptyRoot && tree.root === 'Should the library open longer?', 'route B tree: root shows the decision question as it is typed');
-  check(tree.previewFocusable === 0, 'route B preview adds no tab stops before the form');
-  check(/is-missing/.test(tree.sgBefore) && /is-done/.test(tree.sgAfter), 'route B tree: confirming a safeguard turns its leaf to done');
-  check(/2 OF 6/i.test(tree.jump) && tree.jump.endsWith('|cf-concepts'), `route B tree: a leaf opens its stage and focuses the entry (${tree.jump})`);
-  check(tree.count === '1/7', `route B tree: per-stage count reflects entries (${tree.count})`);
+  const change = await run(`${TREE} await walk({role:'LEAD',records:['EDU-CORE-INF-001','EDU-GR-INF-001'],data:['QUALITY']});
+    q('[data-dg=change][data-q=user_role_family]').click();await w(150);const r={editing:open()};
+    pick('input[name=dg-user_role_family][value=EDU]');await w(200);
+    r.open=open();r.notice=q('.dg-summary .guide-callout')?.innerText||'';
+    r.records=[...document.querySelectorAll('input[name=dg-matched_index_records]:checked')].map(i=>i.value);
+    await next();await w(100);r.after=open();r.data=[...document.querySelectorAll('[data-q=data_conditions] .dg-picked-card small')].map(x=>x.textContent);
+    r.result=!!q('#dg-result');return r;`);
+  check(change.editing === 'user_role_family', '"Change" reopens the earlier level');
+  check(change.open === 'matched_index_records' && /updated/.test(change.notice), 'the invalidated record level is reopened with a notice');
+  check(change.records.join() === 'EDU-CORE-INF-001', 'incompatible record removed, compatible record kept');
+  check(change.data.join() === 'QUALITY' && change.result, 'valid downstream answers kept and the route completes again');
 
-  /* 4. Route B: define another decision */
+  /* 5. Decision record: schema-valid, exportable, traceable */
   await open('?lang=en#scenarios');
-  const b = await run(`${HELPERS} pick('input[name=guide-route][value=custom]');await w(150);const r={};
-    r.defFields=['title','question','problem','owner','action'].every(k=>q('#cf-'+k))&&document.querySelectorAll('input[name=cf-level]').length===4;
-    fill('#cf-title','Library opening hours');fill('#cf-question','Should study-room hours be extended?');
-    fill('#cf-problem','Limited quiet study space');pick('input[name=cf-level][value=SCH]');
-    fill('#cf-action','Adjust the timetable');
-    q('[data-cact=start]').click();await w(150);
-    r.steps=document.querySelectorAll('.guide-stepper [data-stage]').length;
-    r.stageNames=[...document.querySelectorAll('.guide-step-name')].map(x=>x.textContent).join('>');
-    r.alertMissingOwner=!q('#cf-missing').hidden;
-    fill('#cf-owner','School leadership team');r.alertAfterOwner=q('#cf-missing').hidden;
-    q('[data-guide=next]').click();await w(100);
-    fill('#cf-concepts','Aggregated room occupancy');pick('input[name=cf-aggregated][value=yes]');
-    q('[data-guide=next]').click();await w(100);
-    r.sourceWarning=q('.guide-stage-body .guide-callout').textContent.includes('does not confirm access');
-    q('[data-cact=addSource]').click();await w(100);
-    fill('#cf-src-0-name','Room booking log');const s=q('#cf-src-0-access');s.value='tbc';s.dispatchEvent(new Event('input',{bubbles:true}));
-    r.noAutoSuggest=q('#cf-results').textContent.trim()==='';
-    fill('#cf-search','device');await w(50);
-    r.hits=document.querySelectorAll('#cf-results li').length;
-    q('#cf-results [data-cact=addRecord]').click();await w(100);
-    r.selected=q('.guide-selected .record-id')?.textContent;
-    r.banner=!!q('.guide-selected .validation-banner');
-    r.metaRows=[...document.querySelectorAll('.guide-selected .guide-meta dt')].map(x=>x.textContent).length;
-    pick('[data-c=gap]');fill('#cf-gapDetails','No Index concept for room occupancy');
-    q('[data-stage="0"]').click();await w(100);
-    r.persisted=q('#cf-question').value==='Should study-room hours be extended?'&&q('input[name=cf-level][value=SCH]').checked&&q('#cf-owner').value==='School leadership team';
-    q('[data-stage="2"]').click();await w(100);
-    r.sourcePersisted=q('#cf-src-0-name').value==='Room booking log'&&q('#cf-src-0-access').value==='tbc'&&!!q('.guide-selected');
-    q('[data-stage="4"]').click();await w(100);
-    r.escHiddenFirst=q('#cf-escalation').hidden;pick('[data-c="trig:personal"]');r.escShown=!q('#cf-escalation').hidden;
-    pick('input[name=cf-sg-purpose][value=confirmed]');
-    q('[data-stage="5"]').click();await w(100);
-    const rec=q('#cf-record');r.record=rec.innerText;
-    r.statusNames=[...rec.querySelectorAll('.guide-status-name strong')].map(x=>x.textContent);
-    r.authority=!!rec.querySelector('.guide-authority');
-    r.personalFields=[...document.querySelectorAll('#guideRoot input,#guideRoot textarea')].some(el=>/name|email|identifier|password/i.test(el.type));
-    return r;`);
-  check(b.defFields, 'definition form asks for title, question, problem, level, owner and action');
-  check(b.steps === 6 && b.stageNames === 'Purpose>Data>Sources>Governance>Safeguards>Decision', 'general flow has the six stages');
-  check(b.alertMissingOwner && b.alertAfterOwner, 'missing decision owner shows a validation message that clears once entered');
-  check(b.sourceWarning, 'source warning is visible');
-  check(b.noAutoSuggest && b.hits > 0, 'Index lookup suggests nothing until the user searches');
-  check(b.selected === 'EDU-CORE-INF-001' && b.banner && b.metaRows >= 8, 'selected Index record shows validation banner and metadata');
-  check(b.persisted && b.sourcePersisted, 'entries are kept when moving backwards and forwards');
-  check(b.escHiddenFirst && b.escShown, 'specialist-review notice appears only when a trigger is ticked');
-  const rec = b.record;
-  for (const s of ['Library opening hours', 'Should study-room hours be extended?', 'School level', 'School leadership team', 'Aggregated room occupancy', 'Room booking log', 'EDU-CORE-INF-001', 'No Index concept for room occupancy', 'Clear educational purpose', 'Adjust the timetable'])
-    check(rec.includes(s), `Decision Record contains "${s}"`);
-  check(b.statusNames.includes('Source validation required') && b.statusNames.includes('Specialist review may be required') && b.statusNames.includes('Governance responsibilities must be clarified'), `readiness statuses derived (${b.statusNames.join('; ')})`);
-  check(!b.statusNames.includes('Ready for consideration by the competent authority'), 'incomplete record is not marked ready');
-  check(b.authority && rec.includes('The final decision belongs to the competent authority.'), 'competent-authority statement is shown');
-  check(!/\b(Yes|No)\b\s*$/m.test(rec.split('Readiness')[1] || ''), 'no yes/no verdict in the readiness section');
+  const rec = await run(`${TREE} await walk({records:['EDU-CORE-INF-001'],risks:['PERSONAL']});
+    pick('[data-stage="5"]');await w(150);
+    const blobs=[];const orig=URL.createObjectURL;URL.createObjectURL=b=>{blobs.push(b);return orig.call(URL,b);};
+    pick('[data-dg=export]');await w(150);const text=blobs[0]?await blobs[0].text():null;
+    const DE=window.EDUDATA_DECISION, cfg=await (await fetch('data/EDUDATA_decision_guide_configuration_v0.15.json')).json();
+    const json=text&&JSON.parse(text);
+    return {schemaNote:q('.dg-schema').innerText, json, errors:json?DE.validateDecisionRecord(cfg,json):['no export'],
+      body:q('.guide-stage-body').innerText};`);
+  check(rec.errors.length === 0, `exported record validates against decision_record_schema${rec.errors.length ? ': ' + rec.errors.join('; ') : ''}`);
+  check(rec.json && rec.json.schema_version === '0.15' && rec.json.human_review.approval_status === 'pending' && rec.json.preset_id === null, 'record is v0.15, pending review, not a preset');
+  check(rec.json && rec.json.guidance_result.outcome === 'MODIFY' && rec.json.guidance_result.matched_rule_ids.includes('RULE-008'), `personal data recorded as MODIFY via RULE-008 (${rec.json?.guidance_result.outcome})`);
+  for (const s of ['Matched rules', 'Required actions', 'Unresolved conditions', 'Prohibited uses', 'EDU-CORE-INF-001', 'Approval status: pending'])
+    check(rec.body.includes(s), `Decision stage shows "${s}"`);
 
-  /* 5. Language switch keeps the entries */
-  const lang = await run(`${HELPERS} await I18N.setLang('el');await w(400);
-    const r={title:q('#cf-branch-title')?.textContent, stage:q('#guide-stage-title').innerText, record:q('#cf-record').innerText};
-    await I18N.setLang('en');await w(300);return r;`);
-  check(lang.title === 'Library opening hours' && lang.record.includes('Room booking log'), 'entries survive a language switch');
-  check(/Απόφαση/.test(lang.stage), 'Greek labels are shown after switching language');
+  /* 6. Six stages show the configured route */
+  const stages = await run(`${TREE} const out=[];for(let i=0;i<6;i++){pick('[data-stage="'+i+'"]');await w(60);out.push(q('.guide-stage-body').innerText);}return out;`);
+  check(/Institutional leader/.test(stages[0]) && /School level/.test(stages[0]), 'Purpose stage shows role and level');
+  check(/Quality statement|Quality and comparability/.test(stages[1]) && /EDU-CORE-INF-001/.test(stages[1]), 'Data stage shows records and limitations');
+  check(/Typical source/.test(stages[2]) && /Source validation/.test(stages[2]), 'Sources stage shows source, availability and validation');
+  check(/Competent final authority/.test(stages[3]), 'Governance stage shows responsibilities');
+  check(/AI boundaries/i.test(stages[4]) && /Prohibited uses/i.test(stages[4]), 'Safeguards stage shows AI boundaries and prohibited uses');
 
-  /* 6. Restart asks before clearing */
-  const restart = await run(`${HELPERS} window.confirm=()=>false;q('[data-guide=restart]').click();await w(100);const kept=!!q('#cf-record');
-    window.confirm=()=>true;q('[data-guide=restart]').click();await w(100);return {kept, cleared:!!q('#cf-title')&&q('#cf-title').value===''};`);
-  check(restart.kept && restart.cleared, 'restart asks for confirmation and then clears the decision');
+  /* 7. Restart clears the whole route (after confirmation) */
+  const restart = await run(`${TREE} window.confirm=()=>false;pick('.dg-head [data-dg=restart]');await w(100);const kept=!!q('#dg-result');
+    window.confirm=()=>true;pick('.dg-head [data-dg=restart]');await w(150);
+    return {kept, open:open(), tiers:document.querySelectorAll('.dg-tier').length, checked:document.querySelectorAll('#guideRoot input:checked').length, journey:!!q('.guide-journey')};`);
+  check(restart.kept && restart.open === 'user_role_family' && restart.tiers === 1 && restart.checked === 0 && !restart.journey, 'restart asks first, then clears the complete route');
 
-  /* 7. Storage and network: nothing persisted */
-  const storage = await run(`return Object.keys(localStorage).filter(k=>k!=='edudata-lang');`);
-  check(storage.length === 0, 'no case data written to browser storage');
+  /* 8. Optional presets: pre-fill but never pass a level, role stays the user's */
+  const preset = await run(`${TREE} q('.dg-presets').open=true;const s=q('#dg-preset');s.value='DII-REG';pick('[data-dg=preset]');await w(200);
+    const r={open:open(),role:document.querySelectorAll('input[name=dg-user_role_family]:checked').length,banner:q('.dg-preset-banner')?.innerText||''};
+    pick('input[name=dg-user_role_family][value=POL]');await w(150);r.levelChecked=q('input[name=dg-governance_level]:checked')?.value;r.open2=open();
+    r.purposeOptions=document.querySelectorAll('input[name=dg-governance_level]').length;return r;`);
+  check(preset.open === 'user_role_family' && preset.role === 0, 'a preset starts at level 1 with no role pre-filled');
+  check(/illustrative preset DII-REG/.test(preset.banner), 'the preset origin is labelled');
+  check(preset.levelChecked === 'REG' && preset.open2 === 'governance_level' && preset.purposeOptions === 4, 'preset pre-fills but every level is still confirmed by the user');
+  await open('?lang=en#scenarios-guide-DIN-SCH');
+  const deep = await run(`${TREE} return q('.dg-preset-banner')?.innerText||'';`);
+  check(/DIN-SCH/.test(deep), 'Data Index links #scenarios-guide-DIN-SCH load the matching optional preset');
 
-  /* 8. Keyboard: route choice, level and family radios, Next */
+  /* 9. Visual language reused */
   await open('?lang=en#scenarios');
-  await run(`document.querySelector('input[name=guide-route][value=example]').focus();`);
+  const visual = await run(`${TREE} await walk();return {root:!!q('.dtree-root'),cards:!!q('.guide-option-box'),links:!!q('svg.dtree-links'),stepper:!!q('.guide-stepper'),
+    stage:!!q('.guide-stage .guide-stage-ico'),leaf:!!q('.dtree-leaf .dtree-diamond'),navy:getComputedStyle(q('.is-picked .guide-option-box')).backgroundColor};`);
+  check(visual.root && visual.cards && visual.links && visual.stepper && visual.stage && visual.leaf, 'existing tree, card, connector, stepper and stage components are used');
+  check(visual.navy === 'rgb(6, 36, 50)', 'selected cards keep the dark navy selected state');
+
+  /* 10. Keyboard: choose role and level with the keyboard, focus follows the tree */
+  await open('?lang=en#scenarios');
+  await run(`document.querySelector('input[name=dg-user_role_family]').focus();`);
   await key(' ', 'Space', 32);
-  const k1 = await run(`return document.activeElement.name+':'+document.querySelector('input[name=guide-route]:checked')?.value;`);
-  check(k1 === 'guide-route:example', 'Space selects a route and focus stays on it');
-  await key('Tab', 'Tab', 9);
+  const k1 = await run(`return document.activeElement.name;`);
+  check(k1 === 'dg-governance_level', `Space selects a role and moves focus to level 2 (${k1})`);
+  await key(' ', 'Space', 32);
   const k2 = await run(`return document.activeElement.name;`);
-  check(k2 === 'guide-level', 'Tab moves to the governance-level choice');
-  await key(' ', 'Space', 32); await key('Tab', 'Tab', 9); await key(' ', 'Space', 32);
-  const k3 = await run(`return !!document.querySelector('.guide-journey');`);
-  check(k3, 'level and family can be chosen with the keyboard');
-  await run(`document.querySelector('[data-guide=next]').focus();`);
-  await key('Enter', 'Enter', 13);
-  const k4 = await run(`return document.querySelector('.guide-stage-meta').innerText+'|'+document.activeElement.dataset.guide;`);
-  check(/2 OF 6/i.test(k4) && k4.endsWith('|next'), 'Enter on Next moves to stage 2 and keeps focus on Next');
-  await run(`document.querySelector('input[name=guide-route][value=custom]').focus();`);
-  await key(' ', 'Space', 32); await key('Tab', 'Tab', 9);
-  const k5 = await run(`return document.activeElement.id;`);
-  check(k5 === 'cf-title', 'keyboard reaches the first field of the general route');
+  check(k2 === 'dg-decision_purposes', `level 2 by keyboard moves focus to level 3 (${k2})`);
 
-  /* 9. Layout: no horizontal overflow at desktop, tablet and phone widths with a full record */
+  /* 11. Nothing stored */
+  const storage = await run(`return Object.keys(localStorage).concat(Object.keys(sessionStorage)).filter(k=>k!=='edudata-lang');`);
+  check(storage.length === 0, 'no decision data written to browser storage');
+
+  /* 12. Layout: no horizontal overflow with a complete route */
   for (const [wdt, h] of [[1280, 900], [820, 1100], [375, 812]]) {
     await open('?lang=en#scenarios', wdt, h);
-    const o = await run(`${HELPERS} pick('input[name=guide-route][value=custom]');await w(100);
-      fill('#cf-title','A long decision title to check wrapping behaviour on narrow screens');q('[data-cact=start]').click();await w(100);
-      q('[data-stage="2"]').click();await w(100);q('[data-cact=addSource]').click();await w(100);fill('#cf-search','EDU');await w(50);
-      q('#cf-results [data-cact=addRecord]').click();await w(100);const a=document.documentElement.scrollWidth-document.documentElement.clientWidth;
-      q('[data-stage="4"]').click();await w(100);const b2=document.documentElement.scrollWidth-document.documentElement.clientWidth;
-      q('[data-stage="5"]').click();await w(100);const c=document.documentElement.scrollWidth-document.documentElement.clientWidth;
-      pick('input[name=guide-route][value=example]');await w(100);pick('input[name=guide-level][value=EU]');pick('input[name=guide-family][value=AIT]');await w(100);
-      const d=document.documentElement.scrollWidth-document.documentElement.clientWidth;return Math.max(a,b2,c,d);`);
+    const o = await run(`${TREE} await walk({records:['EDU-CORE-INF-001']});const m=[];for(let i=0;i<6;i++){pick('[data-stage="'+i+'"]');await w(60);m.push(document.documentElement.scrollWidth-document.documentElement.clientWidth);}return Math.max(...m);`);
     check(o <= 0, `no horizontal overflow at ${wdt}px (overflow ${o}px)`);
+  }
+
+  /* 14. Greek, Romanian and Finnish: the tab is translated, the exported record stays canonical English */
+  for (const lang of ['el', 'ro', 'fi']) {
+    await open(`?lang=${lang}#scenarios`);
+    const tr = await run(`${TREE} await w(300);await walk({purposes:['COMPARE'],data:['QUALITY']});pick('[data-stage="5"]');await w(150);
+      const blobs=[];const orig=URL.createObjectURL;URL.createObjectURL=b=>{blobs.push(b);return orig.call(URL,b);};
+      pick('[data-dg=export]');await w(150);const rec=blobs[0]?JSON.parse(await blobs[0].text()):null;
+      return {q:q('[data-q=user_role_family] legend').innerText, label:q('#dg-result .dg-outcome span:last-child').innerText, unresolved:q('.guide-stage-body').innerText,
+        recLabel:rec&&rec.oecd_policy_domains[0], recOutcome:rec&&rec.guidance_result.outcome, schemaOk:!q('.dg-schema.guide-alert')};`);
+    const en = cfg.question_flow[0].question;
+    check(!tr.q.includes(en) && tr.label !== 'Do not proceed under the stated conditions', `${lang}: questions and outcome label are translated`);
+    check(tr.recOutcome === 'STOP' && tr.recLabel === 'Infrastructure' && tr.schemaOk, `${lang}: exported record is canonical English and schema-valid`);
+  }
+
+  /* 13. Opened from disk (file://): fetch is blocked, the generated script copy is used */
+  {
+    const before = consoleErrors.length;
+    const fileUrl = new URL('../index.html', import.meta.url).href;
+    await send('Page.navigate', { url: fileUrl + '?lang=en#scenarios' }); await sleep(1500);
+    const f = await run(`${TREE} await walk({data:['UNKNOWN']});return {err:!!q('#guideRoot .guide-alert'),out:q('#dg-result .dg-outcome strong')?.textContent};`);
+    check(!f.err && f.out === 'EVIDENCE', `guide works when index.html is opened from disk (${f.out || 'not loaded'})`);
+    const own = consoleErrors.splice(before).filter(x => /EDUDATA_decision|decision-engine|app.js/.test(x));
+    check(own.length === 0, `no decision-guide errors from disk${own.length ? ': ' + own.join(' | ') : ''}`);
   }
 
   /* 10. Every tab still opens */

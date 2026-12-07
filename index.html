@@ -553,11 +553,11 @@
           <span class="ico intro-ico" data-icon="signpost" aria-hidden="true"></span>
           <p class="kicker">Applying the Model</p>
           <h1 id="scenarios-title">Interactive decision guide</h1>
-          <p>Explore a worked example or define another educational-data decision. In both routes you identify the governance level and then move through six fixed stages: Purpose, Data, Sources, Governance, Safeguards and Decision. The sequence is a guided professional process rather than an automated decision or chatbot response.</p>
+          <p>Start a decision: say who you are, at which governance level the decision is considered, and then answer one question at a time about purpose, policy domain, evidence, processing, risks and authority. The guide builds one traceable route, applies the EDUDATA rules and explains the result in six stages: Purpose, Data, Sources, Governance, Safeguards and Decision. It is a guided professional process, not an automated decision or chatbot response.</p>
         </header>
       </div>
       <section class="page-width guide-section" id="scenarios-guide" aria-labelledby="guide-title">
-        <div class="section-heading narrow"><p class="kicker">Two entry routes · six stages</p><h2 id="guide-title">Choose how to start</h2><p>The sixteen combinations of four scenario families × four governance levels are reviewed worked examples. They demonstrate the general method and do not limit the decisions that may be examined through it. Content follows D3.1 Version 0.13, a pre-final English validation copy.</p></div>
+        <div class="section-heading narrow"><p class="kicker">Role first · eleven levels · six stages</p><h2 id="guide-title">Start a decision</h2><p>The tree is generated from the EDUDATA decision-guide configuration (version 0.15): its questions, options, Data Index matches and rules define about 134,400 theoretical starting configurations, of which only your route is built. That number is a design-space count, not a count of valid or approved decisions. The sixteen worked examples remain available as optional reference presets. Content follows the D3.1 and D3.2 pre-final English validation copies.</p></div>
         <aside class="guide-caveats" aria-labelledby="guide-caveats-title">
           <h3 id="guide-caveats-title"><span class="ico" data-icon="alert" aria-hidden="true"></span>Read before using the guide</h3>
           <ul>
@@ -566,20 +566,12 @@
             <li>Responsibilities, access rights and responsibility for data validation must be confirmed.</li>
             <li>The final decision belongs to the competent authority. The guide does not produce an automated institutional decision.</li>
             <li>The website does not connect to national information systems and does not collect or process personal data. National validation of the scenario content is pending.</li>
-            <li>When you define another decision, use generic descriptions only. Your entries stay in this browser tab and are not saved or sent anywhere.</li>
+            <li>Role selection personalises the guidance. It does not grant legal, data-access or institutional authority.</li>
+            <li>Use role titles or bodies, not names of people. Your answers stay in this browser tab and are not saved or sent anywhere; reloading the page starts a new route.</li>
           </ul>
         </aside>
         <div class="guide" id="guideRoot"></div>
         <details class="table-details guide-summary" id="guideSummary"></details>
-        <div class="table-block" id="scenarios-romania">
-          <h3>Romanian partner-proposed pilot applications</h3>
-          <p>These applications use the general "Define another decision" route and do not change the sixteen reviewed worked examples. They are Romanian pilot proposals supported by ISJ Argeș feedback and remain subject to source, legal, governance and quality validation.</p>
-          <div class="responsive-table"><table class="compact wrap-first"><thead><tr><th>Pilot application</th><th>Governance level</th><th>Minimum evidence and safeguards</th><th>Expected decision use</th></tr></thead><tbody>
-            <tr><td>Early support and dropout prevention using MATE indicators</td><td>School and county</td><td>Aggregate school and county indicators; confirmed purpose and legal basis; disclosure control; human review; no automated individual risk profiling.</td><td>Prioritise proportionate early-support actions and review aggregate outcomes.</td></tr>
-            <tr><td>County prioritisation of teacher training and resource allocation</td><td>County School Inspectorate</td><td>Documented training, infrastructure and contextual needs; validated definitions; transparent allocation criteria; no school or staff ranking.</td><td>Identify schools requiring support and record the basis, responsible authority and review date.</td></tr>
-            <tr><td>Interoperability-gap case study</td><td>County and national</td><td>Document SIIIR / EduPro manual cross-referencing, duplicated work, provenance, definitions, security and responsibility at each handover.</td><td>Identify a governed improvement plan without assuming that system linkage is lawful or technically ready.</td></tr>
-          </tbody></table></div>
-        </div>
       </section>
       <section class="page-width next-step-panel"><div><p class="kicker">Next</p><h2>Roles, privacy checks and AI rules</h2></div><a class="button primary" href="#governance" data-tab-link="governance">Next: Governance &amp; Safeguards<span class="ico" data-icon="arrow" aria-hidden="true"></span></a></section>
     </section>
@@ -619,16 +611,6 @@
             <tr><td>School / provider</td><td>Educational question, contextual interpretation, proportionate action and follow-up.</td><td>Does not redefine national concepts or authorise unrelated processing.</td></tr>
             <tr><td>Data owner / controller</td><td>Purpose, means, lawful authority and access to the underlying processing.</td><td>Metadata publication does not transfer this authority.</td></tr>
             <tr><td>Technical processor / custodian</td><td>Approved system operation, security, transformation and technical implementation.</td><td>Technical capability is not decision or validation authority.</td></tr>
-          </tbody></table></div>
-        </div>
-        <div class="table-block" id="governance-romania">
-          <h3>Romanian county-level governance mapping</h3>
-          <p>ISJ Argeș identifies the County School Inspectorate as the Romanian form of the regional governance level. School data entered in SIIIR are validated by the Inspectorate before transmission to the national level, and the Inspectorate uses aggregate information to monitor schools and allocate support. This confirms the regional layer as thematic partner input. It does not by itself establish the exact legal mandate, fields, access rights or approval route for each Index record.</p>
-          <div class="responsive-table"><table class="compact"><thead><tr><th>Step</th><th>Actor or system</th><th>Confirmed function</th><th>Remaining validation</th></tr></thead><tbody>
-            <tr><td>School entry</td><td>Schools / SIIIR</td><td>School data are entered into the national information environment.</td><td>Exact fields, responsible role, timing and quality controls.</td></tr>
-            <tr><td>County validation</td><td>County School Inspectorate (ISJ)</td><td>The Inspectorate validates school information before national transmission.</td><td>Legal mandate, validation procedure, exceptions and audit evidence.</td></tr>
-            <tr><td>County use</td><td>County School Inspectorate (ISJ)</td><td>Uses aggregate information for school monitoring and allocation of support.</td><td>Approved purposes, minimum data, access conditions and safeguards.</td></tr>
-            <tr><td>National transmission</td><td>Competent national bodies</td><td>Receive information through the national reporting route.</td><td>Named authority, transfer specification, retention and publication conditions.</td></tr>
           </tbody></table></div>
         </div>
         <div class="table-block">
@@ -812,6 +794,7 @@
 
   <script src="data.js"></script>
   <script src="i18n.js"></script>
+  <script src="decision-engine.js"></script>
   <script src="app.js"></script>
   <script src="diagrams.js"></script>
 </body>

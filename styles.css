@@ -1209,3 +1209,115 @@ button.dtree-dot:hover{box-shadow:0 0 0 3px var(--brand-20);border-color:var(--b
   .dtree-links .is-lit{stroke:Highlight}.dtree-links .is-dim{stroke:CanvasText}
   .dtree-dot{border-color:CanvasText}.dtree-dot.is-done,.dtree-dot.is-pending{background:Highlight}
 }
+
+/* ---------------------------------------------------------------- Decision Scenarios v0.15: role-first configurable tree
+   Reuses the decision-tree visuals above (cards, navy selected state, teal connectors, sand accents, stepper, stage
+   panel). Only the pieces the deeper tree needs are added here. */
+.dg-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 20px}
+.dg-head>div:first-child{flex:1 1 380px;min-width:0}
+.dg-head-actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px}
+.dg-presets{position:relative}
+.dg-presets>summary{list-style:none}
+.dg-presets>summary::-webkit-details-marker{display:none}
+.dg-presets>summary:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.dg-presets[open]>summary{background:var(--brand-5)}
+.dg-presets-body{position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:min(360px,86vw);display:grid;gap:10px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-2)}
+.dg-presets-body .guide-note{margin:0!important}
+.dg-preset-banner{margin:0}
+.dg-summary{display:grid;gap:8px}
+.dg-summary .guide-callout{margin:0}
+.dg-path{list-style:none;padding:0;font-size:14px}
+.dg-path li{display:inline-flex;align-items:center;gap:6px 10px}
+.dg-path li>span:not(.guide-arrow){display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 6px;border-radius:999px;background:var(--brand-5);border:1px solid var(--brand-20)}
+.dg-path .ico .icon{width:16px;height:16px}
+.dg-live-outcome{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0;font-size:13.5px;font-weight:700;color:var(--muted)}
+.dg-live-outcome small{font:600 12.5px Consolas,"Courier New",monospace;color:var(--muted)}
+/* Outcome badge: id + label + icon, never colour alone */
+.dg-outcome{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 9px;padding:8px 14px 8px 10px;border-radius:999px;border:2px solid var(--line-strong);background:#fff;color:var(--ink);font-size:15px;line-height:1.3;text-align:left}
+.dg-outcome strong{font:700 14px Consolas,"Courier New",monospace;letter-spacing:.02em}
+.dg-outcome .icon{width:20px;height:20px}
+.dg-outcome.is-small{padding:3px 10px 3px 6px;font-size:13px;border-width:1.5px}
+.dg-outcome.is-small strong{font-size:12.5px}
+.dg-outcome.is-small .icon{width:16px;height:16px}
+.dg-outcome.is-STOP{background:var(--danger-bg);border-color:var(--danger);color:#7d2614}
+.dg-outcome.is-ESCALATE{background:var(--warning-bg);border-color:var(--warning);color:#5f3400}
+.dg-outcome.is-MODIFY{background:var(--sand-20);border-color:#a88a1e;color:#4a3b00}
+.dg-outcome.is-EVIDENCE{background:#eef3f7;border-color:var(--navy);color:var(--navy)}
+.dg-outcome.is-CONDITIONS{background:var(--brand-5);border-color:var(--brand-80);color:var(--brand-dark)}
+.dg-outcome.is-CONTINUE{background:var(--brand-10);border-color:var(--brand);color:var(--brand-dark)}
+/* Levels */
+.dg-tier>legend>span:last-child{text-align:left}
+.dg-tier.is-open>legend{border:2px solid var(--navy)}
+.dg-tier.is-open>legend .guide-no{box-shadow:0 0 0 3px var(--sand)}
+.dg-tier .guide-hint{margin:12px 0 0}
+.dg-tier .dg-notice,.dg-tier .dg-context{margin:12px 0 0}
+.dg-tier .guide-callout,.dg-tier .guide-note{text-align:left}
+.dg-context p{margin:0 0 4px;text-align:left}
+.dg-context p:last-child{margin:0}
+.dg-option .guide-option-box{align-items:flex-start}
+.dg-option .guide-route-text{font-size:13px;line-height:1.4}
+.dtree-node.is-picked .guide-option-box,.dtree-node.is-picked .guide-option-box{background:var(--navy);border:2px solid var(--navy);box-shadow:0 0 0 4px var(--brand-20),0 12px 24px rgba(6,36,50,.22)}
+.dtree-node.is-picked .guide-option-box b{color:#fff}
+.dtree-node.is-picked .guide-option-box small{color:var(--brand-20)}
+.dtree-node.is-picked .guide-option-box .guide-option-ico{background:var(--sand);color:var(--navy)}
+.dg-picked{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.dg-picked-card{flex:0 1 230px;min-width:0}
+.dg-picked-card .guide-option-box{min-height:56px;padding:10px 12px}
+.dg-picked-card .guide-option-box b{font-size:14px}
+.dg-picked-card.is-empty .guide-option-box{border-style:dashed;box-shadow:none}
+.dg-change-row{display:flex;justify-content:flex-end;margin:6px 0 0}
+.dg-change-row .guide-link{min-height:40px;padding:6px 10px;font-size:13.5px}
+.dg-tier-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:18px}
+.dg-tier-controls .button[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.dg-need,.dg-editing{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--muted)}
+.dg-need .icon{width:16px;height:16px;color:var(--brand)}
+.dg-editing{font-weight:700;color:var(--navy)}
+.dg-record-details{margin-top:14px}
+.dg-record-details .guide-selected-list{padding:14px}
+.dg-bool .guide-pills{margin-top:6px}
+.dg-tier .guide-form{margin-top:14px}
+.dg-tier .guide-block{border-top:0;padding:0}
+/* Level 11 */
+.dg-result{display:grid;gap:8px;justify-items:center}
+.dg-result-outcome{margin:4px 0!important}
+.dg-review{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid var(--navy);border-radius:var(--radius-sm);background:var(--sand-20);color:var(--ink)}
+.dg-review .icon{width:20px;height:20px;color:var(--navy)}
+.dg-tbc li{background:#fff}
+.dg-tbc .icon{color:var(--muted)}
+.dg-schema{margin-top:14px!important}
+#dg-record .guide-print-row{display:flex;flex-wrap:wrap;gap:10px}
+@media (min-width:1101px){
+  .dg-tier>legend{margin-inline:auto;max-width:min(100%,860px)}
+  .dg-tier .guide-hint,.dg-tier .dg-notice,.dg-tier .dg-context{text-align:center;justify-content:center;max-width:860px;margin-inline:auto}
+  .dg-tier .dg-notice{width:fit-content}
+  .dtree-node.is-picked .guide-option-box::before{background:var(--brand);border-color:#fff;box-shadow:0 0 0 2px var(--brand)}
+  .dg-tree .dtree-tier{margin-top:34px}
+}
+@media (max-width:1100px){
+  .dg-picked{justify-content:flex-start}
+  .dg-picked-card{flex:1 1 100%;position:relative}
+  .dg-result{justify-items:start}
+  .dg-presets-body{left:0;right:auto}
+}
+@media (max-width:580px){
+  .dg-tier-controls .button{flex:1 1 140px}
+  .dg-head-actions{width:100%;justify-content:space-between}
+}
+@media (forced-colors:active){
+  .dg-outcome,.dg-review{border:2px solid CanvasText}
+  .dtree-node.is-picked .guide-option-box{outline:3px solid Highlight}
+}
+@media print{.dg-tier-controls,.dg-change-row,.dg-head-actions{display:none!important}}
+.dg-tier .dg-hint{width:fit-content;max-width:100%;padding:2px 10px;border-radius:999px;background:var(--brand-5);position:relative}
+.dg-tree .guide-option-box b,.dg-tree .guide-option-box small,.dg-tree .guide-option-box span,.dg-tree legend span{text-align:left;hyphens:manual}
+#dg-record .guide-authority strong,.dg-tree .guide-callout span,.dg-tree .guide-note{text-align:left;hyphens:manual}
+/* Outcome badges never overflow: once a badge wraps, rounded-rectangle corners instead of pill ends */
+.dg-outcome{border-radius:18px}
+.dg-outcome.is-small{border-radius:14px}
+/* Matched-rules table: code and icon on the first line, the label below it, inside the box */
+.dg-rules-table td{vertical-align:top}
+.dg-rules-table td:first-child .record-id{white-space:nowrap}
+.dg-rules-table td:nth-child(3){min-width:210px}
+.dg-rules-table .dg-outcome{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 6px;width:100%;max-width:280px;padding:7px 12px 8px 10px;border-radius:10px}
+.dg-rules-table .dg-outcome>span:last-child{grid-column:1/-1;line-height:1.35}
+@media (max-width:580px){.dg-rules-table td:nth-child(3){min-width:170px}.dg-rules-table .dg-outcome{max-width:200px}}

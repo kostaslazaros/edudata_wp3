@@ -21,14 +21,21 @@ Greek, Romanian and Finnish. Plain HTML, CSS and JavaScript: no build step, no f
   including the v0.13 fields national label, territorial disaggregation, interoperability status and legal act; filters including governance level and OECD policy domain (D3.2 v0.13 §3.1, Table 5A);
   table of OECD-domain alignment per record; record-level national validation form (23 items, D3.2 Annex C); Romanian partner feedback (D3.2 §3.4, Table 5B)
   and the Romanian candidate/deferred-concept register (D3.2 Annex F).
-- **Decision Scenarios:** decision guide with two entry routes into the same six stages
-  (Purpose, Data, Sources, Governance, Safeguards, Decision):
-  - *Explore a worked example* — the sixteen combinations of four scenario families × four governance levels.
-  - *Define another decision* — a form-based record built only from the user's entries (schema in `data.js` → `guide.custom`),
-    including OECD policy domains. It ends in a Decision Record with neutral readiness statuses, never a yes/no answer.
-    Entries stay in page memory only (no storage, no transmission); the record can be kept with Print / save as PDF.
-  - Romanian partner-proposed pilot applications (D3.1 §8.1, Table 29A).
-- **Governance & Safeguards:** multilevel governance levels, Romanian county-level governance mapping (D3.1 §3.4, Table 4B),
+- **Decision Scenarios:** one deep, role-first decision tree ("Start a decision"), driven entirely by
+  `data/EDUDATA_decision_guide_configuration_v0.15.json` through `decision-engine.js`:
+  - eleven levels in the order of `configuration_model.tree_depth`: user-role family → governance level → decision purpose →
+    OECD policy domain → decision object → potentially relevant Data Index concepts → data condition → intended processing →
+    risk condition → authority and safeguards → guidance result (CONTINUE, CONDITIONS, EVIDENCE, MODIFY, ESCALATE or STOP),
+    always pending competent human review;
+  - questions, options, record matching, the rules and their precedence come from the JSON; only the selected route is
+    built (the 134,400 configurations are a theoretical count, never enumerated);
+  - changing an earlier level removes only downstream answers that no longer fit (e.g. Data Index records) and keeps the rest;
+  - the six stages (Purpose, Data, Sources, Governance, Safeguards, Decision) explain the configured route and end in a
+    structured decision record that validates against `decision_record_schema` and can be exported as JSON;
+  - the sixteen worked examples are optional reference presets behind "Load an example" (deep links
+    `#scenarios-preset-TPD-SCH`; the older `#scenarios-guide-TPD-SCH` links from the Data Index still work);
+  - answers stay in page memory only (no storage, no transmission); a reload starts a clean route.
+- **Governance & Safeguards:** multilevel governance levels,
   matrix and escalation routes (D3.1 §3.3, Annex C), privacy and AI safeguards.
 - **Resources:** report downloads, roadmap, approval/readiness register and consultation evidence (Annexes F–G).
 
@@ -53,7 +60,10 @@ Greek, Romanian and Finnish. Plain HTML, CSS and JavaScript: no build step, no f
 |---|---|
 | `index.html` | All pages and English page text |
 | `data.js` | Structured content: principles, scenarios, guide schema, Index records, OECD domains |
-| `app.js` | Routing, rendering, filters, decision guide |
+| `app.js` | Routing, rendering, filters, decision-guide interface |
+| `decision-engine.js` | Decision Scenarios configuration layer: loader, validation, question flow, invalidation, Data Index matching, rule engine, decision record |
+| `data/EDUDATA_decision_guide_configuration_v0.15.json` | Authoritative decision-guide configuration (fetched at run time over HTTP) |
+| `data/EDUDATA_decision_guide_configuration_v0.15.js` | Generated script copy of that JSON, used only when `index.html` is opened from disk (`file://` blocks fetch). After editing the JSON run `node tools/build_decision_config.mjs` |
 | `diagrams.js` | Interactive diagram hotspots and viewer |
 | `i18n.js`, `i18n/` | Translation runtime, generated language files, sources and glossary |
 | `styles.css` | All styles |
@@ -69,13 +79,13 @@ python -m http.server 8766 --bind 127.0.0.1
 Open `http://127.0.0.1:8766/`.
 
 ### Test
-With the local server running:
 ```text
-node tools/guide_test.mjs [chrome-path] [baseline.json]
+node tools/decision_engine_test.mjs            # engine unit tests, no server needed
+node tools/guide_test.mjs [chrome-path]        # with the local server running: Decision Scenarios in headless Chrome
 ```
-Smoke-tests both routes of the decision guide in headless Chrome (default path
-`C:/Program Files/Google/Chrome/Application/chrome.exe`; another URL via `EDUDATA_URL`). The optional baseline proves the
-sixteen worked examples render as before. Exits with code 1 on any failure.
+The browser test walks the full eleven-level route and checks outcomes, invalidation, export, presets, keyboard use, layout
+at three widths and that every tab still opens (default Chrome path `C:/Program Files/Google/Chrome/Application/chrome.exe`;
+another URL via `EDUDATA_URL`). Both exit with code 1 on any failure. There is no build step.
 
 ## Languages (EN · ΕΛ · RO · FI)
 English is the source text: it lives in `index.html` and `data.js` and is shown for anything not yet translated.
@@ -99,3 +109,10 @@ When a language is approved, set `"reviewed": true` in the `meta` section of its
 ### After changing English text
 Run the local server, then `node tools/i18n_dump.mjs` to refresh `i18n/src/en.json`, then `python tools/i18n_build.py --check`
 to list the sentences that now need translating (they show in English until translated).
+
+### Decision Scenarios configuration text
+The display text of `data/EDUDATA_decision_guide_configuration_v0.15.json` (questions, option labels, rule reasons and
+actions, Data Index record metadata) is translated in the `config` section of `i18n/src/<lang>.json`, keyed like page text.
+Which fields count as text is fixed in `decision-engine.js` (`TEXT_PATHS`); ids, codes, rule conditions and the record
+schema are never translated, and the exported decision record always stays in canonical English. After changing the JSON,
+run `node tools/build_decision_config.mjs` and `node tools/i18n_dump.mjs`, then translate what `i18n_build.py --check` lists.

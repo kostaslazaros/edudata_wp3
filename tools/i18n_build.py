@@ -47,15 +47,15 @@ def shape_diff(en, tr, path, out):
 
 def check(lang, en, tr):
     problems, missing = [], []
-    for sec in ('html', 'attr'):
-        for k, v in en[sec].items():
+    for sec in ('html', 'attr', 'config'):
+        for k, v in en.get(sec, {}).items():
             t = tr.get(sec, {}).get(k)
             if not t:
                 missing.append(f'{sec}.{k}')
             elif sec == 'html' and tags(v) != tags(t):
                 problems.append(f'{sec}.{k}: HTML tags differ from English  | EN: {v[:70]}')
         for k in tr.get(sec, {}):
-            if k not in en[sec]:
+            if k not in en.get(sec, {}):
                 problems.append(f'{sec}.{k}: unknown key (English text changed or removed?)')
     for k, v in en['ui'].items():
         t = tr.get('ui', {}).get(k)

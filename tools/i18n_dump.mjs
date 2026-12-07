@@ -3,7 +3,8 @@
 //        node tools/i18n_dump.mjs [chrome-path]
 // It opens the page in headless Chrome and calls window.I18N.dump().
 import { spawn } from 'node:child_process';
-import { writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { writeFileSync, readFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,9 +28,12 @@ try {
   await send('Page.navigate', { url }); await sleep(2000);
   const r = await send('Runtime.evaluate', { expression: 'JSON.stringify(window.I18N.dump())', returnByValue: true });
   const out = JSON.parse(r.result.result.value);
+  /* display text of the decision-guide configuration (fields listed in decision-engine.js TEXT_PATHS) */
+  const engine = createRequire(import.meta.url)(join(root, 'decision-engine.js'));
+  out.config = engine.translatableStrings(JSON.parse(readFileSync(join(root, engine.CONFIG_PATH), 'utf8')));
   mkdirSync(join(root, 'i18n', 'src'), { recursive: true });
   writeFileSync(join(root, 'i18n', 'src', 'en.json'), JSON.stringify(out, null, 2) + '\n', 'utf8');
-  console.log(`en.json: ${Object.keys(out.html).length} page texts, ${Object.keys(out.attr).length} attributes, ${Object.keys(out.ui).length} UI strings`);
+  console.log(`en.json: ${Object.keys(out.html).length} page texts, ${Object.keys(out.attr).length} attributes, ${Object.keys(out.ui).length} UI strings, ${Object.keys(out.config).length} decision-guide configuration texts`);
   ws.close();
 } finally {
   chrome.kill(); await sleep(300);
