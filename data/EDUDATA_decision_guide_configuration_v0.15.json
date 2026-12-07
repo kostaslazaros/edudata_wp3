@@ -2,22 +2,23 @@
   "json_schema_dialect": "https://json-schema.org/draft/2020-12/schema",
   "package": {
     "id": "edudata-decision-guide",
-    "version": "0.14",
-    "title": "EDUDATA configurable decision-guide configuration",
+    "version": "0.15",
+    "title": "EDUDATA role-first configurable decision-tree configuration",
     "language": "en",
     "generated_on": "2026-12-07",
     "source_deliverables": [
       "D3.1 EDUDATA Model — Pre-final English v0.14",
       "D3.2 Digital Education Data Index — Pre-final English v0.14"
     ],
-    "lifecycle_status": "pre_final_configuration_for_review",
+    "lifecycle_status": "website_integration_configuration_for_review",
     "authority_boundary": "This package provides decision guidance and metadata. It does not make an automated final decision, validate a national source, establish a lawful basis, grant access, or replace the competent authority.",
-    "website_scope": "Implementation specification only. No website implementation is included in this package."
+    "website_scope": "Implementation specification for replacing the old worked-example tree logic while preserving the existing Decision Scenarios visual language."
   },
   "configuration_model": {
+    "primary_route": "define_configurable_decision",
     "entry_order": [
-      "governance_level",
-      "user_role_family"
+      "user_role_family",
+      "governance_level"
     ],
     "conditional_branch_order": [
       "decision_purposes",
@@ -37,6 +38,21 @@
       "Safeguards",
       "Decision"
     ],
+    "tree_depth": [
+      "user_role_family",
+      "governance_level",
+      "decision_purposes",
+      "oecd_policy_domains",
+      "decision_objects",
+      "matched_index_records",
+      "data_conditions",
+      "processing_activities",
+      "risk_conditions",
+      "authority_and_safeguards",
+      "rule_outcome"
+    ],
+    "worked_examples_mode": "optional_reference_presets_not_primary_tree_branches",
+    "visual_integration_boundary": "Reuse the existing cards, connectors, selection states, six-stage navigation and stage panels. Replace the old governance-by-four-scenarios logic and its shallow branching model.",
     "theoretical_configuration_space": {
       "count": 134400,
       "included_dimensions": [
@@ -354,12 +370,66 @@
       "role_boundary": "May contribute professional evidence but does not automatically own the source or approve processing."
     },
     {
+      "id": "REG-EDU",
+      "level_id": "REG",
+      "level": "Regional level",
+      "role_id": "EDU",
+      "role": "Education professional",
+      "coordination": "Competent regional or local education authority.",
+      "role_boundary": "May contribute professional evidence but does not automatically own the source or approve processing."
+    },
+    {
+      "id": "NAT-EDU",
+      "level_id": "NAT",
+      "level": "National level",
+      "role_id": "EDU",
+      "role": "Education professional",
+      "coordination": "Competent national education-policy bodies, such as IEP and the Ministry of Education, Religious Affairs and Sports, within their respective mandates.",
+      "role_boundary": "May contribute professional evidence but does not automatically own the source or approve processing."
+    },
+    {
+      "id": "EU-EDU",
+      "level_id": "EU",
+      "level": "European level",
+      "role_id": "EDU",
+      "role": "Education professional",
+      "coordination": "Competent European and national bodies.",
+      "role_boundary": "May contribute professional evidence but does not automatically own the source or approve processing."
+    },
+    {
       "id": "SCH-LEAD",
       "level_id": "SCH",
       "level": "School level",
       "role_id": "LEAD",
       "role": "Institutional leader",
       "coordination": "School principal with appropriate pedagogical support.",
+      "role_boundary": "Authority is limited to the institution's documented mandate and access rights."
+    },
+    {
+      "id": "REG-LEAD",
+      "level_id": "REG",
+      "level": "Regional level",
+      "role_id": "LEAD",
+      "role": "Institutional leader",
+      "coordination": "Competent regional or local education authority.",
+      "role_boundary": "Authority is limited to the institution's documented mandate and access rights."
+    },
+    {
+      "id": "NAT-LEAD",
+      "level_id": "NAT",
+      "level": "National level",
+      "role_id": "LEAD",
+      "role": "Institutional leader",
+      "coordination": "Competent national education-policy bodies, such as IEP and the Ministry of Education, Religious Affairs and Sports, within their respective mandates.",
+      "role_boundary": "Authority is limited to the institution's documented mandate and access rights."
+    },
+    {
+      "id": "EU-LEAD",
+      "level_id": "EU",
+      "level": "European level",
+      "role_id": "LEAD",
+      "role": "Institutional leader",
+      "coordination": "Competent European and national bodies.",
       "role_boundary": "Authority is limited to the institution's documented mandate and access rights."
     },
     {
@@ -372,33 +442,6 @@
       "role_boundary": "Technical access or capability does not confer authority to determine purpose or make the final decision."
     },
     {
-      "id": "SCH-POL",
-      "level_id": "SCH",
-      "level": "School level",
-      "role_id": "POL",
-      "role": "Policy or administrative decision-maker",
-      "coordination": "School principal with appropriate pedagogical support.",
-      "role_boundary": "Must act within the competent body's mandate and cannot infer national validity from framework alignment alone."
-    },
-    {
-      "id": "REG-EDU",
-      "level_id": "REG",
-      "level": "Regional level",
-      "role_id": "EDU",
-      "role": "Education professional",
-      "coordination": "Competent regional or local education authority.",
-      "role_boundary": "May contribute professional evidence but does not automatically own the source or approve processing."
-    },
-    {
-      "id": "REG-LEAD",
-      "level_id": "REG",
-      "level": "Regional level",
-      "role_id": "LEAD",
-      "role": "Institutional leader",
-      "coordination": "Competent regional or local education authority.",
-      "role_boundary": "Authority is limited to the institution's documented mandate and access rights."
-    },
-    {
       "id": "REG-DATA",
       "level_id": "REG",
       "level": "Regional level",
@@ -406,33 +449,6 @@
       "role": "Data or technical professional",
       "coordination": "Competent regional or local education authority.",
       "role_boundary": "Technical access or capability does not confer authority to determine purpose or make the final decision."
-    },
-    {
-      "id": "REG-POL",
-      "level_id": "REG",
-      "level": "Regional level",
-      "role_id": "POL",
-      "role": "Policy or administrative decision-maker",
-      "coordination": "Competent regional or local education authority.",
-      "role_boundary": "Must act within the competent body's mandate and cannot infer national validity from framework alignment alone."
-    },
-    {
-      "id": "NAT-EDU",
-      "level_id": "NAT",
-      "level": "National level",
-      "role_id": "EDU",
-      "role": "Education professional",
-      "coordination": "Competent national education-policy bodies, such as IEP and the Ministry of Education, Religious Affairs and Sports, within their respective mandates.",
-      "role_boundary": "May contribute professional evidence but does not automatically own the source or approve processing."
-    },
-    {
-      "id": "NAT-LEAD",
-      "level_id": "NAT",
-      "level": "National level",
-      "role_id": "LEAD",
-      "role": "Institutional leader",
-      "coordination": "Competent national education-policy bodies, such as IEP and the Ministry of Education, Religious Affairs and Sports, within their respective mandates.",
-      "role_boundary": "Authority is limited to the institution's documented mandate and access rights."
     },
     {
       "id": "NAT-DATA",
@@ -444,33 +460,6 @@
       "role_boundary": "Technical access or capability does not confer authority to determine purpose or make the final decision."
     },
     {
-      "id": "NAT-POL",
-      "level_id": "NAT",
-      "level": "National level",
-      "role_id": "POL",
-      "role": "Policy or administrative decision-maker",
-      "coordination": "Competent national education-policy bodies, such as IEP and the Ministry of Education, Religious Affairs and Sports, within their respective mandates.",
-      "role_boundary": "Must act within the competent body's mandate and cannot infer national validity from framework alignment alone."
-    },
-    {
-      "id": "EU-EDU",
-      "level_id": "EU",
-      "level": "European level",
-      "role_id": "EDU",
-      "role": "Education professional",
-      "coordination": "Competent European and national bodies.",
-      "role_boundary": "May contribute professional evidence but does not automatically own the source or approve processing."
-    },
-    {
-      "id": "EU-LEAD",
-      "level_id": "EU",
-      "level": "European level",
-      "role_id": "LEAD",
-      "role": "Institutional leader",
-      "coordination": "Competent European and national bodies.",
-      "role_boundary": "Authority is limited to the institution's documented mandate and access rights."
-    },
-    {
       "id": "EU-DATA",
       "level_id": "EU",
       "level": "European level",
@@ -478,6 +467,33 @@
       "role": "Data or technical professional",
       "coordination": "Competent European and national bodies.",
       "role_boundary": "Technical access or capability does not confer authority to determine purpose or make the final decision."
+    },
+    {
+      "id": "SCH-POL",
+      "level_id": "SCH",
+      "level": "School level",
+      "role_id": "POL",
+      "role": "Policy or administrative decision-maker",
+      "coordination": "School principal with appropriate pedagogical support.",
+      "role_boundary": "Must act within the competent body's mandate and cannot infer national validity from framework alignment alone."
+    },
+    {
+      "id": "REG-POL",
+      "level_id": "REG",
+      "level": "Regional level",
+      "role_id": "POL",
+      "role": "Policy or administrative decision-maker",
+      "coordination": "Competent regional or local education authority.",
+      "role_boundary": "Must act within the competent body's mandate and cannot infer national validity from framework alignment alone."
+    },
+    {
+      "id": "NAT-POL",
+      "level_id": "NAT",
+      "level": "National level",
+      "role_id": "POL",
+      "role": "Policy or administrative decision-maker",
+      "coordination": "Competent national education-policy bodies, such as IEP and the Ministry of Education, Religious Affairs and Sports, within their respective mandates.",
+      "role_boundary": "Must act within the competent body's mandate and cannot infer national validity from framework alignment alone."
     },
     {
       "id": "EU-POL",
@@ -492,20 +508,20 @@
   "question_flow": [
     {
       "step": 1,
+      "id": "user_role_family",
+      "question": "Who is requesting or preparing the decision guidance?",
+      "selection": "single",
+      "vocabulary": "user_role_families",
+      "required": true,
+      "notice": "Role selection personalises the guidance. It does not grant legal, data-access or institutional authority."
+    },
+    {
+      "step": 2,
       "id": "governance_level",
       "question": "At which governance level will the decision be considered?",
       "selection": "single",
       "vocabulary": "governance_levels",
       "required": true
-    },
-    {
-      "step": 2,
-      "id": "user_role_family",
-      "question": "Which role best describes the user requesting guidance?",
-      "selection": "single",
-      "vocabulary": "user_role_families",
-      "required": true,
-      "notice": "Role selection personalises guidance and does not establish authority."
     },
     {
       "step": 3,
@@ -4050,7 +4066,7 @@
         "type": "string"
       },
       "schema_version": {
-        "const": "0.14"
+        "const": "0.15"
       },
       "language": {
         "type": "string",
@@ -4343,8 +4359,9 @@
   "implementation_contract": {
     "must": [
       "Use this JSON as the single configuration source rather than hard-coding the 134400 theoretical combinations.",
-      "Show governance level first and proposed user-role family second.",
-      "Preserve all sixteen worked-example preset identifiers and content.",
+      "Replace the old shallow governance-by-four-scenarios tree logic; preserve only its visual and interaction language.",
+      "Show proposed user-role family first and governance level second.",
+      "Treat the sixteen worked examples as optional reference presets, not as the primary branches or limits of the decision tree.",
       "Evaluate rule precedence after each relevant answer and retain every matched reason.",
       "Display validation status, data limitations, prohibited uses and authority boundaries before final output.",
       "Produce a structured decision record for human review.",
@@ -4359,9 +4376,10 @@
       "Do not silently invent new decision rules or alter controlled identifiers."
     ],
     "recommended_ui_routes": [
-      "Explore a worked example",
-      "Define another decision"
+      "Start a decision",
+      "Load an optional worked-example preset"
     ],
+    "default_ui_route": "Start a decision",
     "default_result_status": "pending_human_review"
   }
 }
